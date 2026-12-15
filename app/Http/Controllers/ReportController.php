@@ -23,35 +23,7 @@ class ReportController extends Controller
 {
     public function outstanding(Request $request)
     {
-        $period = (int) ($request->period ?? 30);
-        $cutoff = Carbon::now()->subDays($period);
-
-        $query = Invoice::with('customer')
-            ->whereIn('status', ['unpaid', 'partial'])
-            ->where('invoice_date', '<=', $cutoff);
-
-        if ($request->filled('customer_id')) {
-            $query->where('customer_id', $request->customer_id);
-        }
-
-        $invoices = $query->latest('invoice_date')->get();
-
-        $data = $invoices->map(function ($inv) {
-            $collected   = $inv->receivables()->sum('amount');
-            $outstanding = max(0, $inv->grand_total - $collected);
-            $daysOverdue = (int) Carbon::parse($inv->invoice_date)->diffInDays(Carbon::now());
-
-            return [
-                'id'             => $inv->id,
-                'invoice_number' => $inv->invoice_number,
-                'invoice_date'   => $inv->invoice_date,
-                'customer'       => $inv->customer?->name ?? 'Walk-in Customer',
-                'grand_total'    => $inv->grand_total,
-                'collected'      => $collected,
-                'outstanding'    => $outstanding,
-                'days_overdue'   => $daysOverdue,
-            ];
-        })->filter(fn($i) => $i['outstanding'] > 0)->values();
+        $data = $this->outstandingRows($request);
 
         return response()->json([
             'invoices'          => $data,
@@ -59,6 +31,38 @@ class ReportController extends Controller
             'total_invoiced'    => $data->sum('grand_total'),
             'count'             => $data->count(),
         ]);
+    }
+
+    // Shared by the outstanding grid, PDF and CSV so their figures always match.
+    private function outstandingRows(Request $request)
+    {
+        $cutoff = Carbon::now()->subDays((int) ($request->period ?? 30));
+
+        $query = Invoice::with(['customer', 'taxInvoice', 'receivables', 'creditNotes'])
+            ->whereIn('status', ['unpaid', 'partial'])
+            ->where('invoice_date', '<=', $cutoff);
+
+        if ($request->filled('customer_id')) {
+            $query->where('customer_id', $request->customer_id);
+        }
+
+        return $query->latest('invoice_date')->get()->map(function ($inv) {
+            $collected = $inv->receivables->sum('amount');
+            // A credit note reduces what is owed, same as on the Receivables page.
+            $credited  = $inv->creditNotes->sum('grand_total');
+
+            return [
+                'id'             => $inv->id,
+                'invoice_number' => $inv->invoice_number,
+                'tax_invoice_no' => $inv->taxInvoice?->vat_invoice_number,
+                'invoice_date'   => $inv->invoice_date,
+                'customer'       => $inv->customer?->name ?? 'Walk-in Customer',
+                'grand_total'    => $inv->grand_total,
+                'collected'      => $collected,
+                'outstanding'    => max(0, $inv->grand_total - $collected - $credited),
+                'days_overdue'   => (int) Carbon::parse($inv->invoice_date)->diffInDays(Carbon::now()),
+            ];
+        })->filter(fn($i) => $i['outstanding'] > 0)->values();
     }
 
     public function profitLoss(Request $request)
@@ -157,37 +161,15 @@ class ReportController extends Controller
     public function outstandingPdf(Request $request)
     {
         $period  = (int) ($request->period ?? 30);
-        $cutoff  = Carbon::now()->subDays($period);
         $company = BusinessEntity::query()->first();
 
-        $query = Invoice::with('customer')
-            ->whereIn('status', ['unpaid', 'partial'])
-            ->where('invoice_date', '<=', $cutoff);
-
-        if ($request->filled('customer_id')) {
-            $query->where('customer_id', $request->customer_id);
-        }
-
-        $invoices = $query->latest('invoice_date')->get();
-
-        $data = $invoices->map(function ($inv) {
-            $collected   = $inv->receivables()->sum('amount');
-            $outstanding = max(0, $inv->grand_total - $collected);
-            return [
-                'invoice_number' => $inv->invoice_number,
-                'invoice_date'   => $inv->invoice_date,
-                'customer'       => $inv->customer?->name ?? 'Walk-in Customer',
-                'grand_total'    => $inv->grand_total,
-                'collected'      => $collected,
-                'outstanding'    => $outstanding,
-                'days_overdue'   => (int) Carbon::parse($inv->invoice_date)->diffInDays(Carbon::now()),
-            ];
-        })->filter(fn($i) => $i['outstanding'] > 0)->values();
+        $data = $this->outstandingRows($request);
 
         $reportData = [
             'invoices'          => $data->toArray(),
             'total_outstanding' => $data->sum('outstanding'),
             'total_invoiced'    => $data->sum('grand_total'),
+            'total_collected'   => $data->sum('collected'),
             'count'             => $data->count(),
         ];
 
@@ -319,44 +301,20 @@ class ReportController extends Controller
 
     public function outstandingCsv(Request $request): StreamedResponse
     {
-        $period = (int) ($request->period ?? 30);
-        $cutoff = Carbon::now()->subDays($period);
-
-        $query = Invoice::with('customer')
-            ->whereIn('status', ['unpaid', 'partial'])
-            ->where('invoice_date', '<=', $cutoff);
-
-        if ($request->filled('customer_id')) {
-            $query->where('customer_id', $request->customer_id);
-        }
-
-        $invoices = $query->latest('invoice_date')->get();
-
-        $data = $invoices->map(function ($inv) {
-            $collected   = $inv->receivables()->sum('amount');
-            $outstanding = max(0, $inv->grand_total - $collected);
-            return [
-                'invoice_number' => $inv->invoice_number,
-                'invoice_date'   => $inv->invoice_date,
-                'customer'       => $inv->customer?->name ?? 'Walk-in Customer',
-                'grand_total'    => $inv->grand_total,
-                'collected'      => $collected,
-                'outstanding'    => $outstanding,
-                'days_overdue'   => (int) Carbon::parse($inv->invoice_date)->diffInDays(Carbon::now()),
-            ];
-        })->filter(fn($i) => $i['outstanding'] > 0)->values();
+        $data = $this->outstandingRows($request);
 
         $filename = 'outstanding-report-' . now()->format('Y-m-d') . '.csv';
 
         return new StreamedResponse(function () use ($data) {
             $h = fopen('php://output', 'w');
             fwrite($h, "\xEF\xBB\xBF");
-            fputcsv($h, ['#', 'Invoice #', 'Date', 'Customer', 'Total', 'Collected', 'Outstanding', 'Days Overdue']);
+            fputcsv($h, ['#', 'Invoice #', 'Tax Invoice No.', 'Date', 'Customer', 'Total', 'Collected', 'Outstanding', 'Days Overdue']);
 
             foreach ($data as $i => $row) {
                 fputcsv($h, [
                     $i + 1,
                     $row['invoice_number'],
+                    $row['tax_invoice_no'] ?? '-',
                     $row['invoice_date'],
                     $row['customer'],
                     number_format($row['grand_total'], 2, '.', ''),
@@ -365,7 +323,7 @@ class ReportController extends Controller
                     $row['days_overdue'],
                 ]);
             }
-            fputcsv($h, ['', '', '', 'TOTAL',
+            fputcsv($h, ['', '', '', '', 'TOTAL',
                 number_format($data->sum('grand_total'), 2, '.', ''),
                 number_format($data->sum('collected'), 2, '.', ''),
                 number_format($data->sum('outstanding'), 2, '.', ''),

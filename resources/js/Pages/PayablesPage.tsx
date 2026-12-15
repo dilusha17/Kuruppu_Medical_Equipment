@@ -685,6 +685,7 @@ import ConfirmDialog from '@/components/shared/ConfirmDialog';
 type Tab = 'grn' | 'expenses';
 
 interface GrnPayable {
+    tax_invoice_no: string | null;
     id:            number;
     grn_number:    string;
     received_date: string;
@@ -800,6 +801,7 @@ function PayablesPage() {
     // Filtered
     const filteredGRNs = grns.filter((g) => {
         const matchSearch = g.grn_number.toLowerCase().includes(search.toLowerCase()) ||
+            (g.tax_invoice_no ?? '').toLowerCase().includes(search.toLowerCase()) ||
             g.supplier.toLowerCase().includes(search.toLowerCase());
         const matchStatus = statusFilter === 'all' ||
             (statusFilter === 'outstanding' && g.outstanding > 0) ||
@@ -976,7 +978,7 @@ function PayablesPage() {
                 <div className="flex flex-1 gap-3 items-center flex-wrap">
                     <div className="w-full sm:w-64">
                         <SearchBar value={search} onChange={setSearch}
-                            placeholder={tab === 'grn' ? 'Search GRN # or supplier...' : 'Search expenses...'} />
+                            placeholder={tab === 'grn' ? 'Search GRN #, tax invoice no. or supplier...' : 'Search expenses...'} />
                     </div>
                     <div className="flex gap-2">
                         {(['all', 'outstanding', 'paid'] as const).map((s) => (
@@ -1003,6 +1005,7 @@ function PayablesPage() {
                             <thead>
                                 <tr className="border-b border-border bg-muted/50">
                                     <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">GRN #</th>
+                                    <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Tax Invoice No.</th>
                                     <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Date</th>
                                     <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Supplier</th>
                                     <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">Total</th>
@@ -1014,10 +1017,11 @@ function PayablesPage() {
                             </thead>
                             <tbody>
                                 {filteredGRNs.length === 0 ? (
-                                    <tr><td colSpan={8} className="text-center py-10 text-sm text-muted-foreground">No GRNs found.</td></tr>
+                                    <tr><td colSpan={9} className="text-center py-10 text-sm text-muted-foreground">No GRNs found.</td></tr>
                                 ) : filteredGRNs.map((g) => (
                                     <tr key={g.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                                         <td className="px-4 py-3 text-sm font-medium text-primary font-mono">{g.grn_number}</td>
+                                        <td className="px-4 py-3 text-sm font-mono">{g.tax_invoice_no || '-'}</td>
                                         <td className="px-4 py-3 text-sm">{g.received_date?.split('T')[0]}</td>
                                         <td className="px-4 py-3 text-sm">{g.supplier}</td>
                                         <td className="px-4 py-3 text-sm font-semibold text-right">Rs. {Number(g.total_amount).toLocaleString()}</td>

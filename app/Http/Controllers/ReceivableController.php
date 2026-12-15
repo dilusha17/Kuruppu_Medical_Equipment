@@ -12,7 +12,7 @@ class ReceivableController extends Controller
 {
     public function invoices(Request $request)
     {
-        $query = Invoice::with(['customer', 'receivables', 'creditNotes'])->latest();
+        $query = Invoice::with(['customer', 'receivables', 'creditNotes', 'taxInvoice'])->latest();
 
         if ($request->filled('customer_id')) {
             $query->where('customer_id', $request->customer_id);
@@ -27,7 +27,11 @@ class ReceivableController extends Controller
         }
 
         if ($request->filled('search')) {
-            $query->where('invoice_number', 'like', '%' . $request->search . '%');
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('invoice_number', 'like', "%{$search}%")
+                  ->orWhereHas('taxInvoice', fn ($t) => $t->where('vat_invoice_number', 'like', "%{$search}%"));
+            });
         }
 
         $paginated = $query->paginate(50);
@@ -38,6 +42,7 @@ class ReceivableController extends Controller
             return [
                 'id'             => $inv->id,
                 'invoice_number' => $inv->invoice_number,
+                'tax_invoice_no' => $inv->taxInvoice?->vat_invoice_number,
                 'invoice_date'   => $inv->invoice_date,
                 'customer'       => $inv->customer?->name ?? 'Walk-in Customer',
                 'customer_id'    => $inv->customer_id,

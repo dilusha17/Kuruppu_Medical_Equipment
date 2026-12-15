@@ -273,10 +273,13 @@ interface Invoice {
     discount:       number;
     grand_total:    number;
     paid_amount:    number;
+    collected_amount: number | null;
+    credited_amount:  number | null;
     payment_method: string;
     status:         string;
     is_vat_invoice_issued: boolean;
     credit_notes_count: number;
+    credit_status:  'revoked' | 'partially_revoked' | null;
     items:          InvoiceItem[];
 }
 
@@ -349,6 +352,33 @@ function InvoiceHistoryPage() {
         return 'bg-destructive/10 text-destructive';
     };
 
+    const rowColor = (creditStatus: Invoice['credit_status']) => {
+        if (creditStatus === 'revoked')           return 'bg-gray-200 hover:bg-gray-300/70 dark:bg-gray-700/50 dark:hover:bg-gray-700/70';
+        if (creditStatus === 'partially_revoked') return 'bg-blue-100/70 hover:bg-blue-100 dark:bg-blue-900/30 dark:hover:bg-blue-900/45';
+        return 'hover:bg-muted/30';
+    };
+
+    // A fully revoked invoice has nothing left to pay, so its badge replaces the payment status.
+    const statusBadges = (inv: Invoice) => (
+        <div className="flex flex-wrap items-center gap-1">
+            {inv.credit_status !== 'revoked' && (
+                <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${statusColor(inv.status)}`}>
+                    {inv.status}
+                </span>
+            )}
+            {inv.credit_status === 'revoked' && (
+                <span className="text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap bg-gray-500/20 text-gray-700 dark:text-gray-300">
+                    Revoked
+                </span>
+            )}
+            {inv.credit_status === 'partially_revoked' && (
+                <span className="text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap bg-blue-500/15 text-blue-700 dark:text-blue-300">
+                    Partially Revoked
+                </span>
+            )}
+        </div>
+    );
+
     return (
         <div className="space-y-4 animate-fade-in">
             <div className="flex flex-col sm:flex-row gap-3">
@@ -391,7 +421,7 @@ function InvoiceHistoryPage() {
                         </thead>
                         <tbody>
                             {invoices.map((inv) => (
-                                <tr key={inv.id} className="border-b border-border last:border-0 hover:bg-muted/30">
+                                <tr key={inv.id} className={`border-b border-border last:border-0 ${rowColor(inv.credit_status)}`}>
                                     <td className="px-4 py-3 text-sm font-medium text-primary font-mono">
                                         {inv.invoice_number}
                                     </td>
@@ -409,9 +439,7 @@ function InvoiceHistoryPage() {
                                         Rs. {Number(inv.grand_total).toLocaleString()}
                                     </td>
                                     <td className="px-4 py-3">
-                                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${statusColor(inv.status)}`}>
-                                            {inv.status}
-                                        </span>
+                                        {statusBadges(inv)}
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="flex items-center justify-end gap-1">
@@ -501,14 +529,12 @@ function InvoiceHistoryPage() {
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">Paid</span>
                                     <span className="font-medium text-green-600">
-                                        Rs. {Number(viewInv.paid_amount).toLocaleString()}
+                                        Rs. {Number(viewInv.collected_amount ?? 0).toLocaleString()}
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">Status</span>
-                                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${statusColor(viewInv.status)}`}>
-                                        {viewInv.status}
-                                    </span>
+                                    {statusBadges(viewInv)}
                                 </div>
                             </div>
 
@@ -585,10 +611,16 @@ function InvoiceHistoryPage() {
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">Paid</span>
-                                    <span className="text-green-600">Rs. {Number(viewInv.paid_amount).toLocaleString()}</span>
+                                    <span className="text-green-600">Rs. {Number(viewInv.collected_amount ?? 0).toLocaleString()}</span>
                                 </div>
+                                {Number(viewInv.credited_amount) > 0 && (
+                                    <div className="flex justify-between">
+                                        <span className="text-muted-foreground">Credit Notes</span>
+                                        <span>- Rs. {Number(viewInv.credited_amount).toLocaleString()}</span>
+                                    </div>
+                                )}
                                 {(() => {
-                                    const balance = Number(viewInv.grand_total) - Number(viewInv.paid_amount);
+                                    const balance = Number(viewInv.grand_total) - Number(viewInv.collected_amount ?? 0) - Number(viewInv.credited_amount ?? 0);
                                     return balance > 0 ? (
                                         <div className="flex justify-between">
                                             <span className="text-muted-foreground">Balance</span>

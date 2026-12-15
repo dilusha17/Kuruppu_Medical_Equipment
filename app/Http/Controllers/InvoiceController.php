@@ -123,8 +123,12 @@ class InvoiceController extends Controller
                 'items:id,invoice_id,stock_batch_id,quantity,unit_price',
                 'items.stockBatch:id,batch_number,product_id',
                 'items.stockBatch.product:id,generic_name',
+                'creditNotes:id,invoice_id',
+                'creditNotes.items:id,credit_note_id,invoice_item_id,quantity,reason',
             ])
             ->withCount('creditNotes')
+            ->withSum('receivables as collected_amount', 'amount')
+            ->withSum('creditNotes as credited_amount', 'grand_total')
             ->latest();
 
         if ($request->filled('search')) {
@@ -143,7 +147,16 @@ class InvoiceController extends Controller
             $query->where('business_entity_id', $request->business_entity_id);
         }
 
-        return response()->json($query->paginate(50));
+        $invoices = $query->paginate(50);
+
+        $invoices->getCollection()->transform(function (Invoice $invoice) {
+            $invoice->setAttribute('credit_status', $invoice->creditStatus());
+            // Only needed to work out the status above; no need to send it to the page.
+            $invoice->unsetRelation('creditNotes');
+            return $invoice;
+        });
+
+        return response()->json($invoices);
     }
 
     public function store(Request $request) {
@@ -404,8 +417,19 @@ class InvoiceController extends Controller
             return response()->json(['message' => 'This invoice cannot be deleted because a credit note has been issued against it.'], 422);
         }
 
-        $invoice->items()->delete();
-        $invoice->delete();
+        DB::transaction(function () use ($invoice) {
+            // Put the invoiced goods back into stock before removing the invoice.
+            foreach ($invoice->items as $item) {
+                $batch = StockBatches::lockForUpdate()->find($item->stock_batch_id);
+                if ($batch) {
+                    $batch->update(['current_quantity' => $batch->current_quantity + $item->quantity]);
+                }
+            }
+
+            $invoice->items()->delete();
+            $invoice->delete();
+        });
+
         return response()->json(['message' => 'Invoice deleted']);
     }
 }

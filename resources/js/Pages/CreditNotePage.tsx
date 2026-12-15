@@ -16,6 +16,7 @@ import axios from 'axios';
 interface InvoiceSearchResult {
     id: number;
     invoice_number: string;
+    tax_invoice_no: string | null;
     invoice_date: string;
     customer: string;
     grand_total: number;
@@ -24,6 +25,7 @@ interface InvoiceSearchResult {
 interface SelectedInvoice {
     id: number;
     invoice_number: string;
+    tax_invoice_no: string | null;
     invoice_date: string;
     customer: string;
     grand_total: number;
@@ -107,7 +109,10 @@ function CreditNotePage() {
     };
 
     const includedItems = items.filter((it) => Number(it.credit_qty) > 0);
-    const subTotal = includedItems.reduce((s, it) => s + Number(it.credit_qty) * it.unit_price, 0);
+    // Excess changes stock only; it does not reduce the customer's bill.
+    const subTotal = includedItems
+        .filter((it) => it.reason !== 'excess')
+        .reduce((s, it) => s + Number(it.credit_qty) * it.unit_price, 0);
     const vatPct = selectedInvoice?.vat_percentage ?? 0;
     const vatAmount = subTotal * (vatPct / 100);
     const grandTotal = subTotal + vatAmount;
@@ -173,7 +178,7 @@ function CreditNotePage() {
                 {!selectedInvoice ? (
                     <div>
                         <label className="text-xs font-medium text-muted-foreground mb-1 block">Find Invoice</label>
-                        <SearchBar value={invoiceSearch} onChange={setInvoiceSearch} placeholder="Search by invoice number..." />
+                        <SearchBar value={invoiceSearch} onChange={setInvoiceSearch} placeholder="Search by invoice no. or tax invoice no..." />
                         {invoiceSearch.trim() && (
                             <div className="mt-2 border border-border rounded-lg overflow-hidden max-h-64 overflow-y-auto">
                                 {searching ? (
@@ -187,6 +192,7 @@ function CreditNotePage() {
                                         className="w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-muted/60 border-b border-border last:border-0 text-left"
                                     >
                                         <span className="font-medium font-mono text-primary">{inv.invoice_number}</span>
+                                        <span className="font-mono text-xs text-muted-foreground">{inv.tax_invoice_no ?? '-'}</span>
                                         <span className="text-muted-foreground">{inv.invoice_date}</span>
                                         <span>{inv.customer}</span>
                                         <span className="font-semibold">Rs. {Number(inv.grand_total).toLocaleString()}</span>
@@ -199,6 +205,7 @@ function CreditNotePage() {
                     <div className="bg-muted/50 rounded-lg p-3 text-sm flex items-center justify-between">
                         <div className="space-y-0.5">
                             <p><span className="text-muted-foreground">Invoice:</span> <span className="font-medium font-mono text-primary">{selectedInvoice.invoice_number}</span></p>
+                            <p><span className="text-muted-foreground">Tax Invoice No.:</span> <span className="font-mono">{selectedInvoice.tax_invoice_no ?? '-'}</span></p>
                             <p><span className="text-muted-foreground">Customer:</span> {selectedInvoice.customer}</p>
                             <p><span className="text-muted-foreground">Invoice Total:</span> <span className="font-semibold">Rs. {Number(selectedInvoice.grand_total).toLocaleString()}</span></p>
                         </div>
@@ -274,7 +281,7 @@ function CreditNotePage() {
                                                 </Select>
                                             ) : it.reason === 'excess' ? (
                                                 <span className="inline-flex items-center text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-                                                    Deducted from stock
+                                                    Deducted from stock (bill unchanged)
                                                 </span>
                                             ) : (
                                                 <span className="inline-flex items-center text-xs px-2 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">

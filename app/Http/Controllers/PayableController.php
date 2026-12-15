@@ -24,6 +24,7 @@ class PayableController extends Controller
                 return [
                     'id'           => $grn->id,
                     'grn_number'   => $grn->grn_number,
+                    'tax_invoice_no' => $grn->supplier_invoice_no,
                     'received_date'=> $grn->received_date?->format('Y-m-d'),
                     'supplier'     => $grn->supplier?->name,
                     'total_amount' => $grn->total_amount,

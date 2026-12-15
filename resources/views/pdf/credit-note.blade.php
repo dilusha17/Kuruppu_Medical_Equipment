@@ -51,7 +51,7 @@
     <table class="header-meta">
         <tr>
             <td style="text-align: left;">{{ $creditNote->credit_note_number }}</td>
-            <td style="text-align: center;">Against Invoice: {{ $creditNote->invoice?->invoice_number ?? '—' }}</td>
+            <td style="text-align: center;">Against Invoice: {{ $creditNote->invoice?->invoice_number ?? '—' }} | Tax Invoice No.: {{ $creditNote->invoice?->taxInvoice?->vat_invoice_number ?? '-' }}</td>
             <td style="text-align: right;">Date: {{ $creditNote->credit_note_date ? \Carbon\Carbon::parse($creditNote->credit_note_date)->format('d/m/Y') : '—' }}</td>
         </tr>
     </table>
