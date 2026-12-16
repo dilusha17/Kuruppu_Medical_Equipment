@@ -14,10 +14,6 @@ class ReceivableController extends Controller
     {
         $query = Invoice::with(['customer', 'receivables', 'creditNotes', 'taxInvoice'])->latest();
 
-        if ($request->filled('customer_id')) {
-            $query->where('customer_id', $request->customer_id);
-        }
-
         if ($request->filled('status')) {
             if ($request->status === 'outstanding') {
                 $query->whereIn('status', ['unpaid', 'partial']);
@@ -30,7 +26,9 @@ class ReceivableController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('invoice_number', 'like', "%{$search}%")
-                  ->orWhereHas('taxInvoice', fn ($t) => $t->where('vat_invoice_number', 'like', "%{$search}%"));
+                  ->orWhereHas('taxInvoice', fn ($t) => $t->where('vat_invoice_number', 'like', "%{$search}%"))
+                  ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$search}%")
+                      ->orWhereHas('vatDetail', fn ($v) => $v->where('company_name', 'like', "%{$search}%")));
             });
         }
 
@@ -57,23 +55,24 @@ class ReceivableController extends Controller
         return response()->json($paginated);
     }
 
-    public function customerSummary(Request $request)
+    // Card figures for this month's invoices: what was billed, paid on them and is still owed.
+    public function customerSummary()
     {
-        $query = Invoice::query();
-
-        if ($request->filled('customer_id')) {
-            $query->where('customer_id', $request->customer_id);
-        }
-
-        $invoices = $query->with(['receivables', 'creditNotes'])->get();
-        $totalInvoiced  = $invoices->sum('grand_total');
-        $totalCollected = $invoices->sum(fn($i) => $i->receivables->sum('amount'));
-        $totalCredited  = $invoices->sum(fn($i) => $i->creditNotes->sum('grand_total'));
+        $invoices = Invoice::with(['receivables', 'creditNotes'])
+            ->whereBetween('invoice_date', [
+                now()->startOfMonth()->toDateString(),
+                now()->endOfMonth()->toDateString(),
+            ])
+            ->get();
 
         return response()->json([
-            'total_invoiced'    => $totalInvoiced,
-            'total_collected'   => $totalCollected,
-            'total_outstanding' => max(0, $totalInvoiced - $totalCollected - $totalCredited),
+            'total_invoiced'    => $invoices->sum('grand_total'),
+            'total_collected'   => $invoices->sum(fn($i) => $i->receivables->sum('amount')),
+            // Per invoice, so an overpaid one does not reduce what the others owe.
+            'total_outstanding' => $invoices->sum(fn($i) => max(
+                0,
+                $i->grand_total - $i->receivables->sum('amount') - $i->creditNotes->sum('grand_total')
+            )),
         ]);
     }
 

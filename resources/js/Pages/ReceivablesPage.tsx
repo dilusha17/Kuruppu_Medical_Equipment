@@ -354,7 +354,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DatePicker } from '@/components/ui/date-picker';
-import { Combobox } from '@/components/ui/combobox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import SearchBar from '@/components/shared/SearchBar';
 import NumberedPagination from '@/components/shared/NumberedPagination';
@@ -387,8 +386,6 @@ interface SummaryData {
 function ReceivablesPage() {
     const { user } = useAuth();
     const [invoices, setInvoices]   = useState<InvoiceReceivable[]>([]);
-    const [customers, setCustomers] = useState<{ id: number; name: string }[]>([]);
-    const [selectedCustomer, setSelectedCustomer] = useState<string>('');
     const [tab,      setTab]       = useState<'all' | 'outstanding' | 'paid'>('outstanding');
     const [search,   setSearch]    = useState('');
     const [loading,  setLoading]   = useState(false);
@@ -423,18 +420,16 @@ function ReceivablesPage() {
     const [invDetailData, setInvDetailData] = useState<any | null>(null);
 
     useEffect(() => {
-        axios.get('/customers/all').then((res) => setCustomers(res.data)).catch(() => {});
         axios.get('/payment-methods/all').then((res) => setPaymentMethods(res.data)).catch(() => {});
         axios.get('/deposit-accounts/all').then((res) => setDepositAccounts(res.data)).catch(() => {});
     }, []);
 
-    const fetchInvoices = async (pg: number, custId?: string, status?: string, q?: string) => {
+    const fetchInvoices = async (pg: number, status?: string, q?: string) => {
         setLoading(true);
         try {
             const res = await axios.get('/receivables/invoices', {
                 params: {
                     page: pg,
-                    customer_id: custId || undefined,
                     status: status === 'all' ? undefined : status || undefined,
                     search: q || undefined,
                 },
@@ -446,40 +441,27 @@ function ReceivablesPage() {
         finally { setLoading(false); }
     };
 
-    const fetchSummary = async (custId?: string) => {
+    // The cards cover this month's invoices; the table below lists every month.
+    const fetchSummary = async () => {
         try {
-            const res = await axios.get('/receivables/summary', {
-                params: { customer_id: custId || undefined },
-            });
+            const res = await axios.get('/receivables/summary');
             setSummary(res.data);
         } catch (e) { console.log(e); }
     };
 
-    useEffect(() => { fetchInvoices(page, selectedCustomer, tab, search); }, [page]);
+    useEffect(() => { fetchInvoices(page, tab, search); }, [page]);
 
     useEffect(() => {
         if (debounceRef.current) clearTimeout(debounceRef.current);
         debounceRef.current = setTimeout(() => {
             setPage(1);
             setSelectedIds(new Set());
-            fetchInvoices(1, selectedCustomer, tab, search);
+            fetchInvoices(1, tab, search);
         }, 350);
         return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
     }, [search, tab]);
 
-    useEffect(() => {
-        setPage(1);
-        setSearch('');
-        setTab('outstanding');
-        setSelectedIds(new Set());
-        fetchInvoices(1, selectedCustomer, 'outstanding', '');
-        fetchSummary(selectedCustomer);
-    }, [selectedCustomer]);
-
-    const customerOptions = [
-        { value: 'all', label: 'All Customers' },
-        ...customers.map((c) => ({ value: String(c.id), label: c.name })),
-    ];
+    useEffect(() => { fetchSummary(); }, []);
 
     // Selection helpers
     const toggleSelect = (id: number) => {
@@ -523,8 +505,8 @@ function ReceivablesPage() {
             setSelectedIds(new Set());
             setBatchRefNo('');
             setBatchNotes('');
-            fetchInvoices(page, selectedCustomer, tab, search);
-            fetchSummary(selectedCustomer);
+            fetchInvoices(page, tab, search);
+            fetchSummary();
         } catch (error: any) {
             toast.error(error.response?.data?.message || 'Failed to record batch payment.');
         } finally {
@@ -561,8 +543,8 @@ function ReceivablesPage() {
             toast.success('Payment recorded!');
             setPayOpen(false);
             setPayMethodId('');
-            fetchInvoices(page, selectedCustomer, tab, search);
-            fetchSummary(selectedCustomer);
+            fetchInvoices(page, tab, search);
+            fetchSummary();
         } catch (error: any) {
             toast.error(error.response?.data?.message || 'Failed to record payment.');
         } finally {
@@ -584,32 +566,22 @@ function ReceivablesPage() {
         return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400';
     };
 
+    const monthLabel = format(new Date(), 'MMM yyyy');
+
     return (
         <div className="space-y-5 animate-fade-in">
-            {/* Customer Selector */}
-            <div className="bg-card rounded-xl border border-border p-4">
-                <Combobox
-                    options={customerOptions}
-                    value={selectedCustomer}
-                    onValueChange={(v) => setSelectedCustomer(v === 'all' ? '' : v)}
-                    placeholder="Select customer..."
-                    searchPlaceholder="Search customers..."
-                    className="h-10 text-sm"
-                />
-            </div>
-
             {/* Summary */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-card rounded-xl border border-border p-4">
-                    <p className="text-xs text-muted-foreground mb-1">Total Invoiced</p>
+                    <p className="text-xs text-muted-foreground mb-1">Total Invoiced ({monthLabel})</p>
                     <p className="text-2xl font-bold text-primary">Rs. {Number(summary.total_invoiced).toLocaleString()}</p>
                 </div>
                 <div className="bg-card rounded-xl border border-border p-4">
-                    <p className="text-xs text-muted-foreground mb-1">Total Collected</p>
+                    <p className="text-xs text-muted-foreground mb-1">Total Collected ({monthLabel})</p>
                     <p className="text-2xl font-bold text-green-600">Rs. {Number(summary.total_collected).toLocaleString()}</p>
                 </div>
                 <div className="bg-card rounded-xl border border-border p-4">
-                    <p className="text-xs text-muted-foreground mb-1">Outstanding</p>
+                    <p className="text-xs text-muted-foreground mb-1">Outstanding ({monthLabel})</p>
                     <p className="text-2xl font-bold text-destructive">Rs. {Number(summary.total_outstanding).toLocaleString()}</p>
                 </div>
             </div>
@@ -626,7 +598,7 @@ function ReceivablesPage() {
                     ))}
                 </div>
                 <div className="w-full sm:w-72">
-                    <SearchBar value={search} onChange={setSearch} placeholder="Search by invoice no. or tax invoice no..." />
+                    <SearchBar value={search} onChange={setSearch} placeholder="Search invoice no., tax invoice no. or customer..." />
                 </div>
             </div>
 

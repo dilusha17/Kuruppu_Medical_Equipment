@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\Receivable;
 use App\Models\StockBatches;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -68,6 +69,11 @@ class DashboardController extends Controller
             ->values();
 
         $lowStockItems = $lowStockProducts->count();
+
+        // Value of the stock on hand at purchase price (no selling price is stored per batch).
+        $stockValue = StockBatches::where('current_quantity', '>', 0)
+            ->whereHas('product')
+            ->sum(DB::raw('current_quantity * purchase_price'));
 
         // ── Recent Sales ──
         $recentSales = Invoice::with('customer')
@@ -154,6 +160,7 @@ class DashboardController extends Controller
                 'available_products' => $availableProducts,
                 'out_of_stock'       => $outOfStock,
                 'low_stock_count'    => $lowStockItems,
+                'stock_value'        => round((float) $stockValue, 2),
             ],
             'recent_sales'     => $recentSales,
             'low_stock_alerts' => $lowStockAlerts,

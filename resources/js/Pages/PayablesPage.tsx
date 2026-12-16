@@ -681,6 +681,7 @@ import { toast } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
 import axios from 'axios';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
+import NumberedPagination from '@/components/shared/NumberedPagination';
 
 type Tab = 'grn' | 'expenses';
 
@@ -716,6 +717,8 @@ interface PaymentRecord {
     user?:  { name: string };
 }
 
+const PAGE_SIZE = 50;
+
 function PayablesPage() {
     const { user } = useAuth();
     const canDelete = user?.role === 'owner' || user?.role === 'admin';
@@ -725,6 +728,7 @@ function PayablesPage() {
     const [search,       setSearch]       = useState('');
     const [statusFilter, setStatusFilter] = useState<'all' | 'outstanding' | 'paid'>('outstanding');
     const [loading,      setLoading]      = useState(false);
+    const [page,         setPage]         = useState(1);
 
     // Deposit accounts
     const [depositAccounts, setDepositAccounts] = useState<{ id: number; name: string; type: string }[]>([]);
@@ -794,9 +798,15 @@ function PayablesPage() {
     };
 
     // Summary
-    const totalGRNPayable     = grns.reduce((s, g) => s + Number(g.total_amount), 0);
-    const totalGRNOutstanding = grns.reduce((s, g) => s + Number(g.outstanding), 0);
-    const totalExpense        = expenses.reduce((s, e) => s + Number(e.amount), 0);
+    // The cards cover this month's GRNs and expenses; the tables below list every month.
+    const thisMonth           = format(new Date(), 'yyyy-MM');
+    const monthLabel          = format(new Date(), 'MMM yyyy');
+    const monthGRNs           = grns.filter((g) => g.received_date?.startsWith(thisMonth));
+    const totalGRNPayable     = monthGRNs.reduce((s, g) => s + Number(g.total_amount), 0);
+    const totalGRNOutstanding = monthGRNs.reduce((s, g) => s + Number(g.outstanding), 0);
+    const totalExpense        = expenses
+        .filter((e) => String(e.date).startsWith(thisMonth))
+        .reduce((s, e) => s + Number(e.amount), 0);
     const totalOutstanding    = totalGRNOutstanding;
 
     // Filtered
@@ -811,10 +821,22 @@ function PayablesPage() {
     });
 
     const filteredExpenses = expenses.filter((e) => {
-        return e.expense_number.toLowerCase().includes(search.toLowerCase()) ||
+        const matchSearch = e.expense_number.toLowerCase().includes(search.toLowerCase()) ||
             e.description.toLowerCase().includes(search.toLowerCase()) ||
             e.category.toLowerCase().includes(search.toLowerCase());
+        const matchStatus = statusFilter === 'all' ||
+            (statusFilter === 'outstanding' && Number(e.balance) > 0) ||
+            (statusFilter === 'paid' && Number(e.balance) <= 0);
+        return matchSearch && matchStatus;
     });
+
+    // Paging is done here, so the totals, search and status filter still cover every row.
+    const activeCount = tab === 'grn' ? filteredGRNs.length : filteredExpenses.length;
+    const lastPage    = Math.max(1, Math.ceil(activeCount / PAGE_SIZE));
+    const currentPage = Math.min(page, lastPage); // a delete can remove the last page
+    const pageStart   = (currentPage - 1) * PAGE_SIZE;
+
+    useEffect(() => { setPage(1); }, [tab, search, statusFilter]);
 
     // Open payment modal
     const openPay = (id: number, number: string, type: 'grn' | 'expense', outstanding: number) => {
@@ -951,15 +973,15 @@ function PayablesPage() {
             {/* Summary Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <div className="bg-card rounded-xl border border-border p-4">
-                    <p className="text-xs text-muted-foreground mb-1">Total GRN Payable</p>
+                    <p className="text-xs text-muted-foreground mb-1">Total GRN Payable ({monthLabel})</p>
                     <p className="text-xl font-bold text-primary">Rs. {totalGRNPayable.toLocaleString()}</p>
                 </div>
                 <div className="bg-card rounded-xl border border-border p-4">
-                    <p className="text-xs text-muted-foreground mb-1">Total Expenses</p>
+                    <p className="text-xs text-muted-foreground mb-1">Total Expenses ({monthLabel})</p>
                     <p className="text-xl font-bold text-primary">Rs. {totalExpense.toLocaleString()}</p>
                 </div>
                 <div className="bg-card rounded-xl border border-border p-4">
-                    <p className="text-xs text-muted-foreground mb-1">GRN Outstanding</p>
+                    <p className="text-xs text-muted-foreground mb-1">GRN Outstanding ({monthLabel})</p>
                     <p className="text-xl font-bold text-destructive">Rs. {totalGRNOutstanding.toLocaleString()}</p>
                 </div>
             </div>
@@ -1018,7 +1040,7 @@ function PayablesPage() {
                             <tbody>
                                 {filteredGRNs.length === 0 ? (
                                     <tr><td colSpan={9} className="text-center py-10 text-sm text-muted-foreground">No GRNs found.</td></tr>
-                                ) : filteredGRNs.map((g) => (
+                                ) : filteredGRNs.slice(pageStart, pageStart + PAGE_SIZE).map((g) => (
                                     <tr key={g.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                                         <td className="px-4 py-3 text-sm font-medium text-primary font-mono">{g.grn_number}</td>
                                         <td className="px-4 py-3 text-sm font-mono">{g.tax_invoice_no || '-'}</td>
@@ -1077,7 +1099,7 @@ function PayablesPage() {
                             <tbody>
                                 {filteredExpenses.length === 0 ? (
                                     <tr><td colSpan={8} className="text-center py-10 text-sm text-muted-foreground">No expenses found.</td></tr>
-                                ) : filteredExpenses.map((e) => (
+                                ) : filteredExpenses.slice(pageStart, pageStart + PAGE_SIZE).map((e) => (
                                     <tr key={e.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                                         <td className="px-4 py-3 text-sm font-medium text-primary font-mono">{e.expense_number}</td>
                                         <td className="px-4 py-3 text-sm">{e.date}</td>
@@ -1107,6 +1129,8 @@ function PayablesPage() {
                     </div>
                 </div>
             )}
+
+            <NumberedPagination currentPage={currentPage} lastPage={lastPage} total={activeCount} onPageChange={setPage} />
 
             {/* Record Payment Modal */}
             <Modal open={payOpen} onClose={() => setPayOpen(false)} title="Record Payment Made">

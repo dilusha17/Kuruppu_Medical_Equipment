@@ -57,8 +57,13 @@ class TaxInvoiceApiController extends Controller
 
     public function history(Request $request)
     {
-        $query = TaxInvoice::with(['invoice:id,invoice_number', 'customer:id,name'])
-            ->orderBy('created_at', 'desc');
+        // withTrashed(): a voided tax invoice may belong to an invoice that was deleted afterwards.
+        $query = TaxInvoice::with([
+                'invoice' => fn($q) => $q->withTrashed()->select('id', 'invoice_number'),
+                'customer:id,name',
+            ])
+            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -77,7 +82,7 @@ class TaxInvoiceApiController extends Controller
             });
         }
 
-        $results = $query->get()->map(function ($vi) {
+        $results = $query->paginate(50)->through(function ($vi) {
             return [
                 'id'                  => $vi->id,
                 'vat_invoice_number'  => $vi->vat_invoice_number,
@@ -85,10 +90,13 @@ class TaxInvoiceApiController extends Controller
                 'total_amount'        => $vi->total_amount,
                 'created_at'          => $vi->created_at,
                 'invoice'             => $vi->invoice,
+                'voided_at'           => $vi->voided_at,
+                'void_reason'         => $vi->void_reason,
                 'customer'            => $vi->customer,
             ];
         });
 
-        return response()->json(['data' => $results]);
+        // Serialises as { data, current_page, last_page, total, ... }.
+        return response()->json($results);
     }
 }

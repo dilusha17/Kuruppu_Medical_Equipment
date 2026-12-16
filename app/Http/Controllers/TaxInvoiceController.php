@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\BusinessEntity;
 use App\Models\Invoice;
@@ -79,11 +80,42 @@ class TaxInvoiceController extends Controller
         }
     }
 
+    public function void(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'reason' => 'required|string|max:255',
+        ]);
+
+        return DB::transaction(function () use ($validated, $id) {
+            $taxInvoice = TaxInvoice::lockForUpdate()->findOrFail($id);
+
+            if ($taxInvoice->voided_at) {
+                return response()->json(['message' => 'This tax invoice is already voided.'], 422);
+            }
+
+            // The row stays, so its number is never issued again.
+            $taxInvoice->update([
+                'voided_at'   => now(),
+                'void_reason' => $validated['reason'],
+                'voided_by'   => Auth::id(),
+            ]);
+
+            // Frees the invoice for a new tax invoice.
+            Invoice::whereKey($taxInvoice->invoice_id)->update(['is_vat_invoice_issued' => false]);
+
+            return response()->json(['message' => 'Tax invoice voided.']);
+        });
+    }
+
     public function viewHistoryPdf(Request $request)
     {
         try {
             $id         = $request->input('id');
             $vatInvoice = TaxInvoice::with(['customer', 'invoice.items.stockBatch.product', 'invoice.paymentMethod'])->findOrFail($id);
+            if ($vatInvoice->voided_at) {
+                return response()->json(['message' => 'This tax invoice is voided and cannot be reprinted.'], 422);
+            }
+
             $invoice    = $vatInvoice->invoice;
             $customer   = $vatInvoice->customer;
             $customerVat = DB::table('customers_vat_details')->where('customer_id', $customer->id)->first();

@@ -220,10 +220,11 @@ class QuotationController extends Controller
     {
         $quotation = Quotation::with([
             'customer:id,name,contact_no,address',
+            'customer.vatDetail',
             'user:id,name',
             'businessEntity',
             'items:id,quotation_id,product_id,quantity,unit_price',
-            'items.product:id,generic_name',
+            'items.product:id,generic_name,sku',
         ])->findOrFail($id);
 
         $entity = $quotation->businessEntity

@@ -362,11 +362,12 @@ class InvoiceController extends Controller
     {
         $invoice = Invoice::with([
             'customer:id,name,contact_no,address',
+            'customer.vatDetail',
             'user:id,name',
             'businessEntity',
             'items:id,invoice_id,stock_batch_id,quantity,unit_price',
             'items.stockBatch:id,batch_number,product_id',
-            'items.stockBatch.product:id,generic_name',
+            'items.stockBatch.product:id,generic_name,sku',
             'receivables',
             'paymentMethod:id,name',
         ])->findOrFail($id);

@@ -248,7 +248,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import {
     DollarSign, ShoppingCart, Package, Users, TrendingUp, TrendingDown,
     AlertTriangle, Truck, PackageCheck, PackageX, ReceiptText, BadgeDollarSign,
-    Banknote, CalendarDays,
+    Banknote, CalendarDays, Boxes,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import axios from 'axios';
@@ -281,6 +281,7 @@ interface InventoryStats {
     available_products: number;
     out_of_stock:       number;
     low_stock_count:    number;
+    stock_value:        number;
 }
 
 interface RecentSale {
@@ -468,6 +469,17 @@ function DashboardPage() {
                     Inventory
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {/* Own row: the amount is too long to share one with four other cards. */}
+                    <div className="sm:col-span-2 lg:col-span-4">
+                        <StatCard
+                            title="Total Stock Value"
+                            value={`Rs. ${Number(stats.inventory.stock_value).toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
+                            icon={Boxes}
+                            iconVariant="success"
+                            trend="At purchase price"
+                            trendUp
+                        />
+                    </div>
                     <StatCard
                         title="Total Products"
                         value={String(stats.inventory.total_products)}

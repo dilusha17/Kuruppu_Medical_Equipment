@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import AppShell from '@/AppShell';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -9,7 +9,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
-import { Search, Printer, AlertCircle, CheckCircle2 } from 'lucide-react';
+import NumberedPagination from '@/components/shared/NumberedPagination';
+import Modal from '@/components/shared/Modal';
+import { Textarea } from '@/components/ui/textarea';
+import { toast } from '@/components/ui/sonner';
+import { useAuth } from '@/contexts/AuthContext';
+import { Search, Printer, AlertCircle, CheckCircle2, Ban } from 'lucide-react';
 import axios from 'axios';
 
 interface Customer { id: number; name: string; }
@@ -35,12 +40,23 @@ export default function TaxInvoicesPage() {
 
   const [history, setHistory] = useState<any[]>([]);
   const [historySearch, setHistorySearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
+  const [historyPage, setHistoryPage] = useState(1);
+  const [historyLastPage, setHistoryLastPage] = useState(1);
+  const [historyCount, setHistoryCount] = useState(0);
+  const historyRequest = useRef(0);
+
+  // Voiding (owner and admin only; the server enforces this too)
+  const { user } = useAuth();
+  const canVoid = user?.role === 'owner' || user?.role === 'admin';
+  const [voidTarget, setVoidTarget] = useState<{ id: number; number: string } | null>(null);
+  const [voidReason, setVoidReason] = useState('');
+  const [voiding, setVoiding] = useState(false);
 
   useEffect(() => {
     axios.get('/tax-invoice/customers')
       .then(res => setCustomers(Array.isArray(res.data) ? res.data : []))
       .catch(() => setCustomers([]));
-    fetchHistory();
   }, []);
 
   const handleSearchInvoices = async () => {
@@ -80,20 +96,29 @@ export default function TaxInvoicesPage() {
     }
   };
 
-  const fetchHistory = async () => {
+  const fetchHistory = async (page = historyPage) => {
+    const request = ++historyRequest.current;
     try {
-      const res = await axios.get('/tax-invoice/history', { params: { search: historySearch } });
-      const data = res.data;
-      setHistory(Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data : []);
+      const res = await axios.get('/tax-invoice/history', { params: { search: appliedSearch, page } });
+      if (request !== historyRequest.current) return; // a newer request has started
+      setHistory(res.data.data ?? []);
+      setHistoryLastPage(res.data.last_page ?? 1);
+      setHistoryCount(res.data.total ?? 0);
     } catch (e) {
-      setHistory([]);
+      if (request === historyRequest.current) setHistory([]);
     }
   };
 
+  // Search once typing pauses, starting again from the first page.
   useEffect(() => {
-    const t = setTimeout(() => fetchHistory(), 500);
+    const t = setTimeout(() => {
+      setAppliedSearch(historySearch);
+      setHistoryPage(1);
+    }, 500);
     return () => clearTimeout(t);
   }, [historySearch]);
+
+  useEffect(() => { fetchHistory(); }, [appliedSearch, historyPage]);
 
   const [isPrinting, setIsPrinting] = useState(false);
   const [reprintingId, setReprintingId] = useState<number | null>(null);
@@ -129,7 +154,9 @@ export default function TaxInvoicesPage() {
       setSelectedInvoiceId('');
       setTimeout(() => {
         handleSearchInvoices();
-        fetchHistory();
+        // The new invoice is the newest, so show the first page.
+        setHistoryPage(1);
+        fetchHistory(1);
       }, 500);
     } catch (error: any) {
       console.error('Error generating Tax invoice:', error);
@@ -157,6 +184,28 @@ export default function TaxInvoicesPage() {
       alert('Failed to reprint Tax invoice: ' + msg);
     } finally {
       setReprintingId(null);
+    }
+  };
+
+  const closeVoid = () => {
+    setVoidTarget(null);
+    setVoidReason('');
+  };
+
+  const handleVoid = async () => {
+    if (!voidTarget || !voidReason.trim()) return;
+    setVoiding(true);
+    try {
+      await axios.post(`/tax-invoice/${voidTarget.id}/void`, { reason: voidReason.trim() });
+      toast.success(`${voidTarget.number} voided.`);
+      closeVoid();
+      fetchHistory();
+      // The invoice can have a new tax invoice now.
+      if (hasSearched) handleSearchInvoices();
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || 'Failed to void the tax invoice.');
+    } finally {
+      setVoiding(false);
     }
   };
 
@@ -390,22 +439,42 @@ export default function TaxInvoicesPage() {
                     </thead>
                     <tbody>
                       {history.map(h => (
-                        <tr key={h.id} className="border-b hover:bg-muted/30">
+                        <tr key={h.id} className={`border-b hover:bg-muted/30 ${h.voided_at ? 'text-muted-foreground' : ''}`}>
                           <td className="p-2">{new Date(h.created_at).toLocaleDateString()}</td>
-                          <td className="p-2 font-mono text-xs">{h.vat_invoice_number}</td>
+                          <td className="p-2 font-mono text-xs">
+                            {h.vat_invoice_number}
+                            {h.voided_at && <div className="mt-1 font-sans">{h.void_reason}</div>}
+                          </td>
                           <td className="p-2">{h.invoice?.invoice_number}</td>
                           <td className="p-2">{h.customer?.name}</td>
-                          <td className="p-2 text-right">{Number(h.total_amount).toLocaleString()}</td>
-                          <td className="p-2 text-center">
-                            <Button
-                              onClick={() => handleReprint(h.id)}
-                              disabled={reprintingId === h.id}
-                              variant="ghost"
-                              size="sm"
-                              title="Reprint"
-                            >
-                              <Printer className="w-4 h-4" />
-                            </Button>
+                          <td className={`p-2 text-right ${h.voided_at ? 'line-through' : ''}`}>{Number(h.total_amount).toLocaleString()}</td>
+                          <td className="p-2 text-center whitespace-nowrap">
+                            {h.voided_at ? (
+                              <Badge variant="destructive">Voided</Badge>
+                            ) : (
+                              <>
+                                <Button
+                                  onClick={() => handleReprint(h.id)}
+                                  disabled={reprintingId === h.id}
+                                  variant="ghost"
+                                  size="sm"
+                                  title="Reprint"
+                                >
+                                  <Printer className="w-4 h-4" />
+                                </Button>
+                                {canVoid && (
+                                  <Button
+                                    onClick={() => setVoidTarget({ id: h.id, number: h.vat_invoice_number })}
+                                    variant="ghost"
+                                    size="sm"
+                                    title="Void"
+                                    className="hover:text-destructive"
+                                  >
+                                    <Ban className="w-4 h-4" />
+                                  </Button>
+                                )}
+                              </>
+                            )}
                           </td>
                         </tr>
                       ))}
@@ -415,10 +484,33 @@ export default function TaxInvoicesPage() {
                     </tbody>
                   </table>
                 </div>
+                <div className="mt-4">
+                  <NumberedPagination currentPage={historyPage} lastPage={historyLastPage} total={historyCount} onPageChange={setHistoryPage} />
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
         </Tabs>
+
+        <Modal open={!!voidTarget} onClose={closeVoid} title={`Void ${voidTarget?.number ?? ''}`}>
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              The number stays used and the invoice summary shows it with a value of 0. A new tax invoice can
+              then be generated for the same invoice. This cannot be undone.
+            </p>
+            <div>
+              <Label htmlFor="void-reason" className="mb-1 block">Reason</Label>
+              <Textarea id="void-reason" value={voidReason} maxLength={255} rows={3}
+                onChange={e => setVoidReason(e.target.value)} placeholder="Why is this tax invoice being voided?" />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={closeVoid}>Cancel</Button>
+              <Button variant="destructive" onClick={handleVoid} disabled={voiding || !voidReason.trim()}>
+                {voiding ? 'Voiding…' : 'Void tax invoice'}
+              </Button>
+            </div>
+          </div>
+        </Modal>
       </div>
     </AppShell>
   );

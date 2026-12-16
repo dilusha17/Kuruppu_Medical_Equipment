@@ -51,7 +51,8 @@ class Invoice extends Model
     }
 
     public function taxInvoice(): HasOne {
-        return $this->hasOne(TaxInvoice::class, 'invoice_id');
+        // Only the live one: an invoice may also have voided tax invoices.
+        return $this->hasOne(TaxInvoice::class, 'invoice_id')->whereNull('voided_at');
     }
 
     public function businessEntity(): BelongsTo {
