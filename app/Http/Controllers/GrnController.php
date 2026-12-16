@@ -95,6 +95,7 @@ class GrnController extends Controller
                 'items:id,grn_id,product_id,quantity,unit_price,batch_number,expiry_date,mfd_date',
                 'items.product:id,generic_name',
             ])
+            ->withCount('payables')
             ->latest();
 
         if ($request->filled('search')) {
@@ -314,12 +315,7 @@ class GrnController extends Controller
                 foreach ($batchesByProduct as $productId => $batch) {
                     if (in_array($productId, $matchedProductIds, true)) continue;
 
-                    $consumed = $batch->initial_quantity - $batch->current_quantity;
-                    $hasReferences = $batch->invoiceItems()->exists()
-                        || $batch->inventoryAdjustments()->exists()
-                        || \App\Models\CreditNoteItem::where('stock_batch_id', $batch->id)->exists();
-
-                    if ($consumed > 0 || $hasReferences) {
+                    if ($batch->isUsed()) {
                         throw new \Exception("Cannot remove " . ($batch->product?->generic_name ?? 'a product') . " from this GRN because its stock has already been used.");
                     }
 
@@ -440,8 +436,29 @@ class GrnController extends Controller
     {
 
         $grn = Grn::findOrFail($id);
-        $grn->items()->delete();
-        $grn->delete();
+
+        // Deleting a paid GRN would leave the money off the deposit account with nothing behind it.
+        if ($grn->payables()->exists() || $grn->paid_amount > 0) {
+            return response()->json(['message' => 'This GRN cannot be deleted because a payment has been recorded against it.'], 422);
+        }
+
+        try {
+            DB::transaction(function () use ($grn) {
+                // Take the received goods back out of stock. A refusal rolls every batch back.
+                foreach (StockBatches::where('grn_id', $grn->id)->lockForUpdate()->get() as $batch) {
+                    if ($batch->isUsed()) {
+                        throw new \DomainException("Cannot delete this GRN because stock of " . ($batch->product?->generic_name ?? 'a product') . " has already been sold or used.");
+                    }
+                    $batch->delete();
+                }
+
+                $grn->items()->delete();
+                $grn->delete();
+            });
+        } catch (\DomainException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
         return response()->json(['message' => 'GRN deleted']);
     }
 }

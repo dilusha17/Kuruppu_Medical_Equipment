@@ -273,10 +273,13 @@ interface Invoice {
     discount:       number;
     grand_total:    number;
     paid_amount:    number;
+    collected_amount: number | null;
+    credited_amount:  number | null;
     payment_method: string;
     status:         string;
     is_vat_invoice_issued: boolean;
     credit_notes_count: number;
+    credit_status:  'revoked' | 'partially_revoked' | null;
     items:          InvoiceItem[];
 }
 
@@ -343,10 +346,35 @@ function InvoiceHistoryPage() {
         }
     };
 
+    const hasPayment = (inv: Invoice) => Number(inv.collected_amount ?? 0) > 0 || Number(inv.paid_amount) > 0;
+
     const statusColor = (status: string) => {
         if (status === 'paid')    return 'bg-green-500/10 text-green-600';
         if (status === 'partial') return 'bg-yellow-500/10 text-yellow-600';
         return 'bg-destructive/10 text-destructive';
+    };
+
+    const rowColor = (creditStatus: Invoice['credit_status']) => {
+        if (creditStatus === 'revoked')           return 'bg-gray-200 hover:bg-gray-300/70 dark:bg-gray-700/50 dark:hover:bg-gray-700/70';
+        if (creditStatus === 'partially_revoked') return 'bg-blue-100/70 hover:bg-blue-100 dark:bg-blue-900/30 dark:hover:bg-blue-900/45';
+        return 'hover:bg-muted/30';
+    };
+
+    // One badge per invoice. Revoked wins (nothing was actually paid on a fully credited
+    // invoice), then Paid, then Partially Revoked, then the payment status.
+    const statusBadges = (inv: Invoice) => {
+        const [label, color] =
+            inv.credit_status === 'revoked'
+                ? ['Revoked', 'bg-gray-500/20 text-gray-700 dark:text-gray-300']
+                : inv.status !== 'paid' && inv.credit_status === 'partially_revoked'
+                    ? ['Partially Revoked', 'bg-blue-500/15 text-blue-700 dark:text-blue-300']
+                    : [inv.status, statusColor(inv.status)];
+
+        return (
+            <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize whitespace-nowrap ${color}`}>
+                {label}
+            </span>
+        );
     };
 
     return (
@@ -391,7 +419,7 @@ function InvoiceHistoryPage() {
                         </thead>
                         <tbody>
                             {invoices.map((inv) => (
-                                <tr key={inv.id} className="border-b border-border last:border-0 hover:bg-muted/30">
+                                <tr key={inv.id} className={`border-b border-border last:border-0 ${rowColor(inv.credit_status)}`}>
                                     <td className="px-4 py-3 text-sm font-medium text-primary font-mono">
                                         {inv.invoice_number}
                                     </td>
@@ -409,9 +437,7 @@ function InvoiceHistoryPage() {
                                         Rs. {Number(inv.grand_total).toLocaleString()}
                                     </td>
                                     <td className="px-4 py-3">
-                                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${statusColor(inv.status)}`}>
-                                            {inv.status}
-                                        </span>
+                                        {statusBadges(inv)}
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="flex items-center justify-end gap-1">
@@ -436,16 +462,20 @@ function InvoiceHistoryPage() {
                                                     <Pencil className="h-3.5 w-3.5" />
                                                 </button>
                                             )}
-                                            <button onClick={() => setDeleteId(inv.id)}
-                                                disabled={inv.is_vat_invoice_issued || inv.credit_notes_count > 0}
-                                                title={inv.is_vat_invoice_issued
-                                                    ? 'Cannot delete: a tax invoice has been issued for this invoice'
-                                                    : inv.credit_notes_count > 0
-                                                        ? 'Cannot delete: a credit note has been issued against this invoice'
-                                                        : 'Delete invoice'}
-                                                className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent">
-                                                <Trash2 className="h-3.5 w-3.5" />
-                                            </button>
+                                            {canEdit && (
+                                                <button onClick={() => setDeleteId(inv.id)}
+                                                    disabled={inv.is_vat_invoice_issued || inv.credit_notes_count > 0 || hasPayment(inv)}
+                                                    title={inv.is_vat_invoice_issued
+                                                        ? 'Cannot delete: a tax invoice has been issued for this invoice'
+                                                        : inv.credit_notes_count > 0
+                                                            ? 'Cannot delete: a credit note has been issued against this invoice'
+                                                            : hasPayment(inv)
+                                                                ? 'Cannot delete: a payment has been recorded against this invoice'
+                                                                : 'Delete invoice'}
+                                                    className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent">
+                                                    <Trash2 className="h-3.5 w-3.5" />
+                                                </button>
+                                            )}
                                         </div>
                                     </td>
                                 </tr>
@@ -501,14 +531,12 @@ function InvoiceHistoryPage() {
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">Paid</span>
                                     <span className="font-medium text-green-600">
-                                        Rs. {Number(viewInv.paid_amount).toLocaleString()}
+                                        Rs. {Number(viewInv.collected_amount ?? 0).toLocaleString()}
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">Status</span>
-                                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${statusColor(viewInv.status)}`}>
-                                        {viewInv.status}
-                                    </span>
+                                    {statusBadges(viewInv)}
                                 </div>
                             </div>
 
@@ -585,10 +613,16 @@ function InvoiceHistoryPage() {
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">Paid</span>
-                                    <span className="text-green-600">Rs. {Number(viewInv.paid_amount).toLocaleString()}</span>
+                                    <span className="text-green-600">Rs. {Number(viewInv.collected_amount ?? 0).toLocaleString()}</span>
                                 </div>
+                                {Number(viewInv.credited_amount) > 0 && (
+                                    <div className="flex justify-between">
+                                        <span className="text-muted-foreground">Credit Notes</span>
+                                        <span>- Rs. {Number(viewInv.credited_amount).toLocaleString()}</span>
+                                    </div>
+                                )}
                                 {(() => {
-                                    const balance = Number(viewInv.grand_total) - Number(viewInv.paid_amount);
+                                    const balance = Number(viewInv.grand_total) - Number(viewInv.collected_amount ?? 0) - Number(viewInv.credited_amount ?? 0);
                                     return balance > 0 ? (
                                         <div className="flex justify-between">
                                             <span className="text-muted-foreground">Balance</span>

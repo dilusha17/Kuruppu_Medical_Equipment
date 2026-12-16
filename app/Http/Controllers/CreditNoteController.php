@@ -10,6 +10,7 @@ use App\Models\InvoiceItems;
 use App\Models\StockBatches;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class CreditNoteController extends Controller
@@ -30,14 +31,19 @@ class CreditNoteController extends Controller
             return response()->json([]);
         }
 
-        $invoices = Invoice::with('customer:id,name')
-            ->where('invoice_number', 'like', "%{$query}%")
+        // Match either the invoice number (INV-0012) or its tax invoice number (26JUL_TAX_00014).
+        $invoices = Invoice::with(['customer:id,name', 'taxInvoice:id,invoice_id,vat_invoice_number'])
+            ->where(function ($q) use ($query) {
+                $q->where('invoice_number', 'like', "%{$query}%")
+                  ->orWhereHas('taxInvoice', fn ($t) => $t->where('vat_invoice_number', 'like', "%{$query}%"));
+            })
             ->latest()
             ->limit(20)
             ->get(['id', 'invoice_number', 'invoice_date', 'customer_id', 'grand_total'])
             ->map(fn ($inv) => [
                 'id'             => $inv->id,
                 'invoice_number' => $inv->invoice_number,
+                'tax_invoice_no' => $inv->taxInvoice?->vat_invoice_number,
                 'invoice_date'   => $inv->invoice_date,
                 'customer'       => $inv->customer?->name ?? 'Walk-in Customer',
                 'grand_total'    => $inv->grand_total,
@@ -51,12 +57,16 @@ class CreditNoteController extends Controller
 
         $invoice = Invoice::with([
             'customer:id,name,contact_no,address',
+            'taxInvoice:id,invoice_id,vat_invoice_number',
             'items.stockBatch:id,batch_number,product_id',
             'items.stockBatch.product:id,generic_name',
         ])->findOrFail($id);
 
         $items = $invoice->items->map(function ($item) {
-            $alreadyCredited = CreditNoteItem::where('invoice_item_id', $item->id)->sum('quantity');
+            // Excess rows are extra goods beyond the invoice, so they never use up creditable quantity.
+            $alreadyCredited = CreditNoteItem::where('invoice_item_id', $item->id)
+                ->where('reason', '!=', 'excess')
+                ->sum('quantity');
             return [
                 'invoice_item_id'    => $item->id,
                 'stock_batch_id'     => $item->stock_batch_id,
@@ -73,6 +83,7 @@ class CreditNoteController extends Controller
             'invoice' => [
                 'id'             => $invoice->id,
                 'invoice_number' => $invoice->invoice_number,
+                'tax_invoice_no' => $invoice->taxInvoice?->vat_invoice_number,
                 'invoice_date'   => $invoice->invoice_date,
                 'customer_id'    => $invoice->customer_id,
                 'customer'       => $invoice->customer?->name ?? 'Walk-in Customer',
@@ -98,7 +109,8 @@ class CreditNoteController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('credit_note_number', 'like', "%{$search}%")
-                  ->orWhereHas('invoice', fn ($q) => $q->where('invoice_number', 'like', "%{$search}%"));
+                  ->orWhereHas('invoice', fn ($q) => $q->where('invoice_number', 'like', "%{$search}%")
+                      ->orWhereHas('taxInvoice', fn ($t) => $t->where('vat_invoice_number', 'like', "%{$search}%")));
             });
         }
 
@@ -113,6 +125,7 @@ class CreditNoteController extends Controller
 
         $creditNote = CreditNote::with([
             'invoice:id,invoice_number,invoice_date,grand_total',
+            'invoice.taxInvoice:id,invoice_id,vat_invoice_number',
             'customer:id,name,contact_no,address',
             'businessEntity:id,name',
             'user:id,name',
@@ -129,7 +142,6 @@ class CreditNoteController extends Controller
             'invoice_id'                    => 'required|exists:invoices,id',
             'credit_note_date'               => 'required|date',
             'notes'                           => 'nullable|string',
-            'user_id'                         => 'required|exists:users,id',
             'items'                           => 'required|array|min:1',
             'items.*.invoice_item_id'        => 'required|exists:invoice_items,id',
             'items.*.quantity'                => 'required|integer|min:1',
@@ -150,7 +162,8 @@ class CreditNoteController extends Controller
                 'invoice_id'          => $invoice->id,
                 'customer_id'         => $invoice->customer_id,
                 'business_entity_id'  => $invoice->business_entity_id,
-                'user_id'             => $validated['user_id'],
+                // Taken from the session, never from the request, so it can't be faked.
+                'user_id'             => Auth::id(),
                 'credit_note_date'    => $validated['credit_note_date'],
                 'notes'               => $validated['notes'] ?? null,
                 'sub_total'           => 0,
@@ -172,7 +185,9 @@ class CreditNoteController extends Controller
                 // Excess isn't capped by the invoiced quantity — those units were never on the
                 // invoice to begin with, so the only real limit is available stock (checked below).
                 if ($reason !== 'excess') {
-                    $alreadyCredited = CreditNoteItem::where('invoice_item_id', $invoiceItem->id)->sum('quantity');
+                    $alreadyCredited = CreditNoteItem::where('invoice_item_id', $invoiceItem->id)
+                        ->where('reason', '!=', 'excess')
+                        ->sum('quantity');
                     $creditableQty   = $invoiceItem->quantity - $alreadyCredited;
 
                     if ($row['quantity'] > $creditableQty) {
@@ -184,6 +199,7 @@ class CreditNoteController extends Controller
 
                 // Shortage/Return/Cancelled: the goods never actually left (or came back), so restock.
                 // Excess: extra goods beyond what was invoiced went out, so deduct stock for them.
+                //         It changes stock only — the customer's bill is not reduced (see subtotal below).
                 // Damage: user chooses whether the returned goods go back to stock or are written off.
                 if ($reason === 'shortage' || $reason === 'return' || $reason === 'cancelled') {
                     $batch->update(['current_quantity' => $batch->current_quantity + $row['quantity']]);
@@ -214,7 +230,10 @@ class CreditNoteController extends Controller
                     'restock_action'   => $storedRestockAction,
                 ]);
 
-                $subTotal += $row['quantity'] * $invoiceItem->unit_price;
+                // Excess affects stock only; it must not reduce what the customer owes.
+                if ($reason !== 'excess') {
+                    $subTotal += $row['quantity'] * $invoiceItem->unit_price;
+                }
             }
 
             $vatAmount  = $subTotal * ($invoice->vat_percentage / 100);
@@ -241,6 +260,7 @@ class CreditNoteController extends Controller
 
         $creditNote = CreditNote::with([
             'invoice:id,invoice_number,invoice_date',
+            'invoice.taxInvoice:id,invoice_id,vat_invoice_number',
             'customer:id,name,contact_no,address',
             'businessEntity',
             'user:id,name',
@@ -267,15 +287,40 @@ class CreditNoteController extends Controller
 
     public function delete($id) {
 
+        try {
         DB::transaction(function () use ($id) {
-            $creditNote = CreditNote::findOrFail($id);
+            $creditNote = CreditNote::with('items.stockBatch.product')->findOrFail($id);
             $invoice    = Invoice::findOrFail($creditNote->invoice_id);
+
+            // Undo exactly what issuing this credit note did to stock.
+            foreach ($creditNote->items as $item) {
+                $batch = StockBatches::lockForUpdate()->find($item->stock_batch_id);
+                if (!$batch) {
+                    continue;
+                }
+
+                if ($item->restock_action === 'restocked') {
+                    // Goods were added back when issued, so take them out again.
+                    if ($item->quantity > $batch->current_quantity) {
+                        throw new \DomainException("Cannot delete: stock for " . ($item->stockBatch?->product?->generic_name ?? 'item') . " (batch {$batch->batch_number}) has already been used. Current stock: {$batch->current_quantity}, needed: {$item->quantity}");
+                    }
+                    $batch->update(['current_quantity' => $batch->current_quantity - $item->quantity]);
+                } elseif ($item->restock_action === 'deducted') {
+                    // Excess was deducted when issued, so put it back.
+                    $batch->update(['current_quantity' => $batch->current_quantity + $item->quantity]);
+                }
+                // 'written_off' never touched stock, so there is nothing to reverse.
+            }
 
             $creditNote->items()->delete();
             $creditNote->delete();
 
             $invoice->syncPaymentStatus();
         });
+        } catch (\DomainException $e) {
+            // Only the stock message above is meant for the user; anything else stays a normal error.
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
 
         return response()->json(['message' => 'Credit note deleted']);
     }

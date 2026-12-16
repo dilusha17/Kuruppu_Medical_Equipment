@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Grn;
 use App\Models\Expense;
 use App\Models\Payable;
@@ -24,6 +25,7 @@ class PayableController extends Controller
                 return [
                     'id'           => $grn->id,
                     'grn_number'   => $grn->grn_number,
+                    'tax_invoice_no' => $grn->supplier_invoice_no,
                     'received_date'=> $grn->received_date?->format('Y-m-d'),
                     'supplier'     => $grn->supplier?->name,
                     'total_amount' => $grn->total_amount,
@@ -85,7 +87,6 @@ class PayableController extends Controller
             'amount'             => 'required|numeric|min:0',
             'paid_amount'        => 'nullable|numeric|min:0|lte:amount',
             'notes'              => 'nullable|string',
-            'user_id'            => 'required|exists:users,id',
             'deposit_account_id' => 'nullable|exists:deposit_accounts,id',
         ]);
 
@@ -110,7 +111,7 @@ class PayableController extends Controller
                 'paid_amount'        => $paidAmount,
                 'balance'            => $validated['amount'] - $paidAmount,
                 'notes'              => $validated['notes'] ?? null,
-                'user_id'            => $validated['user_id'],
+                'user_id'            => Auth::id(),
                 'deposit_account_id' => $validated['deposit_account_id'] ?? null,
             ]);
 
@@ -133,8 +134,18 @@ class PayableController extends Controller
     
     public function deleteExpense($id) {
 
-        $expense = Expense::findOrFail($id);
-        $expense->delete();
+        DB::transaction(function () use ($id) {
+            $expense = Expense::lockForUpdate()->findOrFail($id);
+
+            // Undo what storeExpense took out of the deposit account.
+            if ($expense->deposit_account_id && $expense->paid_amount > 0) {
+                DepositAccount::where('id', $expense->deposit_account_id)
+                    ->increment('current_balance', $expense->paid_amount);
+            }
+
+            $expense->delete();
+        });
+
         return response()->json(['message' => 'Expense deleted']);
     }
 

@@ -123,8 +123,12 @@ class InvoiceController extends Controller
                 'items:id,invoice_id,stock_batch_id,quantity,unit_price',
                 'items.stockBatch:id,batch_number,product_id',
                 'items.stockBatch.product:id,generic_name',
+                'creditNotes:id,invoice_id',
+                'creditNotes.items:id,credit_note_id,invoice_item_id,quantity,reason',
             ])
             ->withCount('creditNotes')
+            ->withSum('receivables as collected_amount', 'amount')
+            ->withSum('creditNotes as credited_amount', 'grand_total')
             ->latest();
 
         if ($request->filled('search')) {
@@ -143,7 +147,16 @@ class InvoiceController extends Controller
             $query->where('business_entity_id', $request->business_entity_id);
         }
 
-        return response()->json($query->paginate(50));
+        $invoices = $query->paginate(50);
+
+        $invoices->getCollection()->transform(function (Invoice $invoice) {
+            $invoice->setAttribute('credit_status', $invoice->creditStatus());
+            // Only needed to work out the status above; no need to send it to the page.
+            $invoice->unsetRelation('creditNotes');
+            return $invoice;
+        });
+
+        return response()->json($invoices);
     }
 
     public function store(Request $request) {
@@ -151,7 +164,6 @@ class InvoiceController extends Controller
         $validated = $request->validate([
             'business_entity_id' => 'nullable|exists:business_entities,id',
             'customer_id'        => 'required|exists:customers,id',
-            'user_id'            => 'required|exists:users,id',
             'po_number'          => 'nullable|string|max:100',
             'invoice_date'       => 'required|date',
             'sub_total'          => 'required|numeric',
@@ -190,7 +202,7 @@ class InvoiceController extends Controller
                 'business_entity_id'=> $validated['business_entity_id'] ?? null,
                 'po_number'         => $validated['po_number'] ?? null,
                 'customer_id'       => $validated['customer_id'],
-                'user_id'        => $validated['user_id'],
+                'user_id'        => Auth::id(),
                 'invoice_date'   => $validated['invoice_date'],
                 'sub_total'      => $validated['sub_total'],
                 'discount'       => $validated['discount'],
@@ -404,8 +416,24 @@ class InvoiceController extends Controller
             return response()->json(['message' => 'This invoice cannot be deleted because a credit note has been issued against it.'], 422);
         }
 
-        $invoice->items()->delete();
-        $invoice->delete();
+        // Deleting a paid invoice would leave the money on the deposit account with nothing behind it.
+        if ($invoice->receivables()->exists() || $invoice->paid_amount > 0) {
+            return response()->json(['message' => 'This invoice cannot be deleted because a payment has been recorded against it.'], 422);
+        }
+
+        DB::transaction(function () use ($invoice) {
+            // Put the invoiced goods back into stock before removing the invoice.
+            foreach ($invoice->items as $item) {
+                $batch = StockBatches::lockForUpdate()->find($item->stock_batch_id);
+                if ($batch) {
+                    $batch->update(['current_quantity' => $batch->current_quantity + $item->quantity]);
+                }
+            }
+
+            $invoice->items()->delete();
+            $invoice->delete();
+        });
+
         return response()->json(['message' => 'Invoice deleted']);
     }
 }

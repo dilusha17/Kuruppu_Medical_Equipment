@@ -320,7 +320,6 @@
 import { Head, router, usePage } from '@inertiajs/react';
 import AppShell from '@/AppShell';
 import React, { useEffect, useRef, useState } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Combobox } from '@/components/ui/combobox';
@@ -366,7 +365,6 @@ interface Customer {
 const WALK_IN_ID = 1; // default walk-in customer id
 
 function InvoicePage() {
-    const { user } = useAuth();
     const { editId } = usePage().props as { editId?: number };
 
     const [invoiceNum,     setInvoiceNum]     = useState('INV-0001');
@@ -648,7 +646,6 @@ function InvoicePage() {
             const payload = {
                 business_entity_id: businessEntityId ? Number(businessEntityId) : null,
                 customer_id:    Number(selectedCustomer),
-                user_id:        user?.id,
                 po_number:      poNumber || null,
                 invoice_date:   invoiceDate,
                 sub_total:      subTotal,

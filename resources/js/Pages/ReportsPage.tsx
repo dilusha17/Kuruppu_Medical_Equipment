@@ -126,6 +126,7 @@ function OutstandingReport() {
                                 <thead>
                                     <tr className="border-b border-border bg-muted/50">
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Invoice #</th>
+                                        <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Tax Invoice No.</th>
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Date</th>
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Customer</th>
                                         <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">Total</th>
@@ -136,10 +137,11 @@ function OutstandingReport() {
                                 </thead>
                                 <tbody>
                                     {data.invoices.length === 0 ? (
-                                        <tr><td colSpan={7} className="text-center py-10 text-sm text-muted-foreground">No outstanding invoices found.</td></tr>
+                                        <tr><td colSpan={8} className="text-center py-10 text-sm text-muted-foreground">No outstanding invoices found.</td></tr>
                                     ) : data.invoices.map((inv: any) => (
                                         <tr key={inv.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                                             <td className="px-4 py-3 text-sm font-mono text-primary">{inv.invoice_number}</td>
+                                            <td className="px-4 py-3 text-sm font-mono whitespace-nowrap">{inv.tax_invoice_no ?? '-'}</td>
                                             <td className="px-4 py-3 text-sm">{inv.invoice_date}</td>
                                             <td className="px-4 py-3 text-sm">{inv.customer}</td>
                                             <td className="px-4 py-3 text-sm text-right">Rs. {Number(inv.grand_total).toLocaleString()}</td>

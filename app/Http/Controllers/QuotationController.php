@@ -15,6 +15,7 @@ use App\Models\StockBatches;
 use App\Models\DepositAccount;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class QuotationController extends Controller
@@ -70,7 +71,6 @@ class QuotationController extends Controller
         $validated = $request->validate([
             'business_entity_id' => 'nullable|exists:business_entities,id',
             'customer_id'        => 'required|exists:customers,id',
-            'user_id'            => 'required|exists:users,id',
             'po_number'          => 'nullable|string|max:100',
             'quotation_date'     => 'required|date',
             'sub_total'          => 'required|numeric',
@@ -94,7 +94,7 @@ class QuotationController extends Controller
                 'business_entity_id' => $validated['business_entity_id'] ?? null,
                 'po_number'          => $validated['po_number'] ?? null,
                 'customer_id'        => $validated['customer_id'],
-                'user_id'            => $validated['user_id'],
+                'user_id'            => Auth::id(),
                 'quotation_date'     => $validated['quotation_date'],
                 'sub_total'          => $validated['sub_total'],
                 'discount'           => $validated['discount'],

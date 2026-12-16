@@ -16,8 +16,8 @@
         .summary-bar .lbl { font-size: 8pt; text-transform: uppercase; color: #777; }
         .summary-bar .val { font-size: 12pt; font-weight: bold; }
         .data-tbl { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        .data-tbl th, .data-tbl td { padding: 7px 8px; border-bottom: 1px solid #ddd; text-align: left; }
-        .data-tbl th { font-weight: bold; text-transform: uppercase; font-size: 8pt; letter-spacing: 0.5px; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+        .data-tbl th, .data-tbl td { padding: 6px 4px; border-bottom: 1px solid #ddd; text-align: left; font-size: 8pt; }
+        .data-tbl th { font-weight: bold; text-transform: uppercase; font-size: 7pt; border-top: 1px solid #000; border-bottom: 1px solid #000; }
         .data-tbl td.r, .data-tbl th.r { text-align: right; }
         .data-tbl tfoot td { border-top: 2px solid #000; font-weight: bold; }
         .footer { position: fixed; bottom: 0; width: 100%; border-top: 1px solid #000; padding-top: 8px; font-size: 7pt; }
@@ -46,14 +46,15 @@
     <table class="data-tbl">
         <thead>
             <tr>
-                <th style="width:5%">#</th>
-                <th style="width:15%">Invoice #</th>
-                <th style="width:12%">Date</th>
-                <th style="width:22%">Customer</th>
-                <th class="r" style="width:14%">Total</th>
-                <th class="r" style="width:14%">Collected</th>
-                <th class="r" style="width:14%">Outstanding</th>
-                <th class="r" style="width:8%">Days</th>
+                <th style="width:4%">#</th>
+                <th style="width:10%">Invoice #</th>
+                <th style="width:17%">Tax Invoice No.</th>
+                <th style="width:11%">Date</th>
+                <th style="width:17%">Customer</th>
+                <th class="r" style="width:12%">Total</th>
+                <th class="r" style="width:12%">Collected</th>
+                <th class="r" style="width:12%">Outstanding</th>
+                <th class="r" style="width:5%">Days</th>
             </tr>
         </thead>
         <tbody>
@@ -61,6 +62,7 @@
             <tr>
                 <td>{{ $i + 1 }}</td>
                 <td>{{ $inv['invoice_number'] }}</td>
+                <td>{{ $inv['tax_invoice_no'] ?? '-' }}</td>
                 <td>{{ $inv['invoice_date'] }}</td>
                 <td>{{ $inv['customer'] }}</td>
                 <td class="r">{{ number_format($inv['grand_total'], 2) }}</td>
@@ -72,9 +74,9 @@
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="4">TOTAL</td>
+                <td colspan="5">TOTAL</td>
                 <td class="r">{{ number_format($data['total_invoiced'], 2) }}</td>
-                <td class="r">{{ number_format($data['total_invoiced'] - $data['total_outstanding'], 2) }}</td>
+                <td class="r">{{ number_format($data['total_collected'], 2) }}</td>
                 <td class="r" style="color: #c0392b;">{{ number_format($data['total_outstanding'], 2) }}</td>
                 <td></td>
             </tr>

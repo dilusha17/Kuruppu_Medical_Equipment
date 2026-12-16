@@ -74,7 +74,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/show/{id}',      [InvoiceController::class, 'show']);
         Route::post('/store',         [InvoiceController::class, 'store']);
         Route::post('/update/{id}',   [InvoiceController::class, 'update']);
-        Route::delete('/delete/{id}', [InvoiceController::class, 'delete']);
+        Route::delete('/delete/{id}', [InvoiceController::class, 'delete'])->middleware('owner_or_admin');
     });
 
     // ── Credit Notes ──────────────────────────────────────────────────────
@@ -88,7 +88,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/all',            [CreditNoteController::class, 'all']);
         Route::get('/show/{id}',      [CreditNoteController::class, 'show']);
         Route::post('/store',         [CreditNoteController::class, 'store']);
-        Route::delete('/delete/{id}', [CreditNoteController::class, 'delete']);
+        Route::delete('/delete/{id}', [CreditNoteController::class, 'delete'])->middleware('owner_or_admin');
     });
 
     // ── Quotation ──────────────────────────────────────────────────────────
@@ -104,7 +104,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/store',         [QuotationController::class, 'store']);
         Route::post('/update/{id}',   [QuotationController::class, 'update']);
         Route::post('/issue-invoice', [QuotationController::class, 'issueInvoice']);
-        Route::delete('/delete/{id}', [QuotationController::class, 'delete']);
+        Route::delete('/delete/{id}', [QuotationController::class, 'delete'])->middleware('owner_or_admin');
     });
 
     // ── GRN ────────────────────────────────────────────────────────────────
@@ -119,7 +119,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/show/{id}',      [GrnController::class, 'show']);
         Route::post('/store',         [GrnController::class, 'store']);
         Route::post('/update/{id}',   [GrnController::class, 'update']);
-        Route::delete('/delete/{id}', [GrnController::class, 'delete']);
+        Route::delete('/delete/{id}', [GrnController::class, 'delete'])->middleware('owner_or_admin');
     });
 
     // ── Products ───────────────────────────────────────────────────────────
@@ -244,7 +244,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/history/{type}/{id}',    [PayableController::class, 'paymentHistory']);
         Route::get('/expense/next-number',    [PayableController::class, 'nextExpenseNumber']);
         Route::post('/expense/store',         [PayableController::class, 'storeExpense']);
-        Route::delete('/expense/{id}',        [PayableController::class, 'deleteExpense']);
+        Route::delete('/expense/{id}',        [PayableController::class, 'deleteExpense'])->middleware('owner_or_admin');
         Route::post('/payment',               [PayableController::class, 'recordPayment']);
     });
 

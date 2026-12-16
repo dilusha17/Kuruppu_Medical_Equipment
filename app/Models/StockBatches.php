@@ -21,6 +21,15 @@ class StockBatches extends Model
         'user_id'
     ];
 
+    // True once any of the batch has been sold, used or otherwise recorded against.
+    public function isUsed(): bool {
+        return $this->initial_quantity - $this->current_quantity > 0
+            || $this->invoiceItems()->exists()
+            // withTrashed(): the model declares soft deletes, but the table has no deleted_at column.
+            || $this->inventoryAdjustments()->withTrashed()->exists()
+            || CreditNoteItem::where('stock_batch_id', $this->id)->exists();
+    }
+
     public function product(): BelongsTo {
         return $this->belongsTo(Product::class, 'product_id');
     }

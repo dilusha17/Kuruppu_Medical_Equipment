@@ -478,7 +478,6 @@
 import { Head } from '@inertiajs/react';
 import AppShell from '@/AppShell';
 import React, { useEffect, useState } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
 import SearchBar from '@/components/shared/SearchBar';
 import { FloatingInput } from '@/components/ui/floating-input';
 import { Button } from '@/components/ui/button';
@@ -531,7 +530,6 @@ const adjTypeOptions = [
 ];
 
 function StockPage() {
-  const { user } = useAuth();
 
   const [stock, setStock] = useState<StockBatch[]>([]);
   const [search, setSearch] = useState('');
@@ -596,7 +594,6 @@ const handleSaveOpeningStock = async () => {
             purchase_price: Number(stockForm.purchase_price || 0),
             batch_number:   stockForm.batch_number  || null,
             expiry_date:    stockForm.expiry_date   || null,
-            user_id:        user?.id,
         });
 
         // Add to stock list
@@ -651,7 +648,6 @@ const productOptions = products.map((p) => ({
         type: adjForm.type,
         description: adjForm.description || null,
         date: adjForm.date,
-        user_id: user?.id,
       });
 
       // Update stock in state

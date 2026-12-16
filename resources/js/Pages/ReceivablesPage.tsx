@@ -366,6 +366,7 @@ import { cn } from '@/lib/utils';
 import axios from 'axios';
 
 interface InvoiceReceivable {
+    tax_invoice_no: string | null;
     id:             number;
     invoice_number: string;
     invoice_date:   string;
@@ -625,7 +626,7 @@ function ReceivablesPage() {
                     ))}
                 </div>
                 <div className="w-full sm:w-72">
-                    <SearchBar value={search} onChange={setSearch} placeholder="Search by invoice number..." />
+                    <SearchBar value={search} onChange={setSearch} placeholder="Search by invoice no. or tax invoice no..." />
                 </div>
             </div>
 
@@ -642,6 +643,7 @@ function ReceivablesPage() {
                                         className="rounded border-border" />
                                 </th>
                                 <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Invoice #</th>
+                                <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Tax Invoice No.</th>
                                 <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Date</th>
                                 <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Customer</th>
                                 <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">Total</th>
@@ -653,7 +655,7 @@ function ReceivablesPage() {
                         </thead>
                         <tbody>
                             {invoices.length === 0 ? (
-                                <tr><td colSpan={9} className="text-center py-10 text-sm text-muted-foreground">
+                                <tr><td colSpan={10} className="text-center py-10 text-sm text-muted-foreground">
                                     {loading ? 'Loading...' : 'No invoices found.'}
                                 </td></tr>
                             ) : invoices.map((inv) => (
@@ -668,6 +670,7 @@ function ReceivablesPage() {
                                         )}
                                     </td>
                                     <td className="px-4 py-3 text-sm font-medium text-primary font-mono">{inv.invoice_number}</td>
+                                    <td className="px-4 py-3 text-sm font-mono whitespace-nowrap">{inv.tax_invoice_no ?? '-'}</td>
                                     <td className="px-4 py-3 text-sm">{inv.invoice_date}</td>
                                     <td className="px-4 py-3 text-sm">{inv.customer}</td>
                                     <td className="px-4 py-3 text-sm font-semibold text-right">Rs. {Number(inv.grand_total).toLocaleString()}</td>

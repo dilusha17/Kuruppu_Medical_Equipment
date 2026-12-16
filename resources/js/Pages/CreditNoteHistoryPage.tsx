@@ -9,6 +9,7 @@ import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import { Eye, Printer, Trash2 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import axios from 'axios';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface CreditNoteItem {
     id: number;
@@ -50,6 +51,9 @@ function CreditNoteHistoryPage() {
 
     const [viewRow, setViewRow] = useState<CreditNoteRow | null>(null);
     const [deleteId, setDeleteId] = useState<number | null>(null);
+    const { user } = useAuth();
+    // The server enforces this too; hiding the button just avoids a dead click.
+    const canDelete = user?.role === 'owner' || user?.role === 'admin';
 
     const fetchRows = async (pg: number, q?: string, date?: string) => {
         setLoading(true);
@@ -140,9 +144,11 @@ function CreditNoteHistoryPage() {
                                                 <button onClick={() => window.open('/credit-note/print/' + row.id, '_blank')} className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground" title="Print">
                                                     <Printer className="h-3.5 w-3.5" />
                                                 </button>
-                                                <button onClick={() => setDeleteId(row.id)} className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive" title="Delete">
-                                                    <Trash2 className="h-3.5 w-3.5" />
-                                                </button>
+                                                {canDelete && (
+                                                    <button onClick={() => setDeleteId(row.id)} className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive" title="Delete">
+                                                        <Trash2 className="h-3.5 w-3.5" />
+                                                    </button>
+                                                )}
                                             </div>
                                         </td>
                                     </tr>
