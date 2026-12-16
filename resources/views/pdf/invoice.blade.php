@@ -3,103 +3,72 @@
 <head>
     <meta charset="utf-8">
     <title>Invoice {{ $invoice->invoice_number }}</title>
-    <style>
-        @page { margin: 15mm; size: 9.5in 11in portrait; }
-        * { box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; font-size: 10pt; color: #000; line-height: 1.4; margin: 0; padding: 0 0 30px 0; }
-        .company-header { font-size: 10pt; font-weight: bold; margin: 0; text-transform: uppercase; }
-        .doc-title { font-size: 32pt; font-weight: bold; letter-spacing: 2px; margin: 10px 0 20px 0; text-transform: uppercase; }
-        .header-meta { width: 100%; border-bottom: 1px solid #000; padding-bottom: 5px; margin-bottom: 20px; }
-        .header-meta td { font-size: 11pt; vertical-align: bottom; }
-        .info-table { width: 100%; border-collapse: collapse; border-top: 1px solid #000; border-bottom: 1px solid #000; margin-bottom: 30px; }
-        .info-table td { width: 50%; padding: 15px; vertical-align: top; }
-        .info-table .right-col { border-left: 1px solid #000; }
-        .info-title { font-size: 13pt; font-weight: bold; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 1px; }
-        .info-text { font-size: 11pt; margin: 0 0 3px 0; }
-        .items-tbl { width: 100%; border-collapse: collapse; margin-bottom: 30px; page-break-inside: auto; }
-        .items-tbl thead { display: table-header-group; }
-        .items-tbl tr { page-break-inside: avoid; page-break-after: auto; }
-        .items-tbl th, .items-tbl td { padding: 10px; border-bottom: 1px solid #000; text-align: left; }
-        .items-tbl th { font-weight: bold; text-transform: uppercase; font-size: 9pt; letter-spacing: 0.5px; border-top: 1px solid #000; }
-        .items-tbl th.r, .items-tbl td.r { text-align: right; }
-        .summary-table { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
-        .summary-table td { vertical-align: top; }
-        .notes-section { width: 60%; padding-right: 20px; }
-        .totals-section { width: 40%; }
-        .totals-tbl { width: 100%; border-collapse: collapse; }
-        .totals-tbl td { padding: 8px 10px; border-bottom: 1px solid #ddd; }
-        .totals-tbl td.lbl { font-weight: bold; text-transform: uppercase; font-size: 9pt; }
-        .totals-tbl td.amt { text-align: right; }
-        .grand-total { background-color: #f5f5f5; }
-        .payment-history { width: 100%; margin-top: 30px; page-break-inside: auto; }
-        .payment-history-title { font-size: 10pt; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #000; padding-bottom: 5px; margin-bottom: 8px; page-break-after: avoid; }
-        .history-tbl { width: 100%; border-collapse: collapse; page-break-inside: auto; }
-        .history-tbl thead { display: table-header-group; }
-        .history-tbl tr { page-break-inside: avoid; page-break-after: auto; }
-        .history-tbl th, .history-tbl td { padding: 7px 10px; border-bottom: 1px solid #ddd; font-size: 9pt; text-align: left; }
-        .history-tbl th { font-weight: bold; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.5px; border-top: 1px solid #000; border-bottom: 1px solid #000; }
-        .history-tbl td.r, .history-tbl th.r { text-align: right; }
-        .signing-section { position: fixed; bottom: 45px; width: 100%; }
-        .footer { position: fixed; bottom: 0px; width: 100%; border-top: 1px solid #000; padding-top: 10px; font-size: 8pt; }
-        .footer-table { width: 100%; }
-        .footer-table td { vertical-align: middle; }
-        .footer-left { text-align: left; }
-        .footer-right { text-align: right; }
-    </style>
+    @include('pdf.partials.document-styles')
 </head>
 <body>
-    <p class="company-header">
-        {{ $company->company_name ?? 'COMPANY NAME' }}<br>
-        @if($company->company_address ?? false) <span style="font-weight: normal">{{ $company->company_address }}</span><br> @endif
-        <span style="font-weight: normal; font-size: 9pt;">+94 71 42 37 505, +94 11 291 60 11, FAX: +94 11 291 60 11</span><br>
-        <span style="font-weight: normal; font-size: 10pt; text-transform: lowercase;">info@kuruppusafety.com | www.kuruppusafety.com</span>
-    </p>
+    {{-- Fixed blocks must come first so that they repeat on every page. --}}
+    <div class="page-foot">
+        @include('pdf.partials.signatures', ['preparedBy' => $invoice->user?->name])
+        <p class="foot-note" style="text-align: center;">Cheques should be in favor of {{ $company->company_name ?: 'COMPANY NAME' }} Crossed and A/C payee only.</p>
+    </div>
 
-    <h1 class="doc-title">INVOICE</h1>
+    @include('pdf.partials.document-header', ['title' => 'Invoice'])
 
-    <table class="header-meta">
+    @php
+        $customer    = $invoice->customer;
+        $vatDetail   = $customer?->vatDetail;
+        $invoiceDate = $invoice->invoice_date ? \Carbon\Carbon::parse($invoice->invoice_date) : null;
+
+        $totalPaid = $invoice->receivables->sum('amount');
+        $balance   = round(($invoice->grand_total ?? 0) - $totalPaid, 2);
+        $vatAmount = round(($invoice->grand_total ?? 0) - ($invoice->sub_total ?? 0) + ($invoice->discount ?? 0), 2);
+        $vatRate   = (float) ($invoice->vat_percentage ?? 0);
+    @endphp
+
+    <table class="parties">
         <tr>
-            <td style="text-align: left;">{{ $invoice->invoice_number }}</td>
-            @if($invoice->po_number)
-                <td style="text-align: center;">PO No: {{ $invoice->po_number }}</td>
-            @endif
-            <td style="text-align: right;">Date: {{ $invoice->invoice_date ? \Carbon\Carbon::parse($invoice->invoice_date)->format('d/m/Y') : '—' }}</td>
+            <td style="width: 32%;">
+                <span class="party-label">Bill to</span><br>
+                {{ $vatDetail?->company_name ?: ($customer?->name ?? 'Walk-in Customer') }}
+                @if($vatDetail?->company_address ?: $customer?->address)<br>{{ $vatDetail?->company_address ?: $customer?->address }}@endif
+                @if($vatDetail?->vat_number)<br>VAT No. {{ $vatDetail->vat_number }}@endif
+            </td>
+            <td style="width: 30%;">
+                <span class="party-label">Ship to</span><br>
+                {{ $customer?->name ?? 'Walk-in Customer' }}
+                @if($customer?->address)<br>{{ $customer->address }}@endif
+                @if($customer?->contact_no)<br>{{ $customer->contact_no }}@endif
+            </td>
+            <td style="width: 38%; padding-right: 0;">
+                <table class="doc-meta">
+                    <tr><td class="k">Invoice No.</td><td>{{ $invoice->invoice_number }}</td></tr>
+                    <tr><td class="k">Date</td><td>{{ $invoiceDate?->format('d/m/Y') ?? '—' }}</td></tr>
+                    <tr><td class="k">Due date</td><td>{{ $invoiceDate?->copy()->addDays(30)->format('d/m/Y') ?? '—' }}</td></tr>
+                    <tr><td class="k">Terms</td><td>Net 30</td></tr>
+                    @if($invoice->po_number)
+                        <tr><td class="k">PO No.</td><td>{{ $invoice->po_number }}</td></tr>
+                    @endif
+                </table>
+            </td>
         </tr>
     </table>
 
-    <table class="info-table">
-        <tr>
-            <td>
-                <p class="info-title">CUSTOMER DETAILS </p>
-                <p class="info-text"><strong>{{ $invoice->customer?->name ?? '—' }}</strong></p>
-                @if($invoice->customer?->address) <p class="info-text">{{ $invoice->customer->address }}</p> @endif
-                @if($invoice->customer?->contact_no) <p class="info-text">{{ $invoice->customer->contact_no }}</p> @endif
-            </td>
-            <td class="right-col">
-                <p class="info-title">INVOICE DETAILS</p>
-                @if($invoice->user?->name) <p class="info-text"><strong>Issued by:</strong> {{ $invoice->user->name }}</p> @endif
-                @if($invoice->paymentMethod?->name) <p class="info-text"><strong>Payment:</strong> {{ ucfirst($invoice->paymentMethod->name) }}</p> @endif
-                <p class="info-text"><strong>Status:</strong> {{ strtoupper($invoice->status ?? 'UNPAID') }}</p>
-            </td>
-        </tr>
-    </table>
-
-    <table class="items-tbl">
+    <table class="items">
         <thead>
             <tr>
-                <th style="width:5%;">NO</th>
-                <th style="width:32%;">DESCRIPTION</th>
-                <th style="width:20%;">BATCH</th>
-                <th class="r" style="width:6%;">QTY</th>
-                <th class="r" style="width:15%;">PRICE</th>
-                <th class="r" style="width:22%;">AMOUNT</th>
+                <th style="width: 27%;">Product</th>
+                <th style="width: 21%;">SKU</th>
+                <th style="width: 18%;">Batch</th>
+                <th class="r" style="width: 8%;">Qty</th>
+                <th class="r" style="width: 11%;">Rate</th>
+                <th class="r" style="width: 15%;">Amount</th>
             </tr>
         </thead>
         <tbody>
-            @foreach($invoice->items as $i => $item)
+            @foreach($invoice->items as $item)
                 <tr>
-                    <td>{{ $i + 1 }}</td>
-                    <td>{{ $item->stockBatch?->product?->generic_name ?? '—' }}</td>
+                    <td class="b">{{ $item->stockBatch?->product?->generic_name ?? '—' }}</td>
+                    <td>{{ $item->stockBatch?->product?->sku ?? '—' }}</td>
                     <td>{{ $item->stockBatch?->batch_number ?? '—' }}</td>
                     <td class="r">{{ $item->quantity }}</td>
                     <td class="r">{{ number_format($item->unit_price, 2) }}</td>
@@ -109,94 +78,79 @@
         </tbody>
     </table>
 
-    @php
-        $totalPaid      = $invoice->receivables->sum('amount');
-        $invoiceBalance = ($invoice->grand_total ?? 0) - $totalPaid;
-        $vatPct         = $invoice->vat_percentage ?? 0;
-        $vatAmount      = ($invoice->grand_total ?? 0) - ($invoice->sub_total ?? 0) + ($invoice->discount ?? 0);
-    @endphp
-    <table class="summary-table">
-        <tr>
-            <td class="notes-section"></td>
-            <td class="totals-section">
-                <table class="totals-tbl">
-                    <tr><td class="lbl">SUB TOTAL</td><td class="amt">{{ number_format($invoice->sub_total ?? 0, 2) }}</td></tr>
-                    @if(($invoice->discount ?? 0) > 0)
-                        <tr><td class="lbl">DISCOUNT</td><td class="amt">-{{ number_format($invoice->discount, 2) }}</td></tr>
-                    @endif
-                    @if($vatAmount > 0)
-                        <tr><td class="lbl">VAT ({{ $vatPct }}%)</td><td class="amt">{{ number_format($vatAmount, 2) }}</td></tr>
-                    @endif
-                    <tr class="grand-total">
-                        <td class="lbl" style="border-bottom: none;">TOTAL</td>
-                        <td class="amt" style="border-bottom: none; font-weight: bold;">{{ number_format($invoice->grand_total ?? 0, 2) }}</td>
-                    </tr>
-                    <tr>
-                        <td class="lbl">PAID</td>
-                        <td class="amt">{{ number_format($totalPaid, 2) }}</td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" style="border-bottom: none;">{{ $invoiceBalance > 0 ? 'BALANCE DUE' : 'CHANGE' }}</td>
-                        <td class="amt" style="border-bottom: none; font-weight: bold; color: {{ $invoiceBalance > 0 ? '#c0392b' : '#27ae60' }}">
-                            {{ number_format(abs($invoiceBalance), 2) }}</td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
+    <div class="separator"></div>
 
-    @if($invoice->receivables->count() > 0)
-    <div class="payment-history">
-        <p class="payment-history-title">Payment History</p>
-        <table class="history-tbl">
-            <thead>
-                <tr>
-                    <th style="width:5%">#</th>
-                    <th style="width:25%">Date</th>
-                    <th class="r" style="width:25%">Amount</th>
-                    <th style="width:45%">Note</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($invoice->receivables as $ri => $receipt)
-                <tr>
-                    <td>{{ $ri + 1 }}</td>
-                    <td>{{ \Carbon\Carbon::parse($receipt->dateTime)->format('d/m/Y') }}</td>
-                    <td class="r">{{ number_format($receipt->amount, 2) }}</td>
-                    <td>{{ $receipt->note ?? '—' }}</td>
-                </tr>
-                @endforeach
-            </tbody>
+    <div class="totals-wrap">
+        <table>
+            <tr>
+                <td style="width: 46%;"></td>
+                <td style="width: 54%;">
+                    <table class="totals">
+                        <tr><td class="lbl">Subtotal</td><td class="amt">{{ number_format($invoice->sub_total ?? 0, 2) }}</td></tr>
+                        @if(($invoice->discount ?? 0) > 0)
+                            <tr><td class="lbl">Discount</td><td class="amt">-{{ number_format($invoice->discount, 2) }}</td></tr>
+                        @endif
+                        <tr><td class="lbl">Tax</td><td class="amt">{{ number_format(max(0, $vatAmount), 2) }}</td></tr>
+                        <tr><td class="lbl">Total</td><td class="amt">{{ number_format($invoice->grand_total ?? 0, 2) }}</td></tr>
+                        @if($totalPaid > 0)
+                            <tr><td class="lbl">Paid</td><td class="amt">{{ number_format($totalPaid, 2) }}</td></tr>
+                        @endif
+                        @if($balance < 0)
+                            <tr><td class="lbl">Change</td><td class="amt">{{ number_format(abs($balance), 2) }}</td></tr>
+                        @endif
+                        <tr class="balance"><td class="lbl">Balance due</td><td class="amt">Rs.{{ number_format(max(0, $balance), 2) }}</td></tr>
+                    </table>
+                </td>
+            </tr>
         </table>
     </div>
+
+    @if($vatAmount > 0)
+        <div class="section" style="page-break-inside: avoid;">
+            <p class="section-title">Tax summary</p>
+            <table class="items">
+                <thead>
+                    <tr>
+                        <th class="r" style="width: 34%;">Rate</th>
+                        <th class="r" style="width: 33%;">Tax</th>
+                        <th class="r" style="width: 33%;">Net</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="r">VAT @ {{ rtrim(rtrim(number_format($vatRate, 2), '0'), '.') }}%</td>
+                        <td class="r">{{ number_format($vatAmount, 2) }}</td>
+                        <td class="r">{{ number_format(($invoice->sub_total ?? 0) - ($invoice->discount ?? 0), 2) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     @endif
 
-    <div class="signing-section">
-        <table style="width: 80%; margin: 0 auto; border-collapse: collapse;">
-            <tr>
-                <td style="width: 30%; text-align: center; border-bottom: 1px dotted #000; height: 30px; vertical-align: bottom;">&nbsp;</td>
-                <td style="width: 5%;">&nbsp;</td>
-                <td style="width: 30%; text-align: center; border-bottom: 1px dotted #000; height: 30px; vertical-align: bottom;">&nbsp;</td>
-                <td style="width: 5%;">&nbsp;</td>
-                <td style="width: 30%; text-align: center; border-bottom: 1px dotted #000; height: 30px; vertical-align: bottom;">&nbsp;</td>
-            </tr>
-            <tr>
-                <td style="text-align: center; font-size: 9pt; font-weight: bold; padding-top: 4px;">Prepared By</td>
-                <td>&nbsp;</td>
-                <td style="text-align: center; font-size: 9pt; font-weight: bold; padding-top: 4px;">Checked By</td>
-                <td>&nbsp;</td>
-                <td style="text-align: center; font-size: 9pt; font-weight: bold; padding-top: 4px;">Received By</td>
-            </tr>
-        </table>
-    </div>
-
-    <div class="footer">
-        <table class="footer-table">
-            <tr>
-                <td class="footer-left">Check should be in favour of {{ $company->company_name ?? 'COMPANY NAME' }} crossed and A/C payee only</td>
-                <td class="footer-right">Generated: {{ \Carbon\Carbon::now()->format('d M Y') }}</td>
-            </tr>
-        </table>
-    </div>
+    @if($invoice->receivables->count() > 0)
+        <div class="section">
+            <p class="section-title">Payment history</p>
+            <table class="items">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">#</th>
+                        <th style="width: 22%;">Date</th>
+                        <th class="r" style="width: 22%;">Amount</th>
+                        <th style="width: 50%; padding-left: 20px;">Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($invoice->receivables as $i => $receipt)
+                        <tr>
+                            <td>{{ $i + 1 }}</td>
+                            <td>{{ \Carbon\Carbon::parse($receipt->dateTime)->format('d/m/Y') }}</td>
+                            <td class="r">{{ number_format($receipt->amount, 2) }}</td>
+                            <td style="padding-left: 20px;">{{ $receipt->note ?? '—' }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
 </body>
 </html>

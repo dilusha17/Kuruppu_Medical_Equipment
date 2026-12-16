@@ -266,6 +266,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tax-invoice/history',    [TaxInvoiceApiController::class, 'history']);
     Route::post('/tax-invoice/generate',  [TaxInvoiceController::class, 'generatePdf']);
     Route::post('/tax-invoice/reprint',   [TaxInvoiceController::class, 'viewHistoryPdf']);
+    Route::post('/tax-invoice/{id}/void', [TaxInvoiceController::class, 'void'])->middleware('owner_or_admin');
 
     // ── Business Entities ──────────────────────────────────────────────────
     Route::prefix('/business-entities')->group(function () {

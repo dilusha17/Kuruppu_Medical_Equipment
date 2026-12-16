@@ -42,8 +42,8 @@ class ReportController extends Controller
             ->whereIn('status', ['unpaid', 'partial'])
             ->where('invoice_date', '<=', $cutoff);
 
-        if ($request->filled('customer_id')) {
-            $query->where('customer_id', $request->customer_id);
+        if ($customerIds = $this->customerIds($request)) {
+            $query->whereIn('customer_id', $customerIds);
         }
 
         return $query->latest('invoice_date')->get()->map(function ($inv) {
@@ -63,6 +63,30 @@ class ReportController extends Controller
                 'days_overdue'   => (int) Carbon::parse($inv->invoice_date)->diffInDays(Carbon::now()),
             ];
         })->filter(fn($i) => $i['outstanding'] > 0)->values();
+    }
+
+    // The customer filter arrives as a comma-separated list, e.g. customer_ids=3,8,12.
+    private function customerIds(Request $request): array
+    {
+        $request->validate(['customer_ids' => ['nullable', 'string', 'regex:/^\d+(,\d+)*$/']]);
+
+        return $request->filled('customer_ids')
+            ? array_values(array_unique(array_map('intval', explode(',', $request->customer_ids))))
+            : [];
+    }
+
+    // Names of the filtered customers for a PDF heading; null when not filtered.
+    private function customerNames(Request $request): ?string
+    {
+        $ids = $this->customerIds($request);
+        if (!$ids) {
+            return null;
+        }
+
+        $names = Customers::whereIn('id', $ids)->orderBy('name')->pluck('name');
+        $shown = $names->take(5)->implode(', ');
+
+        return $names->count() > 5 ? $shown . ' +' . ($names->count() - 5) . ' more' : $shown;
     }
 
     public function profitLoss(Request $request)
@@ -173,9 +197,7 @@ class ReportController extends Controller
             'count'             => $data->count(),
         ];
 
-        $customerName = $request->filled('customer_id')
-            ? Customers::find($request->customer_id)?->name
-            : null;
+        $customerName = $this->customerNames($request);
 
         $pdf = Pdf::loadView('pdf.report-outstanding', [
             'data'     => $reportData,
@@ -483,7 +505,9 @@ class ReportController extends Controller
         $query = $this->buildInvoiceSummaryQuery($from, $to, $request->customer_id);
 
         $totals = DB::query()->fromSub($query, 'combined')
-            ->selectRaw('SUM(sub_total) AS sum_net, SUM(vat_amount) AS sum_vat')
+            // Voided tax invoices are listed but carry no value.
+            ->selectRaw('SUM(CASE WHEN voided_at IS NULL THEN sub_total ELSE 0 END) AS sum_net,
+                         SUM(CASE WHEN voided_at IS NULL THEN vat_amount ELSE 0 END) AS sum_vat')
             ->first();
 
         $records = $query->orderByDesc('vat_invoice_date')
@@ -517,34 +541,40 @@ class ReportController extends Controller
         $from = Carbon::parse($request->date_from)->startOfDay();
         $to   = Carbon::parse($request->date_to)->endOfDay();
 
+        // Tax invoice numbers look like 26OCT_PH93_01289. Sorting them as text would order by
+        // month and customer code, so sort by year and then the running number, which restarts yearly.
         $rows = $this->buildInvoiceSummaryQuery($from, $to, $request->customer_id)
-            ->orderBy('vat_invoice_date')
-            ->orderBy('vat_invoice_number')
-            ->get();
+            ->get()
+            ->sortBy([
+                fn($a, $b) => substr($a->vat_invoice_number, 0, 2) <=> substr($b->vat_invoice_number, 0, 2),
+                fn($a, $b) => $this->runningNumber($a->vat_invoice_number) <=> $this->runningNumber($b->vat_invoice_number),
+            ])
+            ->values();
 
         $filename = 'invoice-summary-' . $request->date_from . '-to-' . $request->date_to . '.csv';
 
         return new StreamedResponse(function () use ($rows) {
             $h = fopen('php://output', 'w');
             fputcsv($h, ['#', 'Invoice Date', 'Tax Invoice No', "Purchaser's TIN",
-                         'Name of the Purchaser', 'Value of Supply', 'VAT Amount']);
+                         'Name of the Purchaser', 'Description', 'Value of Supply', 'VAT Amount']);
 
             $sumNet = $sumVat = 0.0;
             foreach ($rows as $i => $row) {
                 $mapped = $this->mapInvoiceSummaryRow($row, 0, $i);
-                $sumNet += (float) $row->sub_total;
-                $sumVat += (float) $row->vat_amount;
+                $sumNet += $mapped['net_amount'];
+                $sumVat += $mapped['vat_amount'];
                 fputcsv($h, [
                     $mapped['serial_no'],
                     $mapped['invoice_date'],
                     $mapped['tax_invoice_no'],
                     $mapped['tin'],
                     $mapped['purchaser_name'],
-                    number_format($row->sub_total, 2, '.', ''),
-                    number_format($row->vat_amount, 2, '.', ''),
+                    $mapped['description'],
+                    number_format($mapped['net_amount'], 2, '.', ''),
+                    number_format($mapped['vat_amount'], 2, '.', ''),
                 ]);
             }
-            fputcsv($h, ['', '', '', '', '', number_format($sumNet, 2, '.', ''), number_format($sumVat, 2, '.', '')]);
+            fputcsv($h, ['', '', '', '', '', '', number_format($sumNet, 2, '.', ''), number_format($sumVat, 2, '.', '')]);
             fclose($h);
         }, 200, [
             'Content-Type'        => 'text/csv',
@@ -553,10 +583,21 @@ class ReportController extends Controller
         ]);
     }
 
+    // The last run of digits in a document number: 01289 in 26OCT_PH93_01289, 911 in "911".
+    private function runningNumber(?string $number): int
+    {
+        return preg_match('/(\d+)\D*$/', (string) $number, $match) ? (int) $match[1] : 0;
+    }
+
     private function buildInvoiceSummaryQuery(Carbon $from, Carbon $to, $customerId = null)
     {
         $query = TaxInvoice::query()
-            ->with(['customer.vatDetail'])
+            ->with([
+                'customer.vatDetail',
+                // Deleted products and categories still describe the documents that used them.
+                'invoice.items.stockBatch.product' => fn($q) => $q->withTrashed(),
+                'invoice.items.stockBatch.product.category' => fn($q) => $q->withTrashed(),
+            ])
             ->whereBetween('vat_invoice_date', [$from, $to]);
 
         if ($customerId) {
@@ -572,6 +613,7 @@ class ReportController extends Controller
         $vatNumber = $vatDetail?->vat_number;
         $tin       = $vatNumber ? substr($vatNumber, 0, 9) : '';
         $name      = $vatDetail?->company_name ?: ($row->customer?->name ?? '—');
+        $voided    = $row->voided_at !== null;
 
         return [
             'id'              => $row->id,
@@ -580,9 +622,22 @@ class ReportController extends Controller
             'tax_invoice_no'  => $row->vat_invoice_number,
             'tin'             => $tin,
             'purchaser_name'  => $name,
-            'net_amount'      => round((float) $row->sub_total, 2),
-            'vat_amount'      => round((float) $row->vat_amount, 2),
+            'description'     => $voided
+                ? 'Voided. ' . $row->void_reason
+                : $this->categoryNames($row->invoice?->items, fn($item) => $item->stockBatch?->product),
+            'net_amount'      => $voided ? 0.0 : round((float) $row->sub_total, 2),
+            'vat_amount'      => $voided ? 0.0 : round((float) $row->vat_amount, 2),
         ];
+    }
+
+    // The distinct product categories on a document, e.g. "Hair Net, Gloves".
+    private function categoryNames($items, callable $product): string
+    {
+        return collect($items)
+            ->map(fn($item) => $product($item)?->category?->name)
+            ->filter()
+            ->unique()
+            ->implode(', ');
     }
 
     // ── Purchase Summary (Input Tax) ──────────────────────────────────
@@ -636,17 +691,23 @@ class ReportController extends Controller
         $from = Carbon::parse($request->date_from)->startOfDay();
         $to   = Carbon::parse($request->date_to)->endOfDay();
 
+        // Supplier numbers are free text, so order by the last number in the value shown.
+        $shownNumber = fn($grn) => $grn->supplier_invoice_no ?: $grn->grn_number;
         $rows = $this->buildPurchaseSummaryQuery($from, $to, $request->supplier_id)
-            ->orderBy('received_date')
-            ->orderBy('grn_number')
-            ->get();
+            ->get()
+            ->sortBy([
+                fn($a, $b) => $this->runningNumber($shownNumber($a)) <=> $this->runningNumber($shownNumber($b)),
+                fn($a, $b) => $a->received_date <=> $b->received_date,
+                fn($a, $b) => $a->id <=> $b->id,
+            ])
+            ->values();
 
         $filename = 'purchase-summary-' . $request->date_from . '-to-' . $request->date_to . '.csv';
 
         return new StreamedResponse(function () use ($rows) {
             $h = fopen('php://output', 'w');
             fputcsv($h, ['#', 'Date', 'Tax Invoice No.', "Supplier's TIN",
-                         'Name of the Supplier', 'Value of Purchase', 'VAT Amount']);
+                         'Name of the Supplier', 'Description', 'Value of Purchase', 'VAT Amount']);
 
             $sumNet = $sumVat = 0.0;
             foreach ($rows as $i => $row) {
@@ -659,11 +720,12 @@ class ReportController extends Controller
                     $mapped['supplier_invoice_no'],
                     $mapped['tin'],
                     $mapped['supplier_name'],
+                    $mapped['description'],
                     number_format($row->sub_total, 2, '.', ''),
                     number_format($row->vat_amount, 2, '.', ''),
                 ]);
             }
-            fputcsv($h, ['', '', '', '', '', number_format($sumNet, 2, '.', ''), number_format($sumVat, 2, '.', '')]);
+            fputcsv($h, ['', '', '', '', '', '', number_format($sumNet, 2, '.', ''), number_format($sumVat, 2, '.', '')]);
             fclose($h);
         }, 200, [
             'Content-Type'        => 'text/csv',
@@ -675,8 +737,14 @@ class ReportController extends Controller
     private function buildPurchaseSummaryQuery(Carbon $from, Carbon $to, $supplierId = null)
     {
         $query = Grn::query()
-            ->with(['supplier.vatDetail'])
+            ->with([
+                'supplier.vatDetail',
+                'items.product' => fn($q) => $q->withTrashed(),
+                'items.product.category' => fn($q) => $q->withTrashed(),
+            ])
             ->where('is_vat', true)
+            // Only what the VAT-registered company (the Pvt Ltd) received.
+            ->whereHas('businessEntity', fn($q) => $q->where('is_vat_registered', true))
             ->whereBetween('received_date', [$from, $to]);
 
         if ($supplierId) {
@@ -700,6 +768,7 @@ class ReportController extends Controller
             'supplier_invoice_no' => $row->supplier_invoice_no ?: $row->grn_number,
             'tin'                 => $tin,
             'supplier_name'       => $name,
+            'description'         => $this->categoryNames($row->items, fn($item) => $item->product),
             'net_amount'          => round((float) $row->sub_total, 2),
             'vat_amount'          => round((float) $row->vat_amount, 2),
         ];
@@ -713,7 +782,6 @@ class ReportController extends Controller
             'date_from'          => 'required|date',
             'date_to'            => 'required|date|after_or_equal:date_from',
             'business_entity_id' => 'nullable|integer|exists:business_entities,id',
-            'customer_id'        => 'nullable|integer|exists:customers,id',
         ]);
 
         $from = Carbon::parse($request->date_from)->startOfDay();
@@ -743,7 +811,6 @@ class ReportController extends Controller
             'date_from'          => 'required|date',
             'date_to'            => 'required|date|after_or_equal:date_from',
             'business_entity_id' => 'nullable|integer|exists:business_entities,id',
-            'customer_id'        => 'nullable|integer|exists:customers,id',
         ]);
 
         $from = Carbon::parse($request->date_from)->startOfDay();
@@ -803,7 +870,6 @@ class ReportController extends Controller
             'date_from'          => 'required|date',
             'date_to'            => 'required|date|after_or_equal:date_from',
             'business_entity_id' => 'nullable|integer|exists:business_entities,id',
-            'customer_id'        => 'nullable|integer|exists:customers,id',
         ]);
 
         $from = Carbon::parse($request->date_from)->startOfDay();
@@ -821,9 +887,7 @@ class ReportController extends Controller
             : BusinessEntity::query()->first();
 
         $entityName = $request->filled('business_entity_id') ? $company?->name : null;
-        $customerName = $request->filled('customer_id')
-            ? Customers::find($request->customer_id)?->name
-            : null;
+        $customerName = $this->customerNames($request);
 
         $pdf = Pdf::loadView('pdf.report-sales', [
             'rows'         => $rows,
@@ -850,8 +914,8 @@ class ReportController extends Controller
             $query->where('business_entity_id', $request->business_entity_id);
         }
 
-        if ($request->filled('customer_id')) {
-            $query->where('customer_id', $request->customer_id);
+        if ($customerIds = $this->customerIds($request)) {
+            $query->whereIn('customer_id', $customerIds);
         }
 
         return $query;

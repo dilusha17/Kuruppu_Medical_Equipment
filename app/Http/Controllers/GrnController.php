@@ -395,7 +395,7 @@ class GrnController extends Controller
             'supplier:id,name,contact_no,address',
             'user:id,name',
             'items:id,grn_id,product_id,quantity,unit_price,batch_number,expiry_date',
-            'items.product:id,generic_name',
+            'items.product:id,generic_name,sku',
             'payables',
             'paymentMethod:id,name',
             'depositAccount:id,name,type',

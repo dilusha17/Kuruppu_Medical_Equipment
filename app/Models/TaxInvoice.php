@@ -17,6 +17,13 @@ class TaxInvoice extends Model
         'vat_percentage',
         'vat_amount',
         'total_amount',
+        'voided_at',
+        'void_reason',
+        'voided_by',
+    ];
+
+    protected $casts = [
+        'voided_at' => 'datetime',
     ];
 
     public function invoice()

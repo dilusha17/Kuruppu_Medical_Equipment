@@ -1,9 +1,10 @@
 import { Head } from '@inertiajs/react';
 import AppShell from '@/AppShell';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Combobox } from '@/components/ui/combobox';
+import { MultiCombobox } from '@/components/ui/multi-combobox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DatePicker } from '@/components/ui/date-picker';
 import NumberedPagination from '@/components/shared/NumberedPagination';
@@ -48,42 +49,52 @@ function ReportsPage() {
     );
 }
 
+const OUTSTANDING_PAGE_SIZE = 50;
+
 // ─── Outstanding Report ─────────────────────────────────────────────
 function OutstandingReport() {
     const [customers, setCustomers] = useState<{ id: number; name: string }[]>([]);
-    const [customerId, setCustomerId] = useState('');
+    const [customerIds, setCustomerIds] = useState<string[]>([]);
     const [period, setPeriod] = useState('30');
     const [data, setData] = useState<any>(null);
     const [loading, setLoading] = useState(false);
+    const latestRequest = useRef(0);
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
         axios.get('/customers/all').then((r) => setCustomers(r.data)).catch(() => {});
     }, []);
 
     const fetch = async () => {
+        const request = ++latestRequest.current;
         setLoading(true);
         try {
             const res = await axios.get('/reports/outstanding', {
-                params: { customer_id: customerId || undefined, period },
+                params: { customer_ids: customerIds.join(',') || undefined, period },
             });
-            setData(res.data);
+            // Ticking several customers quickly must not leave an older result on screen.
+            if (request === latestRequest.current) setData(res.data);
         } catch (e) { console.log(e); }
         finally { setLoading(false); }
     };
 
-    useEffect(() => { fetch(); }, [customerId, period]);
+    useEffect(() => { setPage(1); fetch(); }, [customerIds, period]);
 
-    const customerOptions = [
-        { value: 'all', label: 'All Customers' },
-        ...customers.map((c) => ({ value: String(c.id), label: c.name })),
-    ];
+    // Paged on screen only: the totals, PDF and CSV still cover every invoice.
+    const total       = data?.invoices.length ?? 0;
+    const lastPage    = Math.max(1, Math.ceil(total / OUTSTANDING_PAGE_SIZE));
+    const currentPage = Math.min(page, lastPage);
+    const pageStart   = (currentPage - 1) * OUTSTANDING_PAGE_SIZE;
+
+    const customerOptions = customers.map((c) => ({ value: String(c.id), label: c.name }));
+    const customerParam = customerIds.length ? `&customer_ids=${customerIds.join(',')}` : '';
 
     return (
         <div className="space-y-4">
             <div className="flex flex-col sm:flex-row gap-3">
                 <div className="w-full sm:w-64">
-                    <Combobox options={customerOptions} value={customerId} onValueChange={(v) => setCustomerId(v === 'all' ? '' : v)}
-                        placeholder="All Customers" searchPlaceholder="Search..." className="h-9 text-sm" />
+                    <MultiCombobox options={customerOptions} values={customerIds} onValuesChange={setCustomerIds}
+                        placeholder="All Customers" noun="customers" searchPlaceholder="Search..." className="h-9 text-sm" />
                 </div>
                 <Select value={period} onValueChange={setPeriod}>
                     <SelectTrigger className="w-40 h-9 text-sm"><SelectValue /></SelectTrigger>
@@ -94,11 +105,11 @@ function OutstandingReport() {
                     </SelectContent>
                 </Select>
                 <Button variant="outline" size="sm" className="h-9 gap-1.5 text-xs"
-                    onClick={() => window.open(`/reports/outstanding/pdf?period=${period}${customerId ? `&customer_id=${customerId}` : ''}`, '_blank')}>
+                    onClick={() => window.open(`/reports/outstanding/pdf?period=${period}${customerParam}`, '_blank')}>
                     <Printer className="h-3.5 w-3.5" /> Print
                 </Button>
                 <Button variant="outline" size="sm" className="h-9 gap-1.5 text-xs"
-                    onClick={() => window.open(`/reports/outstanding/csv?period=${period}${customerId ? `&customer_id=${customerId}` : ''}`, '_blank')}>
+                    onClick={() => window.open(`/reports/outstanding/csv?period=${period}${customerParam}`, '_blank')}>
                     <Download className="h-3.5 w-3.5" /> Export Excel
                 </Button>
             </div>
@@ -138,7 +149,7 @@ function OutstandingReport() {
                                 <tbody>
                                     {data.invoices.length === 0 ? (
                                         <tr><td colSpan={8} className="text-center py-10 text-sm text-muted-foreground">No outstanding invoices found.</td></tr>
-                                    ) : data.invoices.map((inv: any) => (
+                                    ) : data.invoices.slice(pageStart, pageStart + OUTSTANDING_PAGE_SIZE).map((inv: any) => (
                                         <tr key={inv.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                                             <td className="px-4 py-3 text-sm font-mono text-primary">{inv.invoice_number}</td>
                                             <td className="px-4 py-3 text-sm font-mono whitespace-nowrap">{inv.tax_invoice_no ?? '-'}</td>
@@ -161,6 +172,8 @@ function OutstandingReport() {
                             </table>
                         </div>
                     </div>
+
+                    <NumberedPagination currentPage={currentPage} lastPage={lastPage} total={total} onPageChange={setPage} />
                 </>
             )}
         </div>
@@ -519,9 +532,9 @@ function SalesReport() {
     const [entities, setEntities] = useState<{ id: number; name: string }[]>([]);
     const [entityId, setEntityId] = useState('');
     const [customers, setCustomers] = useState<{ id: number; name: string }[]>([]);
-    const [customerId, setCustomerId] = useState('');
+    const [customerIds, setCustomerIds] = useState<string[]>([]);
 
-    const [appliedFilters, setAppliedFilters] = useState<{ dateFrom: string; dateTo: string; entityId: string; customerId: string } | null>(null);
+    const [appliedFilters, setAppliedFilters] = useState<{ dateFrom: string; dateTo: string; entityId: string; customerIds: string[] } | null>(null);
     const [data, setData] = useState<any>(null);
     const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -531,7 +544,7 @@ function SalesReport() {
         axios.get('/customers/all').then((r) => setCustomers(r.data)).catch(() => {});
     }, []);
 
-    const fetchData = async (filters: { dateFrom: string; dateTo: string; entityId: string; customerId: string }, pg: number) => {
+    const fetchData = async (filters: { dateFrom: string; dateTo: string; entityId: string; customerIds: string[] }, pg: number) => {
         if (!filters.dateFrom || !filters.dateTo) return;
         setLoading(true);
         try {
@@ -540,7 +553,7 @@ function SalesReport() {
                     date_from: filters.dateFrom,
                     date_to: filters.dateTo,
                     business_entity_id: filters.entityId || undefined,
-                    customer_id: filters.customerId || undefined,
+                    customer_ids: filters.customerIds.join(',') || undefined,
                     page: pg,
                 },
             });
@@ -550,7 +563,7 @@ function SalesReport() {
     };
 
     const handleApply = () => {
-        const filters = { dateFrom, dateTo, entityId, customerId };
+        const filters = { dateFrom, dateTo, entityId, customerIds };
         setAppliedFilters(filters);
         setPage(1);
         fetchData(filters, 1);
@@ -565,16 +578,13 @@ function SalesReport() {
         { value: 'all', label: 'All Entities' },
         ...entities.map((e) => ({ value: String(e.id), label: e.name })),
     ];
-    const customerOptions = [
-        { value: 'all', label: 'All Customers' },
-        ...customers.map((c) => ({ value: String(c.id), label: c.name })),
-    ];
+    const customerOptions = customers.map((c) => ({ value: String(c.id), label: c.name }));
 
     const exportParams = () => {
         if (!appliedFilters) return null;
         const params = new URLSearchParams({ date_from: appliedFilters.dateFrom, date_to: appliedFilters.dateTo });
         if (appliedFilters.entityId) params.set('business_entity_id', appliedFilters.entityId);
-        if (appliedFilters.customerId) params.set('customer_id', appliedFilters.customerId);
+        if (appliedFilters.customerIds.length) params.set('customer_ids', appliedFilters.customerIds.join(','));
         return params;
     };
 
@@ -622,8 +632,8 @@ function SalesReport() {
                 </div>
                 <div>
                     <label className="text-xs font-medium text-muted-foreground mb-1 block">Customer</label>
-                    <Combobox options={customerOptions} value={customerId} onValueChange={(v) => setCustomerId(v === 'all' ? '' : v)}
-                        placeholder="All Customers" searchPlaceholder="Search..." className="h-9 text-sm w-56" />
+                    <MultiCombobox options={customerOptions} values={customerIds} onValuesChange={setCustomerIds}
+                        placeholder="All Customers" noun="customers" searchPlaceholder="Search..." className="h-9 text-sm w-56" />
                 </div>
                 <Button size="sm" className="h-9 gap-1.5 text-xs" onClick={handleApply} disabled={loading}>
                     Apply Filter
@@ -827,13 +837,14 @@ function InvoiceSummaryReport() {
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Tax Invoice No</th>
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Purchaser's TIN</th>
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Name of the Purchaser</th>
+                                        <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Description</th>
                                         <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">Value of Supply</th>
                                         <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">VAT Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {data.records?.data?.length === 0 ? (
-                                        <tr><td colSpan={7} className="text-center py-10 text-sm text-muted-foreground">No tax invoices found for the selected period.</td></tr>
+                                        <tr><td colSpan={8} className="text-center py-10 text-sm text-muted-foreground">No tax invoices found for the selected period.</td></tr>
                                     ) : data.records?.data?.map((row: any) => (
                                         <tr key={row.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                                             <td className="px-4 py-3 text-sm text-muted-foreground">{row.serial_no}</td>
@@ -841,6 +852,7 @@ function InvoiceSummaryReport() {
                                             <td className="px-4 py-3 text-sm font-mono text-primary">{row.tax_invoice_no}</td>
                                             <td className="px-4 py-3 text-sm font-mono">{row.tin || '—'}</td>
                                             <td className="px-4 py-3 text-sm">{row.purchaser_name}</td>
+                                            <td className="px-4 py-3 text-sm">{row.description || '—'}</td>
                                             <td className="px-4 py-3 text-sm text-right whitespace-nowrap tabular-nums">Rs. {fmt(row.net_amount)}</td>
                                             <td className="px-4 py-3 text-sm text-right whitespace-nowrap tabular-nums">Rs. {fmt(row.vat_amount)}</td>
                                         </tr>
@@ -849,7 +861,7 @@ function InvoiceSummaryReport() {
                                 {data.records?.data?.length > 0 && (
                                     <tfoot>
                                         <tr className="border-t-2 border-border bg-muted/30">
-                                            <td colSpan={5} className="px-4 py-3 text-sm font-bold">Grand Total</td>
+                                            <td colSpan={6} className="px-4 py-3 text-sm font-bold">Grand Total</td>
                                             <td className="px-4 py-3 text-sm text-right font-bold whitespace-nowrap tabular-nums">Rs. {fmt(data.totals?.sum_net ?? 0)}</td>
                                             <td className="px-4 py-3 text-sm text-right font-bold whitespace-nowrap tabular-nums">Rs. {fmt(data.totals?.sum_vat ?? 0)}</td>
                                         </tr>
@@ -967,13 +979,14 @@ function PurchaseSummaryReport() {
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Tax Invoice No.</th>
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Supplier's TIN</th>
                                         <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Name of the Supplier</th>
+                                        <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Description</th>
                                         <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">Value of Purchase</th>
                                         <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">VAT Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {data.records?.data?.length === 0 ? (
-                                        <tr><td colSpan={7} className="text-center py-10 text-sm text-muted-foreground">No VAT purchase records found for the selected period.</td></tr>
+                                        <tr><td colSpan={8} className="text-center py-10 text-sm text-muted-foreground">No VAT purchase records found for the selected period.</td></tr>
                                     ) : data.records?.data?.map((row: any) => (
                                         <tr key={row.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                                             <td className="px-4 py-3 text-sm text-muted-foreground">{row.serial_no}</td>
@@ -981,6 +994,7 @@ function PurchaseSummaryReport() {
                                             <td className="px-4 py-3 text-sm font-mono text-primary">{row.supplier_invoice_no}</td>
                                             <td className="px-4 py-3 text-sm font-mono">{row.tin || '—'}</td>
                                             <td className="px-4 py-3 text-sm">{row.supplier_name}</td>
+                                            <td className="px-4 py-3 text-sm">{row.description || '—'}</td>
                                             <td className="px-4 py-3 text-sm text-right whitespace-nowrap tabular-nums">Rs. {fmt(row.net_amount)}</td>
                                             <td className="px-4 py-3 text-sm text-right whitespace-nowrap tabular-nums">Rs. {fmt(row.vat_amount)}</td>
                                         </tr>
@@ -989,7 +1003,7 @@ function PurchaseSummaryReport() {
                                 {data.records?.data?.length > 0 && (
                                     <tfoot>
                                         <tr className="border-t-2 border-border bg-muted/30">
-                                            <td colSpan={5} className="px-4 py-3 text-sm font-bold">Grand Total</td>
+                                            <td colSpan={6} className="px-4 py-3 text-sm font-bold">Grand Total</td>
                                             <td className="px-4 py-3 text-sm text-right font-bold whitespace-nowrap tabular-nums">Rs. {fmt(data.totals?.sum_net ?? 0)}</td>
                                             <td className="px-4 py-3 text-sm text-right font-bold whitespace-nowrap tabular-nums">Rs. {fmt(data.totals?.sum_vat ?? 0)}</td>
                                         </tr>

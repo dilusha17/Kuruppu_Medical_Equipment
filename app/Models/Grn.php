@@ -45,6 +45,10 @@ class Grn extends Model
         return $this->hasMany(Payable::class, 'grns_id');
     }
     
+    public function businessEntity(): BelongsTo {
+        return $this->belongsTo(BusinessEntity::class, 'business_entity_id');
+    }
+
     public function supplier(): BelongsTo { 
         return $this->belongsTo(Suppliers::class, 'supplier_id');
     }
