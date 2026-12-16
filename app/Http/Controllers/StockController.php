@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\StockBatches;
 use App\Models\InventoryAdjustment;
 
@@ -55,7 +56,6 @@ class StockController extends Controller
             'type'        => 'required|in:sample,gift,damage,expiry,correction,other',
             'description' => 'nullable|string',
             'date'        => 'required|date',
-            'user_id'     => 'required|exists:users,id',
         ]);        
 
         $batch = StockBatches::findOrFail($batchId);     
@@ -70,7 +70,7 @@ class StockController extends Controller
         
         InventoryAdjustment::create([
             'stock_batch_id' => $batchId,
-            'user_id'        => $validated['user_id'],
+            'user_id'        => Auth::id(),
             'quantity'       => $validated['quantity'],
             'type'           => $validated['type'],
             'description'    => $validated['description'] ?? null,
@@ -93,13 +93,12 @@ class StockController extends Controller
             'purchase_price' => 'required|numeric|min:0',
             'batch_number'   => 'nullable|string',
             'expiry_date'    => 'nullable|date',
-            'user_id'        => 'required|exists:users,id',
         ]);
 
         $batch = StockBatches::create([
             'product_id'       => $validated['product_id'],
             'grn_id'           => null,
-            'user_id'          => $validated['user_id'],
+            'user_id'          => Auth::id(),
             'batch_number'     => $validated['batch_number'] ?? null,
             'expiry_date'      => $validated['expiry_date'] ?? null,
             'purchase_price'   => $validated['purchase_price'],

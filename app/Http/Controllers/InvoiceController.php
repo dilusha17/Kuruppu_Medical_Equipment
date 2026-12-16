@@ -164,7 +164,6 @@ class InvoiceController extends Controller
         $validated = $request->validate([
             'business_entity_id' => 'nullable|exists:business_entities,id',
             'customer_id'        => 'required|exists:customers,id',
-            'user_id'            => 'required|exists:users,id',
             'po_number'          => 'nullable|string|max:100',
             'invoice_date'       => 'required|date',
             'sub_total'          => 'required|numeric',
@@ -203,7 +202,7 @@ class InvoiceController extends Controller
                 'business_entity_id'=> $validated['business_entity_id'] ?? null,
                 'po_number'         => $validated['po_number'] ?? null,
                 'customer_id'       => $validated['customer_id'],
-                'user_id'        => $validated['user_id'],
+                'user_id'        => Auth::id(),
                 'invoice_date'   => $validated['invoice_date'],
                 'sub_total'      => $validated['sub_total'],
                 'discount'       => $validated['discount'],
@@ -415,6 +414,11 @@ class InvoiceController extends Controller
 
         if ($invoice->creditNotes()->exists()) {
             return response()->json(['message' => 'This invoice cannot be deleted because a credit note has been issued against it.'], 422);
+        }
+
+        // Deleting a paid invoice would leave the money on the deposit account with nothing behind it.
+        if ($invoice->receivables()->exists() || $invoice->paid_amount > 0) {
+            return response()->json(['message' => 'This invoice cannot be deleted because a payment has been recorded against it.'], 422);
         }
 
         DB::transaction(function () use ($invoice) {

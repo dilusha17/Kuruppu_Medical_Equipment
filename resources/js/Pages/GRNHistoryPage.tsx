@@ -271,6 +271,7 @@ interface Grn {
     payment_method:      string;
     payment_status:      string;
     supplier_invoice_no: string | null;
+    payables_count:      number;
     items:               GrnItem[];
 }
 
@@ -331,8 +332,8 @@ function GRNHistoryPage() {
             setDeleteId(null);
             setTotal((t) => t - 1);
             toast.success('GRN deleted.');
-        } catch (e) {
-            toast.error('Failed to delete GRN.');
+        } catch (e: any) {
+            toast.error(e.response?.data?.message || 'Failed to delete GRN.');
         }
     };
 
@@ -400,10 +401,16 @@ function GRNHistoryPage() {
                                                     <Pencil className="h-3.5 w-3.5" />
                                                 </button>
                                             )}
-                                            <button onClick={() => setDeleteId(g.id)}
-                                                className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive">
-                                                <Trash2 className="h-3.5 w-3.5" />
-                                            </button>
+                                            {canEdit && (
+                                                <button onClick={() => setDeleteId(g.id)}
+                                                    disabled={g.payables_count > 0 || Number(g.paid_amount) > 0}
+                                                    title={g.payables_count > 0 || Number(g.paid_amount) > 0
+                                                        ? 'Cannot delete: a payment has been recorded against this GRN'
+                                                        : 'Delete GRN'}
+                                                    className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent">
+                                                    <Trash2 className="h-3.5 w-3.5" />
+                                                </button>
+                                            )}
                                         </div>
                                     </td>
                                 </tr>

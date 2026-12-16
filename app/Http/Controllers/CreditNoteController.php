@@ -10,6 +10,7 @@ use App\Models\InvoiceItems;
 use App\Models\StockBatches;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class CreditNoteController extends Controller
@@ -141,7 +142,6 @@ class CreditNoteController extends Controller
             'invoice_id'                    => 'required|exists:invoices,id',
             'credit_note_date'               => 'required|date',
             'notes'                           => 'nullable|string',
-            'user_id'                         => 'required|exists:users,id',
             'items'                           => 'required|array|min:1',
             'items.*.invoice_item_id'        => 'required|exists:invoice_items,id',
             'items.*.quantity'                => 'required|integer|min:1',
@@ -162,7 +162,8 @@ class CreditNoteController extends Controller
                 'invoice_id'          => $invoice->id,
                 'customer_id'         => $invoice->customer_id,
                 'business_entity_id'  => $invoice->business_entity_id,
-                'user_id'             => $validated['user_id'],
+                // Taken from the session, never from the request, so it can't be faked.
+                'user_id'             => Auth::id(),
                 'credit_note_date'    => $validated['credit_note_date'],
                 'notes'               => $validated['notes'] ?? null,
                 'sub_total'           => 0,
@@ -301,7 +302,7 @@ class CreditNoteController extends Controller
                 if ($item->restock_action === 'restocked') {
                     // Goods were added back when issued, so take them out again.
                     if ($item->quantity > $batch->current_quantity) {
-                        throw new \Exception("Cannot delete: stock for " . ($item->stockBatch?->product?->generic_name ?? 'item') . " (batch {$batch->batch_number}) has already been used. Current stock: {$batch->current_quantity}, needed: {$item->quantity}");
+                        throw new \DomainException("Cannot delete: stock for " . ($item->stockBatch?->product?->generic_name ?? 'item') . " (batch {$batch->batch_number}) has already been used. Current stock: {$batch->current_quantity}, needed: {$item->quantity}");
                     }
                     $batch->update(['current_quantity' => $batch->current_quantity - $item->quantity]);
                 } elseif ($item->restock_action === 'deducted') {
@@ -316,7 +317,8 @@ class CreditNoteController extends Controller
 
             $invoice->syncPaymentStatus();
         });
-        } catch (\Exception $e) {
+        } catch (\DomainException $e) {
+            // Only the stock message above is meant for the user; anything else stays a normal error.
             return response()->json(['message' => $e->getMessage()], 422);
         }
 

@@ -253,11 +253,13 @@ function QuotationHistoryPage() {
                                                     <Pencil className="h-3.5 w-3.5" />
                                                 </button>
                                             )}
-                                            <button onClick={() => setDeleteId(qtn.id)}
-                                                className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive"
-                                                title="Delete">
-                                                <Trash2 className="h-3.5 w-3.5" />
-                                            </button>
+                                            {canEdit && (
+                                                <button onClick={() => setDeleteId(qtn.id)}
+                                                    className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive"
+                                                    title="Delete">
+                                                    <Trash2 className="h-3.5 w-3.5" />
+                                                </button>
+                                            )}
                                         </div>
                                     </td>
                                 </tr>

@@ -346,6 +346,8 @@ function InvoiceHistoryPage() {
         }
     };
 
+    const hasPayment = (inv: Invoice) => Number(inv.collected_amount ?? 0) > 0 || Number(inv.paid_amount) > 0;
+
     const statusColor = (status: string) => {
         if (status === 'paid')    return 'bg-green-500/10 text-green-600';
         if (status === 'partial') return 'bg-yellow-500/10 text-yellow-600';
@@ -358,26 +360,22 @@ function InvoiceHistoryPage() {
         return 'hover:bg-muted/30';
     };
 
-    // A fully revoked invoice has nothing left to pay, so its badge replaces the payment status.
-    const statusBadges = (inv: Invoice) => (
-        <div className="flex flex-wrap items-center gap-1">
-            {inv.credit_status !== 'revoked' && (
-                <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${statusColor(inv.status)}`}>
-                    {inv.status}
-                </span>
-            )}
-            {inv.credit_status === 'revoked' && (
-                <span className="text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap bg-gray-500/20 text-gray-700 dark:text-gray-300">
-                    Revoked
-                </span>
-            )}
-            {inv.credit_status === 'partially_revoked' && (
-                <span className="text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap bg-blue-500/15 text-blue-700 dark:text-blue-300">
-                    Partially Revoked
-                </span>
-            )}
-        </div>
-    );
+    // One badge per invoice. Revoked wins (nothing was actually paid on a fully credited
+    // invoice), then Paid, then Partially Revoked, then the payment status.
+    const statusBadges = (inv: Invoice) => {
+        const [label, color] =
+            inv.credit_status === 'revoked'
+                ? ['Revoked', 'bg-gray-500/20 text-gray-700 dark:text-gray-300']
+                : inv.status !== 'paid' && inv.credit_status === 'partially_revoked'
+                    ? ['Partially Revoked', 'bg-blue-500/15 text-blue-700 dark:text-blue-300']
+                    : [inv.status, statusColor(inv.status)];
+
+        return (
+            <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize whitespace-nowrap ${color}`}>
+                {label}
+            </span>
+        );
+    };
 
     return (
         <div className="space-y-4 animate-fade-in">
@@ -464,16 +462,20 @@ function InvoiceHistoryPage() {
                                                     <Pencil className="h-3.5 w-3.5" />
                                                 </button>
                                             )}
-                                            <button onClick={() => setDeleteId(inv.id)}
-                                                disabled={inv.is_vat_invoice_issued || inv.credit_notes_count > 0}
-                                                title={inv.is_vat_invoice_issued
-                                                    ? 'Cannot delete: a tax invoice has been issued for this invoice'
-                                                    : inv.credit_notes_count > 0
-                                                        ? 'Cannot delete: a credit note has been issued against this invoice'
-                                                        : 'Delete invoice'}
-                                                className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent">
-                                                <Trash2 className="h-3.5 w-3.5" />
-                                            </button>
+                                            {canEdit && (
+                                                <button onClick={() => setDeleteId(inv.id)}
+                                                    disabled={inv.is_vat_invoice_issued || inv.credit_notes_count > 0 || hasPayment(inv)}
+                                                    title={inv.is_vat_invoice_issued
+                                                        ? 'Cannot delete: a tax invoice has been issued for this invoice'
+                                                        : inv.credit_notes_count > 0
+                                                            ? 'Cannot delete: a credit note has been issued against this invoice'
+                                                            : hasPayment(inv)
+                                                                ? 'Cannot delete: a payment has been recorded against this invoice'
+                                                                : 'Delete invoice'}
+                                                    className="p-1.5 rounded-lg hover:bg-destructive/10 text-destructive disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent">
+                                                    <Trash2 className="h-3.5 w-3.5" />
+                                                </button>
+                                            )}
                                         </div>
                                     </td>
                                 </tr>

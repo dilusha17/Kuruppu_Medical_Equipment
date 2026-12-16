@@ -718,6 +718,7 @@ interface PaymentRecord {
 
 function PayablesPage() {
     const { user } = useAuth();
+    const canDelete = user?.role === 'owner' || user?.role === 'admin';
     const [tab,          setTab]          = useState<Tab>('grn');
     const [grns,         setGrns]         = useState<GrnPayable[]>([]);
     const [expenses,     setExpenses]     = useState<ExpenseItem[]>([]);
@@ -893,7 +894,6 @@ function PayablesPage() {
                 amount:             Number(expAmount),
                 paid_amount:        expPaid !== '' ? Number(expPaid) : undefined,
                 notes:              expNotes || null,
-                user_id:            user?.id,
                 deposit_account_id: expDepositId ? Number(expDepositId) : null,
             });
             toast.success('Expense added!');
@@ -920,8 +920,8 @@ function PayablesPage() {
             toast.success('Expense deleted.');
             setDeleteExpId(null);
             fetchExpenses();
-        } catch (e) {
-            toast.error('Failed to delete expense.');
+        } catch (e: any) {
+            toast.error(e.response?.data?.message || 'Failed to delete expense.');
         }
     };
 
@@ -1092,10 +1092,12 @@ function PayablesPage() {
                                         </td>
                                         <td className="px-4 py-3">
                                             <div className="flex items-center justify-end gap-1">
-                                                <button onClick={() => setDeleteExpId(e.id)}
-                                                    className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive" title="Delete">
-                                                    <Trash2 className="h-3.5 w-3.5" />
-                                                </button>
+                                                {canDelete && (
+                                                    <button onClick={() => setDeleteExpId(e.id)}
+                                                        className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive" title="Delete">
+                                                        <Trash2 className="h-3.5 w-3.5" />
+                                                    </button>
+                                                )}
                                             </div>
                                         </td>
                                     </tr>

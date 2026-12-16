@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [\App\Http\Middleware\HandleInertiaRequests::class]);
         $middleware->alias([
             'owner' => \App\Http\Middleware\EnsureOwner::class,
+            'owner_or_admin' => \App\Http\Middleware\EnsureOwnerOrAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

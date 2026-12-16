@@ -1,7 +1,6 @@
 import { Head } from '@inertiajs/react';
 import AppShell from '@/AppShell';
 import React, { useEffect, useRef, useState } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DatePicker } from '@/components/ui/date-picker';
@@ -47,7 +46,6 @@ interface CreditItemRow {
 }
 
 function CreditNotePage() {
-    const { user } = useAuth();
     const [creditNoteNum, setCreditNoteNum] = useState('');
     const [creditNoteDate, setCreditNoteDate] = useState(format(new Date(), 'yyyy-MM-dd'));
     const [notes, setNotes] = useState('');
@@ -143,7 +141,6 @@ function CreditNotePage() {
                 invoice_id: selectedInvoice.id,
                 credit_note_date: creditNoteDate,
                 notes: notes || null,
-                user_id: user?.id,
                 items: includedItems.map((it) => ({
                     invoice_item_id: it.invoice_item_id,
                     quantity: Number(it.credit_qty),
