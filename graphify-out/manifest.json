@@ -115,8 +115,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/ReportController.php": {
-    "mtime": 1797465556.2888956,
-    "ast_hash": "46baba9559af09294535899c4ac3dfc0",
+    "mtime": 1797472439.3299983,
+    "ast_hash": "6848ea9690b6412c525fea739a7cee89",
     "semantic_hash": ""
   },
   "app/Http/Controllers/SettingsController.php": {

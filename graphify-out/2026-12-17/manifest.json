@@ -55,12 +55,12 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/CustomerController.php": {
-    "mtime": 1784584679.4990318,
-    "ast_hash": "355b1ad3d62d969697b03805b9527b33",
+    "mtime": 1797467323.5819228,
+    "ast_hash": "64f7620a731cdd8fb6da0d08d372a248",
     "semantic_hash": ""
   },
   "app/Http/Controllers/DashboardController.php": {
-    "mtime": 1797383518.4960082,
+    "mtime": 1797465556.2839072,
     "ast_hash": "6ae10364088c10957232d8243e7e52ed",
     "semantic_hash": ""
   },
@@ -75,13 +75,13 @@
     "semantic_hash": "309bbe53e9a2aa8e56e27b25c0b6b87e"
   },
   "app/Http/Controllers/GrnController.php": {
-    "mtime": 1797383665.2107203,
+    "mtime": 1797465556.284905,
     "ast_hash": "861ea49cc36f3b0022a4b88ad484ae9c",
     "semantic_hash": ""
   },
   "app/Http/Controllers/InvoiceController.php": {
-    "mtime": 1797383665.209723,
-    "ast_hash": "b9544b5ebf924b4daba867b2c2ed748d",
+    "mtime": 1797465556.2859018,
+    "ast_hash": "84ec495914699dcf11095538fb67c7e5",
     "semantic_hash": ""
   },
   "app/Http/Controllers/NotificationController.php": {
@@ -90,7 +90,7 @@
     "semantic_hash": "62bb93fcadc21574af5a234835216698"
   },
   "app/Http/Controllers/PayableController.php": {
-    "mtime": 1797373682.771046,
+    "mtime": 1797465556.286899,
     "ast_hash": "b51c9cf565bb5add19a5c27c5fcf0910",
     "semantic_hash": ""
   },
@@ -105,17 +105,17 @@
     "semantic_hash": "bad0eade34522e6a23789e10e055f7ec"
   },
   "app/Http/Controllers/QuotationController.php": {
-    "mtime": 1797373329.450852,
-    "ast_hash": "bf5b0a965576ca9bda636f92c91c7085",
+    "mtime": 1797465556.2878969,
+    "ast_hash": "b61078a29ef792692ef785b74cd4aee6",
     "semantic_hash": ""
   },
   "app/Http/Controllers/ReceivableController.php": {
-    "mtime": 1797461647.4182286,
+    "mtime": 1797465556.2878969,
     "ast_hash": "1a0e0c2f6b6ce56fa20697e0b6fba6d1",
     "semantic_hash": ""
   },
   "app/Http/Controllers/ReportController.php": {
-    "mtime": 1797461681.0746684,
+    "mtime": 1797465556.2888956,
     "ast_hash": "46baba9559af09294535899c4ac3dfc0",
     "semantic_hash": ""
   },
@@ -125,7 +125,7 @@
     "semantic_hash": "e8e8e8befc8213902b4e42b4f88ac5c4"
   },
   "app/Http/Controllers/StockController.php": {
-    "mtime": 1797373329.4579425,
+    "mtime": 1797465556.300069,
     "ast_hash": "ea8b95ff788130fb9652acc82210cc78",
     "semantic_hash": ""
   },
@@ -175,8 +175,8 @@
     "semantic_hash": "4c2a64e49d87405bbdbd6af687a698a3"
   },
   "app/Models/Customers.php": {
-    "mtime": 1789683373.7466702,
-    "ast_hash": "76f3f13e75820bef06db65c5a2471a00",
+    "mtime": 1797467248.1408222,
+    "ast_hash": "8f4beeb34fc983c51b5433f40f63c85f",
     "semantic_hash": ""
   },
   "app/Models/DepositAccount.php": {
@@ -195,7 +195,7 @@
     "semantic_hash": "51cb0146219a4f097d6b5c2455650d5d"
   },
   "app/Models/Grn.php": {
-    "mtime": 1797461681.0653167,
+    "mtime": 1797465556.3030262,
     "ast_hash": "9c1eccafb2edd4b2d8fed0aeb871a99f",
     "semantic_hash": ""
   },
@@ -210,8 +210,8 @@
     "semantic_hash": "87fd8dae9c1025f44acdadf14ffac16a"
   },
   "app/Models/Invoice.php": {
-    "mtime": 1797461695.6133842,
-    "ast_hash": "9bd151251506e80ebe1007e6d2fbca87",
+    "mtime": 1797465556.3040235,
+    "ast_hash": "db80a54869e33e095da02be77d624b1d",
     "semantic_hash": ""
   },
   "app/Models/InvoiceItems.php": {
@@ -265,7 +265,7 @@
     "semantic_hash": "b8edcc5817fb0bcd24d43f4d9d9707c1"
   },
   "app/Models/StockBatches.php": {
-    "mtime": 1797373759.0876176,
+    "mtime": 1797465556.3050206,
     "ast_hash": "92ddc9c079d5cf1583b775d121e4e235",
     "semantic_hash": ""
   },
@@ -305,7 +305,7 @@
     "semantic_hash": "e66bb13691f6184c762c196427d8e685"
   },
   "bootstrap/app.php": {
-    "mtime": 1797373082.5697727,
+    "mtime": 1797465556.306018,
     "ast_hash": "85dc304c0e5b7111d8837f4296935fd1",
     "semantic_hash": ""
   },
@@ -530,17 +530,17 @@
     "semantic_hash": ""
   },
   "resources/js/Pages/CustomersPage.tsx": {
-    "mtime": 1784584702.3646255,
-    "ast_hash": "85da15189bd6b955c906c272da92881d",
+    "mtime": 1797467323.6117246,
+    "ast_hash": "1a6db4d22b0500f5e1e42d0ab6116a84",
     "semantic_hash": ""
   },
   "resources/js/Pages/DashboardPage.tsx": {
-    "mtime": 1797385308.4984605,
+    "mtime": 1797465556.4901013,
     "ast_hash": "88a75e307f0353a1903fe705b58b6a74",
     "semantic_hash": ""
   },
   "resources/js/Pages/GRNHistoryPage.tsx": {
-    "mtime": 1797373691.7214139,
+    "mtime": 1797465556.5110457,
     "ast_hash": "730affdd89703ea33f26a6be6ab871c0",
     "semantic_hash": ""
   },
@@ -550,12 +550,12 @@
     "semantic_hash": ""
   },
   "resources/js/Pages/InvoiceHistoryPage.tsx": {
-    "mtime": 1797377731.9676545,
+    "mtime": 1797465556.524177,
     "ast_hash": "152b39cece366110ace19559515db47c",
     "semantic_hash": ""
   },
   "resources/js/Pages/InvoicePage.tsx": {
-    "mtime": 1797373329.461932,
+    "mtime": 1797465556.5321562,
     "ast_hash": "a7041084803c8386130f20e4e6c8db79",
     "semantic_hash": ""
   },
@@ -570,7 +570,7 @@
     "semantic_hash": "441ba9ae726b9faf6a75cdee5f490b48"
   },
   "resources/js/Pages/PayablesPage.tsx": {
-    "mtime": 1797461625.09563,
+    "mtime": 1797465556.533153,
     "ast_hash": "e0dfa22a6775108222b76a04fa7e7bfc",
     "semantic_hash": ""
   },
@@ -580,22 +580,22 @@
     "semantic_hash": "e73a2616fd643ee830920e7800864471"
   },
   "resources/js/Pages/QuotationHistoryPage.tsx": {
-    "mtime": 1797373329.483507,
+    "mtime": 1797465556.5501082,
     "ast_hash": "f8dcfec57ac8d0601e0a7046ebae456e",
     "semantic_hash": ""
   },
   "resources/js/Pages/QuotationPage.tsx": {
-    "mtime": 1797373329.4689152,
+    "mtime": 1797465556.5650682,
     "ast_hash": "ebc427b76019e8e79ca48d09508ab8dc",
     "semantic_hash": ""
   },
   "resources/js/Pages/ReceivablesPage.tsx": {
-    "mtime": 1797461647.4172258,
+    "mtime": 1797465556.5660653,
     "ast_hash": "77b459c4829415ddc3a45c27d98dbaea",
     "semantic_hash": ""
   },
   "resources/js/Pages/ReportsPage.tsx": {
-    "mtime": 1797461681.0643187,
+    "mtime": 1797465556.5660653,
     "ast_hash": "4e06a695fd912af4671d1424f33fec3e",
     "semantic_hash": ""
   },
@@ -605,7 +605,7 @@
     "semantic_hash": ""
   },
   "resources/js/Pages/StockPage.tsx": {
-    "mtime": 1797373329.4689152,
+    "mtime": 1797465556.5680602,
     "ast_hash": "7d2cdd4f0659deece920c482d7747344",
     "semantic_hash": ""
   },
@@ -640,8 +640,8 @@
     "semantic_hash": "630b5c0b9c2cbc7ff05cd2c04691e0ef"
   },
   "resources/js/components/layout/AppLayout.tsx": {
-    "mtime": 1785739881.4836564,
-    "ast_hash": "ab3f8cf3c71395e3bd07113fbc3fcefc",
+    "mtime": 1797467383.8899179,
+    "ast_hash": "a7199df01e65594e91d05fbb4b1a17d9",
     "semantic_hash": ""
   },
   "resources/js/components/layout/NotificationBell.tsx": {
@@ -985,18 +985,18 @@
     "semantic_hash": "e1f1e9d90ab2500265f3dbf41399f191"
   },
   "resources/views/pdf/grn.blade.php": {
-    "mtime": 1797383664.2889838,
+    "mtime": 1797465556.5880065,
     "ast_hash": "3d18ca30b828248849b4f63be7a1f53f",
     "semantic_hash": ""
   },
   "resources/views/pdf/invoice.blade.php": {
-    "mtime": 1797383664.105078,
+    "mtime": 1797465556.5880065,
     "ast_hash": "9ad9cb2bda3e37aa74d94ecef0f1674b",
     "semantic_hash": ""
   },
   "resources/views/pdf/quotation.blade.php": {
-    "mtime": 1791303165.7066405,
-    "ast_hash": "4b4912c3a53f23baf559c5e9e2361ac0",
+    "mtime": 1797465556.590999,
+    "ast_hash": "bb53e94b10ebaa76e7b392abb1245c3a",
     "semantic_hash": ""
   },
   "resources/views/pdf/report-cashflow.blade.php": {
@@ -1010,7 +1010,7 @@
     "semantic_hash": "e94a88ceed50b07186ffd2974548973c"
   },
   "resources/views/pdf/report-outstanding.blade.php": {
-    "mtime": 1797372375.8870895,
+    "mtime": 1797465556.5919967,
     "ast_hash": "f815813713b4fdab0973c910c42f2349",
     "semantic_hash": ""
   },
@@ -1045,13 +1045,13 @@
     "semantic_hash": "d2b547b00ec0831b11601e6f50fb23b0"
   },
   "routes/console.php": {
-    "mtime": 1783775751.3763955,
-    "ast_hash": "3c6ce2e6d16444282b24a9aa63885563",
-    "semantic_hash": "3c6ce2e6d16444282b24a9aa63885563"
+    "mtime": 1797467281.1532836,
+    "ast_hash": "5f32ffa1b233ff26e9bd46d5beb37e9d",
+    "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1797461695.618373,
-    "ast_hash": "178eae424bf3bd9e156139e093ac97ae",
+    "mtime": 1797467383.8908496,
+    "ast_hash": "84dac08e39bec1650104401143ff85a6",
     "semantic_hash": ""
   },
   "tailwind.config.ts": {
@@ -1170,28 +1170,28 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/TaxInvoiceApiController.php": {
-    "mtime": 1797461695.618373,
+    "mtime": 1797465556.3010333,
     "ast_hash": "0b3301b6fef3f7b4ce2f7b85ee0d0598",
     "semantic_hash": ""
   },
   "app/Http/Controllers/TaxInvoiceController.php": {
-    "mtime": 1797461695.6143835,
+    "mtime": 1797465556.30203,
     "ast_hash": "879ac7ac0eeb92c254a4b8cac17943d0",
     "semantic_hash": ""
   },
   "app/Models/TaxInvoice.php": {
-    "mtime": 1797461695.6034112,
+    "mtime": 1797465556.3050206,
     "ast_hash": "37bf39438891bccbbf9779b2113ef7b6",
     "semantic_hash": ""
   },
   "resources/js/Pages/TaxInvoicesPage.tsx": {
-    "mtime": 1797461976.0090055,
+    "mtime": 1797465556.5680602,
     "ast_hash": "027cf0047a510e585857b34cd7f963f8",
     "semantic_hash": ""
   },
   "app/Http/Controllers/CreditNoteController.php": {
-    "mtime": 1797373097.7762036,
-    "ast_hash": "79609c29758e6560535ad2292acc5790",
+    "mtime": 1797465556.2839072,
+    "ast_hash": "f4e5fd9027cbcaa576ddb62fe116a3a8",
     "semantic_hash": ""
   },
   "app/Http/Controllers/RoleController.php": {
@@ -1245,13 +1245,13 @@
     "semantic_hash": ""
   },
   "resources/js/Pages/CreditNoteHistoryPage.tsx": {
-    "mtime": 1797373082.629164,
+    "mtime": 1797465556.4729125,
     "ast_hash": "4a8e1abb96230ac12806d6a049fdcc3b",
     "semantic_hash": ""
   },
   "resources/js/Pages/CreditNotePage.tsx": {
-    "mtime": 1797373082.629164,
-    "ast_hash": "a54c3788a8c6452d51b8413250576486",
+    "mtime": 1797465556.4881082,
+    "ast_hash": "3725f793e3b8e0e067753844da5eb866",
     "semantic_hash": ""
   },
   "resources/js/Pages/UsersPage.tsx": {
@@ -1260,8 +1260,8 @@
     "semantic_hash": ""
   },
   "resources/views/pdf/credit-note.blade.php": {
-    "mtime": 1797368485.4815786,
-    "ast_hash": "5848e6d42cb8e6b157cf677db8afb345",
+    "mtime": 1797465556.587009,
+    "ast_hash": "af69958a41c7b7f71a4ae0d67829a005",
     "semantic_hash": ""
   },
   "app/Models/CustomerVatDetail.php": {
@@ -1305,33 +1305,108 @@
     "semantic_hash": ""
   },
   "app/Http/Middleware/EnsureOwnerOrAdmin.php": {
-    "mtime": 1797373074.2006426,
+    "mtime": 1797465556.3030262,
     "ast_hash": "5da2b4050d09290b601c5611b413c246",
     "semantic_hash": ""
   },
   "resources/js/components/ui/multi-combobox.tsx": {
-    "mtime": 1797383481.7653842,
+    "mtime": 1797465556.5690575,
     "ast_hash": "1715ff8cc592520850aae42e58c70083",
     "semantic_hash": ""
   },
   "resources/views/pdf/partials/document-header.blade.php": {
-    "mtime": 1797383663.77751,
+    "mtime": 1797465556.5890038,
     "ast_hash": "9f936aadce7644d6689be5f6de66c1da",
     "semantic_hash": ""
   },
   "resources/views/pdf/partials/document-styles.blade.php": {
-    "mtime": 1797383692.3193588,
+    "mtime": 1797465556.5890038,
     "ast_hash": "47db031e21fd753c3c2e35f0f12c6631",
     "semantic_hash": ""
   },
   "resources/views/pdf/partials/signatures.blade.php": {
-    "mtime": 1797383663.9434273,
-    "ast_hash": "d61e48fa5bbbd3d1d38f8b46170f1a07",
+    "mtime": 1797465556.5900013,
+    "ast_hash": "89312e52d6f50a8bdf842acc2b8199a7",
     "semantic_hash": ""
   },
   "database/migrations/2026_12_17_000001_add_void_columns_to_tax_invoice_table.php": {
-    "mtime": 1797461694.0717814,
+    "mtime": 1797465556.3070154,
     "ast_hash": "a662750dec4304273c1e9ebd2e791a57",
+    "semantic_hash": ""
+  },
+  "app/Console/Commands/SendOverdueReminders.php": {
+    "mtime": 1797467280.4943135,
+    "ast_hash": "935e5aa986f058b7f86af8d247baa042",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/ReminderController.php": {
+    "mtime": 1797467382.5316925,
+    "ast_hash": "cf1858a8c8589171a2bdcca25a7b86fe",
+    "semantic_hash": ""
+  },
+  "app/Mail/OverdueReminder.php": {
+    "mtime": 1797467279.7805533,
+    "ast_hash": "49cd9049fd7888538f47537d5a8824a8",
+    "semantic_hash": ""
+  },
+  "app/Models/InvoiceReminder.php": {
+    "mtime": 1797467247.2851515,
+    "ast_hash": "e5f2b7127f05f87c064f10bacfa73173",
+    "semantic_hash": ""
+  },
+  "app/Models/ReminderSetting.php": {
+    "mtime": 1797467246.460309,
+    "ast_hash": "bdd679699d5d25a07ea14c8b580f4c4e",
+    "semantic_hash": ""
+  },
+  "app/Services/OverdueReminders.php": {
+    "mtime": 1797467247.5780854,
+    "ast_hash": "9b72809066f95bbbd9ab0d7a67440d76",
+    "semantic_hash": ""
+  },
+  "config/reminders.php": {
+    "mtime": 1797467247.4258323,
+    "ast_hash": "e096c81bac6fad563d03ef3ad4fe9a66",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_17_000002_add_email_confirmation_to_customers_table.php": {
+    "mtime": 1797467245.8251655,
+    "ast_hash": "46dd0707a723de5e4a5b13706597e173",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_17_000003_create_invoice_reminder_tables.php": {
+    "mtime": 1797467246.3569794,
+    "ast_hash": "8e697dd9d5c8c443d4771660d06f2eb7",
+    "semantic_hash": ""
+  },
+  "resources/js/Pages/EmailRemindersPage.tsx": {
+    "mtime": 1797467383.250244,
+    "ast_hash": "a9a11c2c5b7f7d492a22113824ea8809",
+    "semantic_hash": ""
+  },
+  "resources/views/emails/overdue/layout.blade.php": {
+    "mtime": 1797467279.906968,
+    "ast_hash": "3180274161ae30df3799bc2020e83bee",
+    "semantic_hash": ""
+  },
+  "resources/views/emails/overdue/stage-30.blade.php": {
+    "mtime": 1797467280.007857,
+    "ast_hash": "caa1b86f7102d05eb89a8c3e23a11940",
+    "semantic_hash": ""
+  },
+  "resources/views/emails/overdue/stage-60.blade.php": {
+    "mtime": 1797467280.1424963,
+    "ast_hash": "8104d505bc8db23574e81f6d60cebbc3",
+    "semantic_hash": ""
+  },
+  "resources/views/emails/overdue/stage-90.blade.php": {
+    "mtime": 1797467280.2796252,
+    "ast_hash": "183c4877d6f58fd3842dd24202c6ca1d",
+    "semantic_hash": ""
+  },
+  "resources/views/emails/overdue/text.blade.php": {
+    "mtime": 1797467280.3856342,
+    "ast_hash": "bcb2cbfb51cea30f24851afe12e2e181",
     "semantic_hash": ""
   }
 }
