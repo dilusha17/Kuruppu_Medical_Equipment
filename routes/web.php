@@ -29,6 +29,7 @@ use App\Http\Controllers\BusinessEntityController;
 use App\Http\Controllers\DepositAccountController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\CreditNoteController;
@@ -146,6 +147,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/all',            [CustomerController::class, 'all']);
         Route::post('/store',         [CustomerController::class, 'store']);
         Route::post('/update/{id}',   [CustomerController::class, 'update']);
+        Route::post('/confirm-emails', [CustomerController::class, 'confirmEmails'])->middleware('owner_or_admin');
         Route::delete('/delete/{id}', [CustomerController::class, 'delete']);
     });
 
@@ -256,6 +258,16 @@ Route::middleware('auth')->group(function () {
         Route::get('/history/{id}',    [ReceivableController::class, 'paymentHistory']);
         Route::post('/payment',        [ReceivableController::class, 'recordPayment']);
         Route::post('/batch-payment',  [ReceivableController::class, 'batchPayment']);
+    });
+
+    // ── Email Reminders (overdue invoices) ──────────────────────────────────
+    Route::middleware('owner_or_admin')->prefix('/email-reminders')->group(function () {
+        Route::get('/',        fn() => Inertia::render('EmailRemindersPage'));
+        Route::get('/status',  [ReminderController::class, 'status']);
+        Route::post('/toggle', [ReminderController::class, 'toggle']);
+        Route::get('/preview', [ReminderController::class, 'preview']);
+        Route::post('/test',   [ReminderController::class, 'test'])->middleware('throttle:5,1');
+        Route::get('/history', [ReminderController::class, 'history']);
     });
 
     // ── Tax Invoices ──────────────────────────────────────────────────────

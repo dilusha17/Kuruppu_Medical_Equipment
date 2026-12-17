@@ -193,12 +193,16 @@ import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import axios from 'axios';
+import { useAuth } from '@/contexts/AuthContext';
 
 // --- Types ---
 interface Customer {
     id:              number;
     name:            string;
     contact_no:      string;
+    email:           string;
+    email_valid:     boolean;
+    email_confirmed_at: string | null;
     address:         string | null;
     is_vat:          number;  // 0 or 1
     company_name:    string | null;
@@ -213,6 +217,7 @@ type FormData = {
     name:            string;
     contact_no:      string;
     email:           string;
+    email_confirmed: boolean;
     address:         string;
     is_vat:          boolean;
     company_name:    string;
@@ -226,6 +231,7 @@ const emptyForm: FormData = {
     name:            '',
     contact_no:      '',
     email:           '',
+    email_confirmed: false,
     address:         '',
     is_vat:          false,
     company_name:    '',
@@ -233,6 +239,18 @@ const emptyForm: FormData = {
     company_address: '',
     company_contact: '',
     vat_number:      '',
+};
+
+// Whether reminders can be emailed to this customer.
+type EmailState = 'confirmed' | 'unconfirmed' | 'invalid';
+
+const emailState = (c: Customer): EmailState =>
+    !c.email_valid ? 'invalid' : c.email_confirmed_at ? 'confirmed' : 'unconfirmed';
+
+const emailBadge: Record<EmailState, { label: string; className: string }> = {
+    confirmed:   { label: 'Confirmed',     className: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' },
+    unconfirmed: { label: 'Not confirmed', className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400' },
+    invalid:     { label: 'Invalid',       className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' },
 };
 
 function CustomersPage() {
@@ -246,7 +264,16 @@ function CustomersPage() {
     const [errors,    setErrors]    = useState<Record<string, string>>({});
     const [saving,    setSaving]    = useState(false);
 
+    // Email confirmation (owner and admin only; the server enforces this too)
+    const { user } = useAuth();
+    const canConfirm = user?.role === 'owner' || user?.role === 'admin';
+    const [emailFilter,  setEmailFilter]  = useState<'any' | EmailState>('any');
+    const [selected,     setSelected]     = useState<Set<number>>(new Set());
+    const [askConfirm,   setAskConfirm]   = useState(false);
+
     useEffect(() => { fetchCustomers(); }, []);
+    // Ticks only apply to the rows currently shown.
+    useEffect(() => { setSelected(new Set()); }, [search, tab, emailFilter]);
 
     const fetchCustomers = async () => {
         try {
@@ -259,11 +286,35 @@ function CustomersPage() {
     const filtered = customers.filter((c) => {
         const matchSearch =
             c.name.toLowerCase().includes(search.toLowerCase()) ||
-            c.contact_no.includes(search);
+            c.contact_no.includes(search) ||
+            (c.email ?? '').toLowerCase().includes(search.toLowerCase());
+        if (emailFilter !== 'any' && emailState(c) !== emailFilter) return false;
         if (tab === 'vat')     return matchSearch && c.is_vat === 1;
         if (tab === 'regular') return matchSearch && c.is_vat === 0;
         return matchSearch;
     });
+
+    const confirmable = filtered.filter((c) => emailState(c) === 'unconfirmed');
+
+    const toggleSelected = (id: number) =>
+        setSelected((prev) => {
+            const next = new Set(prev);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+        });
+
+    const confirmSelected = async () => {
+        try {
+            const res = await axios.post('/customers/confirm-emails', { ids: Array.from(selected) });
+            toast.success(`${res.data.confirmed} email address(es) confirmed.`);
+            setSelected(new Set());
+            setAskConfirm(false);
+            fetchCustomers();
+        } catch (error: any) {
+            toast.error(error.response?.data?.message || 'Failed to confirm the addresses.');
+        }
+    };
 
     const openAdd = () => {
         setForm(emptyForm);
@@ -276,6 +327,7 @@ function CustomersPage() {
             name:            c.name,
             contact_no:      c.contact_no,
             email:           c.email           || '',
+            email_confirmed: !!c.email_confirmed_at,
             address:         c.address         || '',
             is_vat:          c.is_vat === 1,
             company_name:    c.company_name    || '',
@@ -365,6 +417,22 @@ function CustomersPage() {
                             </button>
                         ))}
                     </div>
+                    {/* Email filter */}
+                    <div className="flex rounded-lg border border-border overflow-hidden">
+                        {(['any', 'unconfirmed', 'invalid', 'confirmed'] as const).map((f) => (
+                            <button key={f} onClick={() => setEmailFilter(f)}
+                                className={`px-3 py-1.5 text-xs font-medium transition-colors
+                                    ${emailFilter === f ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`}>
+                                {f === 'any' ? 'Any email' : emailBadge[f].label}
+                                {f !== 'any' && ` (${customers.filter((c) => emailState(c) === f).length})`}
+                            </button>
+                        ))}
+                    </div>
+                    {canConfirm && selected.size > 0 && (
+                        <Button size="sm" variant="outline" onClick={() => setAskConfirm(true)}>
+                            Confirm {selected.size} selected
+                        </Button>
+                    )}
                 </div>
                 <Button onClick={openAdd} className="gap-2">
                     <Plus className="h-4 w-4" /> Add Customer
@@ -376,8 +444,17 @@ function CustomersPage() {
                 <table className="w-full">
                     <thead>
                         <tr className="border-b bg-muted/50">
+                            {canConfirm && (
+                                <th className="pl-4 py-3 w-8">
+                                    <input type="checkbox" className="rounded" title="Select all not confirmed"
+                                        disabled={confirmable.length === 0}
+                                        checked={confirmable.length > 0 && selected.size === confirmable.length}
+                                        onChange={(e) => setSelected(new Set(e.target.checked ? confirmable.map((c) => c.id) : []))} />
+                                </th>
+                            )}
                             <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Name</th>
                             <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Mobile</th>
+                            <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Email</th>
                             <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3 hidden md:table-cell">Address</th>
                             <th className="text-left text-xs font-medium text-muted-foreground px-4 py-3">Type</th>
                             <th className="text-right text-xs font-medium text-muted-foreground px-4 py-3">Actions</th>
@@ -386,6 +463,14 @@ function CustomersPage() {
                     <tbody>
                         {filtered.map((c) => (
                             <tr key={c.id} className="border-b last:border-0 hover:bg-muted/30">
+                                {canConfirm && (
+                                    <td className="pl-4 py-3">
+                                        <input type="checkbox" className="rounded"
+                                            disabled={emailState(c) !== 'unconfirmed'}
+                                            checked={selected.has(c.id)}
+                                            onChange={() => toggleSelected(c.id)} />
+                                    </td>
+                                )}
                                 <td className="px-4 py-3">
                                     <p className="text-sm font-medium">{c.name}</p>
                                     {c.is_vat === 1 && c.company_name && (
@@ -393,6 +478,12 @@ function CustomersPage() {
                                     )}
                                 </td>
                                 <td className="px-4 py-3 text-sm">{c.contact_no}</td>
+                                <td className="px-4 py-3">
+                                    <p className="text-sm break-all">{c.email || '—'}</p>
+                                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap ${emailBadge[emailState(c)].className}`}>
+                                        {emailBadge[emailState(c)].label}
+                                    </span>
+                                </td>
                                 <td className="px-4 py-3 text-sm text-muted-foreground hidden md:table-cell">
                                     {c.address || '—'}
                                 </td>
@@ -420,7 +511,7 @@ function CustomersPage() {
                         ))}
                         {filtered.length === 0 && (
                             <tr>
-                                <td colSpan={5} className="px-4 py-8 text-center text-sm text-muted-foreground">
+                                <td colSpan={canConfirm ? 7 : 6} className="px-4 py-8 text-center text-sm text-muted-foreground">
                                     No customers found.
                                 </td>
                             </tr>
@@ -452,10 +543,19 @@ function CustomersPage() {
                     </div>
 
                     <div>
-                        <label className="text-xs font-medium text-muted-foreground mb-1 block">Email</label>
+                        <label className="text-xs font-medium text-muted-foreground mb-1 block">Email *</label>
                         <Input type="email" value={form.email}
-                            onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                            onChange={(e) => setForm({ ...form, email: e.target.value, email_confirmed: false })} />
                         {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
+                        {canConfirm && (
+                            <label className="flex items-center gap-2 mt-2 cursor-pointer">
+                                <input type="checkbox" className="rounded" checked={form.email_confirmed}
+                                    onChange={(e) => setForm({ ...form, email_confirmed: e.target.checked })} />
+                                <span className="text-xs text-muted-foreground">
+                                    I have checked that this address belongs to the customer (invoice reminders are sent to it)
+                                </span>
+                            </label>
+                        )}
                     </div>
 
                     <div>
@@ -530,6 +630,19 @@ function CustomersPage() {
                         <Button onClick={handleSave} disabled={saving}>
                             {saving ? 'Saving...' : editCust ? 'Update Customer' : 'Add Customer'}
                         </Button>
+                    </div>
+                </div>
+            </Modal>
+
+            <Modal open={askConfirm} onClose={() => setAskConfirm(false)} title="Confirm email addresses">
+                <div className="space-y-4">
+                    <p className="text-sm">
+                        Invoice reminders, with amounts owed, will be emailed to these {selected.size} address(es).
+                        Confirm only addresses you know belong to the customer.
+                    </p>
+                    <div className="flex justify-end gap-2">
+                        <Button variant="outline" onClick={() => setAskConfirm(false)}>Cancel</Button>
+                        <Button onClick={confirmSelected}>Confirm</Button>
                     </div>
                 </div>
             </Modal>
