@@ -6,7 +6,7 @@ import {
   LayoutDashboard, FileText, Package, ShoppingCart,
   Truck, ClipboardList, Settings, LogOut,
   ChevronLeft, ChevronRight, Pill, Receipt, History,
-  UserCheck, Menu, TrendingUp, TrendingDown, BarChart3, Wallet, FileCheck, Undo2, UserCog,
+  UserCheck, Menu, TrendingUp, TrendingDown, BarChart3, Wallet, FileCheck, Undo2, UserCog, Mail,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import NotificationBell from './NotificationBell';
@@ -34,6 +34,7 @@ const navItems: NavItem[] = [
   { label: 'Suppliers', path: '/suppliers', icon: Truck, roles: ['owner', 'admin'] },
   { label: 'Tax Invoices', path: '/tax-invoices', icon: Receipt, roles: ['owner', 'admin'] },
   { label: 'Receivables', path: '/receivables', icon: TrendingUp, roles: ['owner', 'admin'] },
+  { label: 'Email Reminders', path: '/email-reminders', icon: Mail, roles: ['owner', 'admin'] },
   { label: 'Payables', path: '/payables', icon: TrendingDown, roles: ['owner', 'admin'] },
   { label: 'Reports', path: '/reports', icon: BarChart3, roles: ['owner', 'admin'] },
   { label: 'Cash Flow', path: '/cash-flow', icon: Wallet, roles: ['owner', 'admin'] },

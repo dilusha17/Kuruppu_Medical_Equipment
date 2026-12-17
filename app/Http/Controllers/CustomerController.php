@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\Customers;
 
@@ -21,6 +22,7 @@ class CustomerController extends Controller
                     'customers.name',
                     'customers.contact_no',
                     'customers.email',
+                    'customers.email_confirmed_at',
                     'customers.address',
                     'customers.is_vat',
                     'customers.balance_amount',
@@ -32,6 +34,7 @@ class CustomerController extends Controller
                 )
                 ->orderBy('customers.name')
                 ->get()
+                ->map(fn($customer) => $this->withEmailState($customer))
         );
     }
 
@@ -44,7 +47,8 @@ class CustomerController extends Controller
         $validated = $request->validate([
             'name'            => 'required|string|max:255',
             'contact_no'      => 'required|string',
-            'email'           => 'nullable|email',
+            'email'           => 'required|email:filter|max:255',
+            'email_confirmed' => 'sometimes|boolean',
             'address'         => 'nullable|string',
             'is_vat'          => 'required|boolean',
             'company_name'    => 'nullable|required_if:is_vat,true|string',
@@ -57,7 +61,8 @@ class CustomerController extends Controller
         $customer = Customers::create([
             'name'       => $validated['name'],
             'contact_no' => $validated['contact_no'],
-            'email'      => $validated['email'] ?? null,
+            'email'      => $validated['email'],
+            'email_confirmed_at' => $this->canConfirmEmails() && $request->boolean('email_confirmed') ? now() : null,
             'address'    => $validated['address'] ?? null,
             'is_vat'     => $validated['is_vat'],
         ]);
@@ -88,7 +93,8 @@ class CustomerController extends Controller
         $validated = $request->validate([
             'name'            => 'required|string|max:255',
             'contact_no'      => 'required|string',
-            'email'           => 'nullable|email',
+            'email'           => 'required|email:filter|max:255',
+            'email_confirmed' => 'sometimes|boolean',
             'address'         => 'nullable|string',
             'is_vat'          => 'required|boolean',
             'company_name'    => 'nullable|required_if:is_vat,true|string',
@@ -98,10 +104,19 @@ class CustomerController extends Controller
             'vat_number'      => 'nullable|required_if:is_vat,true|string',
         ]);
 
+        // A changed address is unconfirmed again unless an owner or admin ticks it.
+        $confirmedAt = strcasecmp((string) $customer->email, $validated['email']) === 0
+            ? $customer->email_confirmed_at
+            : null;
+        if ($this->canConfirmEmails() && $request->has('email_confirmed')) {
+            $confirmedAt = $request->boolean('email_confirmed') ? ($confirmedAt ?? now()) : null;
+        }
+
         $customer->update([
             'name'       => $validated['name'],
             'contact_no' => $validated['contact_no'],
-            'email'      => $validated['email'] ?? null,
+            'email'      => $validated['email'],
+            'email_confirmed_at' => $confirmedAt,
             'address'    => $validated['address'] ?? null,
             'is_vat'     => $validated['is_vat'],
         ]);
@@ -127,6 +142,24 @@ class CustomerController extends Controller
     }
 
     /**
+     * Confirm several stored addresses at once. Malformed ones are left unconfirmed.
+     */
+    public function confirmEmails(Request $request)
+    {
+        $validated = $request->validate([
+            'ids'   => 'required|array|min:1',
+            'ids.*' => 'integer|exists:customers,id',
+        ]);
+
+        $valid = Customers::whereIn('id', $validated['ids'])->whereNull('email_confirmed_at')->get()
+            ->filter(fn($customer) => filter_var($customer->email, FILTER_VALIDATE_EMAIL) !== false);
+
+        Customers::whereIn('id', $valid->pluck('id'))->update(['email_confirmed_at' => now()]);
+
+        return response()->json(['confirmed' => $valid->count()]);
+    }
+
+    /**
      * Delete a customer (cascade deletes the VAT details row via FK).
      */
     public function delete($id)
@@ -140,13 +173,14 @@ class CustomerController extends Controller
      */
     private function findWithVat($id)
     {
-        return DB::table('customers')
+        $customer = DB::table('customers')
             ->leftJoin('customers_vat_details', 'customers.id', '=', 'customers_vat_details.customer_id')
             ->select(
                 'customers.id',
                 'customers.name',
                 'customers.contact_no',
                 'customers.email',
+                'customers.email_confirmed_at',
                 'customers.address',
                 'customers.is_vat',
                 'customers.balance_amount',
@@ -158,6 +192,21 @@ class CustomerController extends Controller
             )
             ->where('customers.id', $id)
             ->first();
+
+        return $this->withEmailState($customer);
+    }
+
+    private function withEmailState($customer)
+    {
+        $customer->email_valid = filter_var($customer->email, FILTER_VALIDATE_EMAIL) !== false;
+
+        return $customer;
+    }
+
+    // Confirming an address lets invoice details be emailed to it.
+    private function canConfirmEmails(): bool
+    {
+        return in_array(Auth::user()?->role?->name, ['owner', 'admin'], true);
     }
 }
 
