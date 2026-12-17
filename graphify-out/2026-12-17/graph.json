@@ -268,8 +268,8 @@
       "source_location": "L134",
       "_origin": "ast",
       "id": "app_http_controllers_cashflowcontroller_cashflowcontroller_pdf",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 49,
+      "community_name": "TaxInvoice",
       "norm_label": ".pdf()"
     },
     {
@@ -345,8 +345,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_companycontroller",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "companycontroller.php"
     },
     {
@@ -620,8 +620,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_controllers_customercontroller_customercontroller",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": "customercontroller"
     },
     {
@@ -631,8 +631,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_http_controllers_customercontroller_customercontroller_all",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".all()"
     },
     {
@@ -642,8 +642,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "app_http_controllers_customercontroller_customercontroller_store",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".store()"
     },
     {
@@ -653,8 +653,8 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "app_http_controllers_customercontroller_customercontroller_update",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".update()"
     },
     {
@@ -664,8 +664,8 @@
       "source_location": "L132",
       "_origin": "ast",
       "id": "app_http_controllers_customercontroller_customercontroller_delete",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".delete()"
     },
     {
@@ -675,8 +675,8 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "app_http_controllers_customercontroller_customercontroller_findwithvat",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".findwithvat()"
     },
     {
@@ -697,8 +697,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_http_controllers_dashboardcontroller_dashboardcontroller",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 203,
+      "community_name": "SettingsController.php",
       "norm_label": "dashboardcontroller"
     },
     {
@@ -730,8 +730,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_http_controllers_depositaccountcontroller_depositaccountcontroller",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": "depositaccountcontroller"
     },
     {
@@ -741,8 +741,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_controllers_depositaccountcontroller_depositaccountcontroller_all",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".all()"
     },
     {
@@ -752,8 +752,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "app_http_controllers_depositaccountcontroller_depositaccountcontroller_store",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".store()"
     },
     {
@@ -763,8 +763,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_http_controllers_depositaccountcontroller_depositaccountcontroller_update",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".update()"
     },
     {
@@ -774,8 +774,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "app_http_controllers_depositaccountcontroller_depositaccountcontroller_delete",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".delete()"
     },
     {
@@ -785,8 +785,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_expensescategorycontroller",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 2,
+      "community_name": "Laravel Controllers (Core)",
       "norm_label": "expensescategorycontroller.php"
     },
     {
@@ -796,8 +796,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_http_controllers_expensescategorycontroller_expensescategorycontroller",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 188,
+      "community_name": "cmdk",
       "norm_label": "expensescategorycontroller"
     },
     {
@@ -807,8 +807,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_controllers_expensescategorycontroller_expensescategorycontroller_all",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 188,
+      "community_name": "cmdk",
       "norm_label": ".all()"
     },
     {
@@ -818,8 +818,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "app_http_controllers_expensescategorycontroller_expensescategorycontroller_store",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 188,
+      "community_name": "cmdk",
       "norm_label": ".store()"
     },
     {
@@ -829,8 +829,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "app_http_controllers_expensescategorycontroller_expensescategorycontroller_update",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 188,
+      "community_name": "cmdk",
       "norm_label": ".update()"
     },
     {
@@ -840,8 +840,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "app_http_controllers_expensescategorycontroller_expensescategorycontroller_delete",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 188,
+      "community_name": "cmdk",
       "norm_label": ".delete()"
     },
     {
@@ -884,8 +884,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "app_http_controllers_grncontroller_grncontroller_formdata",
-      "community": 185,
-      "community_name": "NavLink.tsx",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".formdata()"
     },
     {
@@ -906,8 +906,8 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "app_http_controllers_grncontroller_grncontroller_store",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 98,
+      "community_name": "clsx",
       "norm_label": ".store()"
     },
     {
@@ -1005,8 +1005,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "app_http_controllers_invoicecontroller_invoicecontroller_formdata",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".formdata()"
     },
     {
@@ -1115,8 +1115,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_http_controllers_notificationcontroller_notificationcontroller",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 8,
+      "community_name": "Base Controller & Dashboard",
       "norm_label": "notificationcontroller"
     },
     {
@@ -1126,8 +1126,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_controllers_notificationcontroller_notificationcontroller_overdueinvoices",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 8,
+      "community_name": "Base Controller & Dashboard",
       "norm_label": ".overdueinvoices()"
     },
     {
@@ -1159,8 +1159,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_http_controllers_payablecontroller_payablecontroller_grns",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 98,
+      "community_name": "clsx",
       "norm_label": ".grns()"
     },
     {
@@ -1247,8 +1247,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_http_controllers_paymentmethodcontroller_paymentmethodcontroller",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": "paymentmethodcontroller"
     },
     {
@@ -1258,8 +1258,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_controllers_paymentmethodcontroller_paymentmethodcontroller_all",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".all()"
     },
     {
@@ -1368,8 +1368,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_http_controllers_quotationcontroller_quotationcontroller_formdata",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".formdata()"
     },
     {
@@ -1431,18 +1431,18 @@
       "label": ".issueInvoice()",
       "file_type": "code",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L252",
+      "source_location": "L253",
       "_origin": "ast",
       "id": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 13,
+      "community_name": "Customer & Payment Controllers",
       "norm_label": ".issueinvoice()"
     },
     {
       "label": ".delete()",
       "file_type": "code",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L353",
+      "source_location": "L354",
       "_origin": "ast",
       "id": "app_http_controllers_quotationcontroller_quotationcontroller_delete",
       "community": 13,
@@ -1453,7 +1453,7 @@
       "label": ".resolveLogoPath()",
       "file_type": "code",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L361",
+      "source_location": "L362",
       "_origin": "ast",
       "id": "app_http_controllers_quotationcontroller_quotationcontroller_resolvelogopath",
       "community": 13,
@@ -1610,8 +1610,8 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "app_http_controllers_reportcontroller_reportcontroller_profitloss",
-      "community": 99,
-      "community_name": "accordion.tsx",
+      "community": 9,
+      "community_name": "Auth & Business Entity Controllers",
       "norm_label": ".profitloss()"
     },
     {
@@ -1665,8 +1665,8 @@
       "source_location": "L251",
       "_origin": "ast",
       "id": "app_http_controllers_reportcontroller_reportcontroller_expensespdf",
-      "community": 185,
-      "community_name": "NavLink.tsx",
+      "community": 99,
+      "community_name": "accordion.tsx",
       "norm_label": ".expensespdf()"
     },
     {
@@ -1918,8 +1918,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_rolecontroller",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": "rolecontroller.php"
     },
     {
@@ -1929,8 +1929,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_http_controllers_rolecontroller_rolecontroller",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": "rolecontroller"
     },
     {
@@ -1940,8 +1940,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_controllers_rolecontroller_rolecontroller_index",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": ".index()"
     },
     {
@@ -2149,8 +2149,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_controllers_taxinvoiceapicontroller_taxinvoiceapicontroller",
-      "community": 49,
-      "community_name": "TaxInvoice",
+      "community": 8,
+      "community_name": "Base Controller & Dashboard",
       "norm_label": "taxinvoiceapicontroller"
     },
     {
@@ -2160,8 +2160,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_http_controllers_taxinvoiceapicontroller_taxinvoiceapicontroller_getcustomers",
-      "community": 49,
-      "community_name": "TaxInvoice",
+      "community": 8,
+      "community_name": "Base Controller & Dashboard",
       "norm_label": ".getcustomers()"
     },
     {
@@ -2171,8 +2171,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_http_controllers_taxinvoiceapicontroller_taxinvoiceapicontroller_getinvoices",
-      "community": 49,
-      "community_name": "TaxInvoice",
+      "community": 8,
+      "community_name": "Base Controller & Dashboard",
       "norm_label": ".getinvoices()"
     },
     {
@@ -2182,8 +2182,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "app_http_controllers_taxinvoiceapicontroller_taxinvoiceapicontroller_getinvoicedata",
-      "community": 49,
-      "community_name": "TaxInvoice",
+      "community": 8,
+      "community_name": "Base Controller & Dashboard",
       "norm_label": ".getinvoicedata()"
     },
     {
@@ -2193,8 +2193,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "app_http_controllers_taxinvoiceapicontroller_taxinvoiceapicontroller_history",
-      "community": 49,
-      "community_name": "TaxInvoice",
+      "community": 8,
+      "community_name": "Base Controller & Dashboard",
       "norm_label": ".history()"
     },
     {
@@ -2292,8 +2292,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_unittypecontroller",
-      "community": 38,
-      "community_name": "Unit Type Controller",
+      "community": 191,
+      "community_name": "Payments",
       "norm_label": "unittypecontroller.php"
     },
     {
@@ -2358,8 +2358,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": "usercontroller.php"
     },
     {
@@ -2369,8 +2369,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": "usercontroller"
     },
     {
@@ -2380,8 +2380,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_index",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".index()"
     },
     {
@@ -2391,8 +2391,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_store",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".store()"
     },
     {
@@ -2402,8 +2402,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_update",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".update()"
     },
     {
@@ -2413,8 +2413,8 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_delete",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".delete()"
     },
     {
@@ -2424,8 +2424,8 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_togglestatus",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".togglestatus()"
     },
     {
@@ -2435,8 +2435,8 @@
       "source_location": "L134",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_wouldremovelastowner",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".wouldremovelastowner()"
     },
     {
@@ -2446,8 +2446,8 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_roleidforname",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".roleidforname()"
     },
     {
@@ -2457,8 +2457,8 @@
       "source_location": "L157",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_flattenrole",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".flattenrole()"
     },
     {
@@ -2468,8 +2468,8 @@
       "source_location": "L164",
       "_origin": "ast",
       "id": "app_http_controllers_usercontroller_usercontroller_transform",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": ".transform()"
     },
     {
@@ -2479,8 +2479,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "collection",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 43,
+      "community_name": "Expenses Category Controller",
       "norm_label": "collection"
     },
     {
@@ -2490,8 +2490,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_vatcontroller",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 201,
+      "community_name": "Vat",
       "norm_label": "vatcontroller.php"
     },
     {
@@ -2501,8 +2501,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_http_controllers_vatcontroller_vatcontroller",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 201,
+      "community_name": "Vat",
       "norm_label": "vatcontroller"
     },
     {
@@ -2512,8 +2512,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_controllers_vatcontroller_vatcontroller_current",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 201,
+      "community_name": "Vat",
       "norm_label": ".current()"
     },
     {
@@ -2523,8 +2523,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_http_controllers_vatcontroller_vatcontroller_bydate",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 201,
+      "community_name": "Vat",
       "norm_label": ".bydate()"
     },
     {
@@ -2743,8 +2743,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_companies",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "companies.php"
     },
     {
@@ -2809,8 +2809,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_creditnote",
-      "community": 25,
-      "community_name": "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "creditnote.php"
     },
     {
@@ -2875,8 +2875,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "app_models_creditnote_creditnote_items",
-      "community": 25,
-      "community_name": "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": ".items()"
     },
     {
@@ -2985,8 +2985,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_customers_customers",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": "customers"
     },
     {
@@ -2996,8 +2996,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_models_customers_customers_invoices",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".invoices()"
     },
     {
@@ -3007,8 +3007,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_models_customers_customers_vatdetail",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".vatdetail()"
     },
     {
@@ -3029,8 +3029,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_models_depositaccount_depositaccount",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": "depositaccount"
     },
     {
@@ -3040,8 +3040,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "app_models_depositaccount_depositaccount_receivables",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".receivables()"
     },
     {
@@ -3051,8 +3051,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "app_models_depositaccount_depositaccount_payables",
-      "community": 9,
-      "community_name": "Auth & Business Entity Controllers",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".payables()"
     },
     {
@@ -3062,8 +3062,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_models_depositaccount_depositaccount_expenses",
-      "community": 25,
-      "community_name": "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+      "community": 56,
+      "community_name": "avatar.tsx",
       "norm_label": ".expenses()"
     },
     {
@@ -3128,8 +3128,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_expensescategory",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 2,
+      "community_name": "Laravel Controllers (Core)",
       "norm_label": "expensescategory.php"
     },
     {
@@ -3139,8 +3139,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_models_expensescategory_expensescategory",
-      "community": 203,
-      "community_name": "SettingsController.php",
+      "community": 188,
+      "community_name": "cmdk",
       "norm_label": "expensescategory"
     },
     {
@@ -3249,8 +3249,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_grn_items",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "grn_items.php"
     },
     {
@@ -3260,8 +3260,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_grn_items_grn_items",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "grn_items"
     },
     {
@@ -3271,8 +3271,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "app_models_grn_items_grn_items_grn",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": ".grn()"
     },
     {
@@ -3282,8 +3282,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_models_grn_items_grn_items_product",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": ".product()"
     },
     {
@@ -3293,8 +3293,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_inventoryadjustment",
-      "community": 51,
-      "community_name": "avatar",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "inventoryadjustment.php"
     },
     {
@@ -3304,8 +3304,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_inventoryadjustment_inventoryadjustment",
-      "community": 51,
-      "community_name": "avatar",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "inventoryadjustment"
     },
     {
@@ -3315,8 +3315,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_models_inventoryadjustment_inventoryadjustment_stockbatch",
-      "community": 51,
-      "community_name": "avatar",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": ".stockbatch()"
     },
     {
@@ -3326,8 +3326,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "app_models_inventoryadjustment_inventoryadjustment_user",
-      "community": 51,
-      "community_name": "avatar",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": ".user()"
     },
     {
@@ -3414,8 +3414,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "app_models_invoice_invoice_taxinvoice",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": ".taxinvoice()"
     },
     {
@@ -3469,8 +3469,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_invoiceitems",
-      "community": 23,
-      "community_name": "Stock / Inventory Controller",
+      "community": 2,
+      "community_name": "Laravel Controllers (Core)",
       "norm_label": "invoiceitems.php"
     },
     {
@@ -3568,8 +3568,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_payment",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "payment.php"
     },
     {
@@ -3579,8 +3579,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_payment_payment",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "payment"
     },
     {
@@ -3590,8 +3590,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_models_payment_payment_user",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": ".user()"
     },
     {
@@ -3612,8 +3612,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_models_paymentmethod_paymentmethod",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": "paymentmethod"
     },
     {
@@ -3744,8 +3744,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_quotation",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 13,
+      "community_name": "Customer & Payment Controllers",
       "norm_label": "quotation.php"
     },
     {
@@ -3821,8 +3821,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_quotationitem",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 13,
+      "community_name": "Customer & Payment Controllers",
       "norm_label": "quotationitem.php"
     },
     {
@@ -3887,8 +3887,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_models_receivable_receivable_invoice",
-      "community": 23,
-      "community_name": "Stock / Inventory Controller",
+      "community": 9,
+      "community_name": "Auth & Business Entity Controllers",
       "norm_label": ".invoice()"
     },
     {
@@ -3920,8 +3920,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_role",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": "role.php"
     },
     {
@@ -3931,8 +3931,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_models_role_role",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": "role"
     },
     {
@@ -3942,8 +3942,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "app_models_role_role_casts",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": ".casts()"
     },
     {
@@ -4195,8 +4195,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_unittypes",
-      "community": 38,
-      "community_name": "Unit Type Controller",
+      "community": 191,
+      "community_name": "Payments",
       "norm_label": "unittypes.php"
     },
     {
@@ -4228,8 +4228,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_user",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "user.php"
     },
     {
@@ -4239,8 +4239,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_models_user_user",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "user"
     },
     {
@@ -4250,8 +4250,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "app_models_user_user_casts",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": ".casts()"
     },
     {
@@ -4261,8 +4261,8 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "app_models_user_user_stockbatches",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": ".stockbatches()"
     },
     {
@@ -4272,8 +4272,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "app_models_user_user_invoices",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": ".invoices()"
     },
     {
@@ -4283,8 +4283,8 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "app_models_user_user_grns",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": ".grns()"
     },
     {
@@ -4294,8 +4294,8 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "app_models_user_user_role",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": ".role()"
     },
     {
@@ -4316,8 +4316,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_models_vat_vat",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 201,
+      "community_name": "Vat",
       "norm_label": "vat"
     },
     {
@@ -6802,8 +6802,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "database_seeders_roleseeder_roleseeder_run",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 104,
+      "community_name": "input-otp",
       "norm_label": ".run()"
     },
     {
@@ -6813,8 +6813,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "database_seeders_userseeder",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "userseeder.php"
     },
     {
@@ -6824,8 +6824,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "database_seeders_userseeder_userseeder",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "userseeder"
     },
     {
@@ -6835,8 +6835,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "database_seeders_userseeder_userseeder_run",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": ".run()"
     },
     {
@@ -6868,8 +6868,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "database_seeders_vatpercentageseeder_vatpercentageseeder_run",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 201,
+      "community_name": "Vat",
       "norm_label": ".run()"
     },
     {
@@ -7726,8 +7726,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "package_dependencies_cmdk",
-      "community": 188,
-      "community_name": "cmdk",
+      "community": 31,
+      "community_name": "NPM Radix Dependencies",
       "norm_label": "cmdk"
     },
     {
@@ -7737,8 +7737,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "cmdk",
-      "community": 188,
-      "community_name": "cmdk",
+      "community": 31,
+      "community_name": "NPM Radix Dependencies",
       "norm_label": "cmdk"
     },
     {
@@ -7814,8 +7814,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "package_dependencies_input_otp",
-      "community": 31,
-      "community_name": "NPM Radix Dependencies",
+      "community": 209,
+      "community_name": "input-otp",
       "norm_label": "input-otp"
     },
     {
@@ -7825,8 +7825,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "input_otp",
-      "community": 31,
-      "community_name": "NPM Radix Dependencies",
+      "community": 209,
+      "community_name": "input-otp",
       "norm_label": "input-otp"
     },
     {
@@ -8518,8 +8518,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_appshell",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "appshell.tsx"
     },
     {
@@ -8529,8 +8529,8 @@
       "source_location": "L158",
       "_origin": "ast",
       "id": "resources_js_appshell_appshell",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "appshell()"
     },
     {
@@ -8606,8 +8606,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "resources_js_pages_cashflowpage_cashflowpage",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 22,
+      "community_name": "Select & Cash Flow Page",
       "norm_label": "cashflowpage()"
     },
     {
@@ -8628,8 +8628,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_creditnotehistorypage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "creditnotehistorypage.tsx"
     },
     {
@@ -8639,8 +8639,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "resources_js_pages_creditnotehistorypage_creditnoteitem",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "creditnoteitem"
     },
     {
@@ -8650,8 +8650,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "resources_js_pages_creditnotehistorypage_creditnoterow",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "creditnoterow"
     },
     {
@@ -8661,8 +8661,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "resources_js_pages_creditnotehistorypage_reasonbadge",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "reasonbadge()"
     },
     {
@@ -8672,8 +8672,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "resources_js_pages_creditnotehistorypage_creditnotehistorypage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "creditnotehistorypage()"
     },
     {
@@ -8683,8 +8683,8 @@
       "source_location": "L220",
       "_origin": "ast",
       "id": "resources_js_pages_creditnotehistorypage_wrappedcreditnotehistorypage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "wrappedcreditnotehistorypage()"
     },
     {
@@ -8947,8 +8947,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_grnhistorypage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "grnhistorypage.tsx"
     },
     {
@@ -8958,8 +8958,8 @@
       "source_location": "L244",
       "_origin": "ast",
       "id": "resources_js_pages_grnhistorypage_grnitem",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "grnitem"
     },
     {
@@ -8969,8 +8969,8 @@
       "source_location": "L253",
       "_origin": "ast",
       "id": "resources_js_pages_grnhistorypage_grnpayable",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "grnpayable"
     },
     {
@@ -8980,8 +8980,8 @@
       "source_location": "L260",
       "_origin": "ast",
       "id": "resources_js_pages_grnhistorypage_grn",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "grn"
     },
     {
@@ -8991,8 +8991,8 @@
       "source_location": "L278",
       "_origin": "ast",
       "id": "resources_js_pages_grnhistorypage_grnhistorypage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "grnhistorypage()"
     },
     {
@@ -9002,8 +9002,8 @@
       "source_location": "L560",
       "_origin": "ast",
       "id": "resources_js_pages_grnhistorypage_wrappedgrnhistorypage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "wrappedgrnhistorypage()"
     },
     {
@@ -9079,8 +9079,8 @@
       "source_location": "L641",
       "_origin": "ast",
       "id": "resources_js_pages_grnpage_grnpage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 22,
+      "community_name": "Select & Cash Flow Page",
       "norm_label": "grnpage()"
     },
     {
@@ -9156,8 +9156,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_invoicepage",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 18,
+      "community_name": "Search Bar & Form Inputs",
       "norm_label": "invoicepage.tsx"
     },
     {
@@ -9167,8 +9167,8 @@
       "source_location": "L336",
       "_origin": "ast",
       "id": "resources_js_pages_invoicepage_stockitem",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 18,
+      "community_name": "Search Bar & Form Inputs",
       "norm_label": "stockitem"
     },
     {
@@ -9178,8 +9178,8 @@
       "source_location": "L349",
       "_origin": "ast",
       "id": "resources_js_pages_invoicepage_cartitem",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 18,
+      "community_name": "Search Bar & Form Inputs",
       "norm_label": "cartitem"
     },
     {
@@ -9189,8 +9189,8 @@
       "source_location": "L359",
       "_origin": "ast",
       "id": "resources_js_pages_invoicepage_customer",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 18,
+      "community_name": "Search Bar & Form Inputs",
       "norm_label": "customer"
     },
     {
@@ -9200,8 +9200,8 @@
       "source_location": "L367",
       "_origin": "ast",
       "id": "resources_js_pages_invoicepage_invoicepage",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 18,
+      "community_name": "Search Bar & Form Inputs",
       "norm_label": "invoicepage()"
     },
     {
@@ -9211,8 +9211,8 @@
       "source_location": "L1040",
       "_origin": "ast",
       "id": "resources_js_pages_invoicepage_wrappedinvoicepage",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 18,
+      "community_name": "Search Bar & Form Inputs",
       "norm_label": "wrappedinvoicepage()"
     },
     {
@@ -9266,8 +9266,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_payablespage",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "payablespage.tsx"
     },
     {
@@ -9277,8 +9277,8 @@
       "source_location": "L686",
       "_origin": "ast",
       "id": "resources_js_pages_payablespage_tab",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "tab"
     },
     {
@@ -9288,8 +9288,8 @@
       "source_location": "L688",
       "_origin": "ast",
       "id": "resources_js_pages_payablespage_grnpayable",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "grnpayable"
     },
     {
@@ -9299,8 +9299,8 @@
       "source_location": "L700",
       "_origin": "ast",
       "id": "resources_js_pages_payablespage_expenseitem",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "expenseitem"
     },
     {
@@ -9310,8 +9310,8 @@
       "source_location": "L712",
       "_origin": "ast",
       "id": "resources_js_pages_payablespage_paymentrecord",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "paymentrecord"
     },
     {
@@ -9321,8 +9321,8 @@
       "source_location": "L722",
       "_origin": "ast",
       "id": "resources_js_pages_payablespage_payablespage",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "payablespage()"
     },
     {
@@ -9332,8 +9332,8 @@
       "source_location": "L1427",
       "_origin": "ast",
       "id": "resources_js_pages_payablespage_wrappedpayablespage",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "wrappedpayablespage()"
     },
     {
@@ -9420,8 +9420,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_quotationhistorypage",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 10,
+      "community_name": "App Shell & Layout",
       "norm_label": "quotationhistorypage.tsx"
     },
     {
@@ -9431,8 +9431,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "resources_js_pages_quotationhistorypage_quotationitem",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 10,
+      "community_name": "App Shell & Layout",
       "norm_label": "quotationitem"
     },
     {
@@ -9442,8 +9442,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "resources_js_pages_quotationhistorypage_quotation",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 10,
+      "community_name": "App Shell & Layout",
       "norm_label": "quotation"
     },
     {
@@ -9464,8 +9464,8 @@
       "source_location": "L477",
       "_origin": "ast",
       "id": "resources_js_pages_quotationhistorypage_wrappedquotationhistorypage",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 10,
+      "community_name": "App Shell & Layout",
       "norm_label": "wrappedquotationhistorypage()"
     },
     {
@@ -9475,8 +9475,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_quotationpage",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "quotationpage.tsx"
     },
     {
@@ -9486,8 +9486,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "resources_js_pages_quotationpage_productitem",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "productitem"
     },
     {
@@ -9497,8 +9497,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "resources_js_pages_quotationpage_cartitem",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "cartitem"
     },
     {
@@ -9508,8 +9508,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "resources_js_pages_quotationpage_customer",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "customer"
     },
     {
@@ -9519,8 +9519,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "resources_js_pages_quotationpage_quotationpage",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "quotationpage()"
     },
     {
@@ -9530,8 +9530,8 @@
       "source_location": "L546",
       "_origin": "ast",
       "id": "resources_js_pages_quotationpage_wrappedquotationpage",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "wrappedquotationpage()"
     },
     {
@@ -9541,8 +9541,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_receivablespage",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "receivablespage.tsx"
     },
     {
@@ -9552,8 +9552,8 @@
       "source_location": "L367",
       "_origin": "ast",
       "id": "resources_js_pages_receivablespage_invoicereceivable",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "invoicereceivable"
     },
     {
@@ -9563,8 +9563,8 @@
       "source_location": "L380",
       "_origin": "ast",
       "id": "resources_js_pages_receivablespage_summarydata",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "summarydata"
     },
     {
@@ -9574,8 +9574,8 @@
       "source_location": "L386",
       "_origin": "ast",
       "id": "resources_js_pages_receivablespage_receivablespage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "receivablespage()"
     },
     {
@@ -9585,8 +9585,8 @@
       "source_location": "L922",
       "_origin": "ast",
       "id": "resources_js_pages_receivablespage_wrappedreceivablespage",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "wrappedreceivablespage()"
     },
     {
@@ -9838,8 +9838,8 @@
       "source_location": "L1241",
       "_origin": "ast",
       "id": "resources_js_pages_settingspage_settingspage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "settingspage()"
     },
     {
@@ -9970,8 +9970,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "taxinvoicespage.tsx"
     },
     {
@@ -9981,8 +9981,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage_customer",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "customer"
     },
     {
@@ -9992,8 +9992,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage_invoicerow",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "invoicerow"
     },
     {
@@ -10003,8 +10003,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage_invoiceitem",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "invoiceitem"
     },
     {
@@ -10014,8 +10014,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage_invoicedetail",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "invoicedetail"
     },
     {
@@ -10025,8 +10025,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage_customervat",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "customervat"
     },
     {
@@ -10036,8 +10036,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage_invoicedataresponse",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "invoicedataresponse"
     },
     {
@@ -10047,8 +10047,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "resources_js_pages_taxinvoicespage_taxinvoicespage",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "taxinvoicespage()"
     },
     {
@@ -10146,8 +10146,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_app_tsx_resources_js_app",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "app.tsx"
     },
     {
@@ -10157,8 +10157,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "resources_js_app_queryclient",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "queryclient"
     },
     {
@@ -10168,8 +10168,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "resources_js_app_setup",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "setup()"
     },
     {
@@ -10322,8 +10322,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_layout_notificationbell",
-      "community": 26,
-      "community_name": "AppLayout.tsx",
+      "community": 202,
+      "community_name": "NotificationBell.tsx",
       "norm_label": "notificationbell.tsx"
     },
     {
@@ -10333,8 +10333,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "resources_js_components_layout_notificationbell_overdueinvoice",
-      "community": 26,
-      "community_name": "AppLayout.tsx",
+      "community": 202,
+      "community_name": "NotificationBell.tsx",
       "norm_label": "overdueinvoice"
     },
     {
@@ -10344,8 +10344,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "resources_js_components_layout_notificationbell_notifresponse",
-      "community": 26,
-      "community_name": "AppLayout.tsx",
+      "community": 202,
+      "community_name": "NotificationBell.tsx",
       "norm_label": "notifresponse"
     },
     {
@@ -10355,8 +10355,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "resources_js_components_layout_notificationbell_notificationbell",
-      "community": 26,
-      "community_name": "AppLayout.tsx",
+      "community": 202,
+      "community_name": "NotificationBell.tsx",
       "norm_label": "notificationbell()"
     },
     {
@@ -10388,8 +10388,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "resources_js_components_shared_confirmdialog_confirmdialog",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 16,
+      "community_name": "App Bootstrap & Providers",
       "norm_label": "confirmdialog()"
     },
     {
@@ -10399,8 +10399,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_shared_modal",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "modal.tsx"
     },
     {
@@ -10410,8 +10410,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "resources_js_components_shared_modal_modalprops",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "modalprops"
     },
     {
@@ -10421,8 +10421,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "resources_js_components_shared_modal_sizes",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "sizes"
     },
     {
@@ -10432,8 +10432,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "resources_js_components_shared_modal_modal",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "modal()"
     },
     {
@@ -10575,7 +10575,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_accordion",
-      "community": 50,
+      "community": 204,
       "community_name": "accordion.tsx",
       "norm_label": "accordion.tsx"
     },
@@ -10586,7 +10586,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "resources_js_components_ui_accordion_accordionitem",
-      "community": 50,
+      "community": 204,
       "community_name": "accordion.tsx",
       "norm_label": "accordionitem"
     },
@@ -10597,7 +10597,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "resources_js_components_ui_accordion_accordiontrigger",
-      "community": 50,
+      "community": 204,
       "community_name": "accordion.tsx",
       "norm_label": "accordiontrigger"
     },
@@ -10608,7 +10608,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "resources_js_components_ui_accordion_accordioncontent",
-      "community": 50,
+      "community": 204,
       "community_name": "accordion.tsx",
       "norm_label": "accordioncontent"
     },
@@ -10784,8 +10784,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_avatar",
-      "community": 50,
-      "community_name": "accordion.tsx",
+      "community": 205,
+      "community_name": "avatar.tsx",
       "norm_label": "avatar.tsx"
     },
     {
@@ -10795,8 +10795,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "resources_js_components_ui_avatar_avatar",
-      "community": 50,
-      "community_name": "accordion.tsx",
+      "community": 205,
+      "community_name": "avatar.tsx",
       "norm_label": "avatar"
     },
     {
@@ -10806,8 +10806,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "resources_js_components_ui_avatar_avatarimage",
-      "community": 50,
-      "community_name": "accordion.tsx",
+      "community": 205,
+      "community_name": "avatar.tsx",
       "norm_label": "avatarimage"
     },
     {
@@ -10817,8 +10817,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "resources_js_components_ui_avatar_avatarfallback",
-      "community": 50,
-      "community_name": "accordion.tsx",
+      "community": 205,
+      "community_name": "avatar.tsx",
       "norm_label": "avatarfallback"
     },
     {
@@ -10828,8 +10828,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_badge",
-      "community": 104,
-      "community_name": "input-otp",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "badge.tsx"
     },
     {
@@ -10839,8 +10839,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "resources_js_components_ui_badge_badgevariants",
-      "community": 104,
-      "community_name": "input-otp",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "badgevariants"
     },
     {
@@ -10850,8 +10850,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "resources_js_components_ui_badge_badgeprops",
-      "community": 104,
-      "community_name": "input-otp",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "badgeprops"
     },
     {
@@ -10861,8 +10861,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "resources_js_components_ui_badge_badge",
-      "community": 104,
-      "community_name": "input-otp",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "badge()"
     },
     {
@@ -10960,8 +10960,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_button",
-      "community": 18,
-      "community_name": "Search Bar & Form Inputs",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "button.tsx"
     },
     {
@@ -10971,8 +10971,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "resources_js_components_ui_button_buttonvariants",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 16,
+      "community_name": "App Bootstrap & Providers",
       "norm_label": "buttonvariants"
     },
     {
@@ -10982,8 +10982,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "resources_js_components_ui_button_buttonprops",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "buttonprops"
     },
     {
@@ -11455,8 +11455,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "resources_js_components_ui_combobox_combobox",
-      "community": 84,
-      "community_name": "QuotationPage.tsx",
+      "community": 21,
+      "community_name": "NavLink & Small Controls",
       "norm_label": "combobox()"
     },
     {
@@ -11587,8 +11587,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "context-menu.tsx"
     },
     {
@@ -11598,8 +11598,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenusubtrigger",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenusubtrigger"
     },
     {
@@ -11609,8 +11609,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenusubcontent",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenusubcontent"
     },
     {
@@ -11620,8 +11620,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenucontent",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenucontent"
     },
     {
@@ -11631,8 +11631,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenuitem",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenuitem"
     },
     {
@@ -11642,8 +11642,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenucheckboxitem",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenucheckboxitem"
     },
     {
@@ -11653,8 +11653,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenuradioitem",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenuradioitem"
     },
     {
@@ -11664,8 +11664,8 @@
       "source_location": "L135",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenulabel",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenulabel"
     },
     {
@@ -11675,8 +11675,8 @@
       "source_location": "L149",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenuseparator",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenuseparator"
     },
     {
@@ -11686,8 +11686,8 @@
       "source_location": "L157",
       "_origin": "ast",
       "id": "resources_js_components_ui_context_menu_contextmenushortcut",
-      "community": 35,
-      "community_name": "Context Menu UI",
+      "community": 20,
+      "community_name": "Dropdown Menu UI",
       "norm_label": "contextmenushortcut()"
     },
     {
@@ -11697,8 +11697,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_date_picker",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 21,
+      "community_name": "NavLink & Small Controls",
       "norm_label": "date-picker.tsx"
     },
     {
@@ -11708,8 +11708,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "resources_js_components_ui_date_picker_datepickerprops",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 21,
+      "community_name": "NavLink & Small Controls",
       "norm_label": "datepickerprops"
     },
     {
@@ -11719,8 +11719,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "resources_js_components_ui_date_picker_datepicker",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "datepicker()"
     },
     {
@@ -11730,8 +11730,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "resources_js_components_ui_date_picker_expirydatepicker",
-      "community": 22,
-      "community_name": "Select & Cash Flow Page",
+      "community": 197,
+      "community_name": "react",
       "norm_label": "expirydatepicker()"
     },
     {
@@ -11741,8 +11741,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_dialog",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "dialog.tsx"
     },
     {
@@ -11752,8 +11752,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "resources_js_components_ui_dialog_dialogoverlay",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "dialogoverlay"
     },
     {
@@ -11763,8 +11763,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "resources_js_components_ui_dialog_dialogcontent",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "dialogcontent"
     },
     {
@@ -11774,8 +11774,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "resources_js_components_ui_dialog_dialogheader",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "dialogheader()"
     },
     {
@@ -11785,8 +11785,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "resources_js_components_ui_dialog_dialogfooter",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "dialogfooter()"
     },
     {
@@ -11796,8 +11796,8 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "resources_js_components_ui_dialog_dialogtitle",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "dialogtitle"
     },
     {
@@ -11807,8 +11807,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "resources_js_components_ui_dialog_dialogdescription",
-      "community": 41,
-      "community_name": "date-picker.tsx",
+      "community": 84,
+      "community_name": "QuotationPage.tsx",
       "norm_label": "dialogdescription"
     },
     {
@@ -12049,8 +12049,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_form",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "form.tsx"
     },
     {
@@ -12060,8 +12060,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formfieldcontextvalue",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formfieldcontextvalue"
     },
     {
@@ -12071,8 +12071,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formfieldcontext",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formfieldcontext"
     },
     {
@@ -12082,8 +12082,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formfield",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formfield()"
     },
     {
@@ -12104,8 +12104,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formitemcontextvalue",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formitemcontextvalue"
     },
     {
@@ -12115,8 +12115,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formitemcontext",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formitemcontext"
     },
     {
@@ -12126,8 +12126,8 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formitem",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formitem"
     },
     {
@@ -12137,8 +12137,8 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formlabel",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formlabel"
     },
     {
@@ -12148,8 +12148,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formcontrol",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formcontrol"
     },
     {
@@ -12159,8 +12159,8 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formdescription",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formdescription"
     },
     {
@@ -12170,8 +12170,8 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "resources_js_components_ui_form_formmessage",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "formmessage"
     },
     {
@@ -12280,8 +12280,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_label",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "label.tsx"
     },
     {
@@ -12291,8 +12291,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "resources_js_components_ui_label_labelvariants",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "labelvariants"
     },
     {
@@ -12302,8 +12302,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "resources_js_components_ui_label_label",
-      "community": 43,
-      "community_name": "Expenses Category Controller",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "label"
     },
     {
@@ -12566,8 +12566,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "pagination.tsx"
     },
     {
@@ -12577,8 +12577,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_pagination",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "pagination()"
     },
     {
@@ -12588,8 +12588,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_paginationcontent",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "paginationcontent"
     },
     {
@@ -12599,8 +12599,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_paginationitem",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "paginationitem"
     },
     {
@@ -12610,8 +12610,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_paginationlinkprops",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "paginationlinkprops"
     },
     {
@@ -12621,8 +12621,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_paginationlink",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 16,
+      "community_name": "App Bootstrap & Providers",
       "norm_label": "paginationlink()"
     },
     {
@@ -12632,8 +12632,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_paginationprevious",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "paginationprevious()"
     },
     {
@@ -12643,8 +12643,8 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_paginationnext",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "paginationnext()"
     },
     {
@@ -12654,8 +12654,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "resources_js_components_ui_pagination_paginationellipsis",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 47,
+      "community_name": "SettingsPage.tsx",
       "norm_label": "paginationellipsis()"
     },
     {
@@ -13314,8 +13314,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_skeleton",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 4,
+      "community_name": "UI: Sheet Component",
       "norm_label": "skeleton.tsx"
     },
     {
@@ -13325,8 +13325,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "resources_js_components_ui_skeleton_skeleton",
-      "community": 21,
-      "community_name": "NavLink & Small Controls",
+      "community": 4,
+      "community_name": "UI: Sheet Component",
       "norm_label": "skeleton()"
     },
     {
@@ -13512,8 +13512,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_components_ui_tabs",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "tabs.tsx"
     },
     {
@@ -13523,8 +13523,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "resources_js_components_ui_tabs_tabslist",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "tabslist"
     },
     {
@@ -13534,8 +13534,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "resources_js_components_ui_tabs_tabstrigger",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "tabstrigger"
     },
     {
@@ -13545,8 +13545,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "resources_js_components_ui_tabs_tabscontent",
-      "community": 56,
-      "community_name": "avatar.tsx",
+      "community": 0,
+      "community_name": "UI: Stat Cards & Badges",
       "norm_label": "tabscontent"
     },
     {
@@ -13831,8 +13831,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "authcontext.tsx"
     },
     {
@@ -13842,8 +13842,8 @@
       "source_location": "L325",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext_userrole",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "userrole"
     },
     {
@@ -13853,8 +13853,8 @@
       "source_location": "L327",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext_user",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "user"
     },
     {
@@ -13864,8 +13864,8 @@
       "source_location": "L336",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext_authcontexttype",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "authcontexttype"
     },
     {
@@ -13875,8 +13875,8 @@
       "source_location": "L344",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext_authproviderprops",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "authproviderprops"
     },
     {
@@ -13886,8 +13886,8 @@
       "source_location": "L351",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext_authcontext",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "authcontext"
     },
     {
@@ -13897,8 +13897,8 @@
       "source_location": "L353",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext_authprovider",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "authprovider()"
     },
     {
@@ -13908,8 +13908,8 @@
       "source_location": "L391",
       "_origin": "ast",
       "id": "resources_js_contexts_authcontext_useauth",
-      "community": 10,
-      "community_name": "App Shell & Layout",
+      "community": 26,
+      "community_name": "AppLayout.tsx",
       "norm_label": "useauth()"
     },
     {
@@ -13919,8 +13919,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "resources_js_contexts_themecontext",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "themecontext.tsx"
     },
     {
@@ -13930,8 +13930,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "resources_js_contexts_themecontext_themecontexttype",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "themecontexttype"
     },
     {
@@ -13941,8 +13941,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "resources_js_contexts_themecontext_themecontext",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "themecontext"
     },
     {
@@ -13952,8 +13952,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "resources_js_contexts_themecontext_themeprovider",
-      "community": 47,
-      "community_name": "SettingsPage.tsx",
+      "community": 14,
+      "community_name": "Toast Notifications UI",
       "norm_label": "themeprovider()"
     },
     {
@@ -14848,6 +14848,39 @@
       "norm_label": "quotation.blade.php"
     },
     {
+      "label": "pdf.partials.document-styles",
+      "file_type": "code",
+      "source_file": "resources/views/pdf/quotation.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_pdf_quotation_blade_php_pdf_partials_document_styles",
+      "community": 168,
+      "community_name": "quotation",
+      "norm_label": "pdf.partials.document-styles"
+    },
+    {
+      "label": "pdf.partials.signatures",
+      "file_type": "code",
+      "source_file": "resources/views/pdf/quotation.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_pdf_quotation_blade_php_pdf_partials_signatures",
+      "community": 168,
+      "community_name": "quotation",
+      "norm_label": "pdf.partials.signatures"
+    },
+    {
+      "label": "pdf.partials.document-header",
+      "file_type": "code",
+      "source_file": "resources/views/pdf/quotation.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_pdf_quotation_blade_php_pdf_partials_document_header",
+      "community": 168,
+      "community_name": "quotation",
+      "norm_label": "pdf.partials.document-header"
+    },
+    {
       "label": "report-cashflow.blade.php",
       "file_type": "code",
       "source_file": "resources/views/pdf/report-cashflow.blade.php",
@@ -15734,8 +15767,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_hasmany",
-      "community": 25,
-      "community_name": "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+      "community": 51,
+      "community_name": "avatar",
       "norm_label": "illuminate\\database\\eloquent\\relations\\hasmany"
     },
     {
@@ -15745,8 +15778,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_softdeletes",
-      "community": 191,
-      "community_name": "Payments",
+      "community": 23,
+      "community_name": "Stock / Inventory Controller",
       "norm_label": "illuminate\\database\\eloquent\\softdeletes"
     },
     {
@@ -15767,8 +15800,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_hasone",
-      "community": 13,
-      "community_name": "Customer & Payment Controllers",
+      "community": 35,
+      "community_name": "Context Menu UI",
       "norm_label": "illuminate\\database\\eloquent\\relations\\hasone"
     },
     {
@@ -15778,8 +15811,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_factories_hasfactory",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "illuminate\\database\\eloquent\\factories\\hasfactory"
     },
     {
@@ -15789,8 +15822,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_notifications_notifiable",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "illuminate\\notifications\\notifiable"
     },
     {
@@ -15800,8 +15833,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "laravel_sanctum_hasapitokens",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "laravel\\sanctum\\hasapitokens"
     },
     {
@@ -15811,8 +15844,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_foundation_auth_user",
-      "community": 7,
-      "community_name": "Deposit Accounts & Receivables",
+      "community": 41,
+      "community_name": "date-picker.tsx",
       "norm_label": "illuminate\\foundation\\auth\\user"
     },
     {
@@ -16860,7 +16893,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L243",
+      "source_location": "L244",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_printview",
@@ -20889,7 +20922,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L353",
+      "source_location": "L354",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller",
@@ -20911,7 +20944,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L252",
+      "source_location": "L253",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller",
@@ -20944,7 +20977,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L361",
+      "source_location": "L362",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller",
@@ -21097,7 +21130,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L316",
+      "source_location": "L317",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
@@ -21193,7 +21226,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L241",
+      "source_location": "L242",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_printview",
@@ -21206,7 +21239,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L230",
+      "source_location": "L231",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_printview",
@@ -21230,7 +21263,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L334",
+      "source_location": "L335",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
@@ -21242,7 +21275,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L272",
+      "source_location": "L273",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
@@ -21254,7 +21287,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L309",
+      "source_location": "L310",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
@@ -21266,7 +21299,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L265",
+      "source_location": "L266",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
@@ -21278,7 +21311,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L324",
+      "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
@@ -21290,7 +21323,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L300",
+      "source_location": "L301",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_issueinvoice",
@@ -21300,7 +21333,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L252",
+      "source_location": "L253",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -21314,7 +21347,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Http/Controllers/QuotationController.php",
-      "source_location": "L355",
+      "source_location": "L356",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_quotationcontroller_quotationcontroller_delete",
@@ -46954,6 +46987,39 @@
       "_origin": "ast",
       "source": "resources_views_pdf_invoice_blade",
       "target": "resources_views_pdf_invoice_blade_php_pdf_partials_signatures"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/pdf/quotation.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_pdf_quotation_blade",
+      "target": "resources_views_pdf_quotation_blade_php_pdf_partials_document_header"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/pdf/quotation.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_pdf_quotation_blade",
+      "target": "resources_views_pdf_quotation_blade_php_pdf_partials_document_styles"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/pdf/quotation.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_pdf_quotation_blade",
+      "target": "resources_views_pdf_quotation_blade_php_pdf_partials_signatures"
     },
     {
       "relation": "contains",

@@ -200,8 +200,13 @@
   "198": "sheet.tsx",
   "199": "document-styles.blade.php",
   "200": "signatures.blade.php",
+  "201": "Vat",
+  "202": "NotificationBell.tsx",
   "203": "SettingsController.php",
+  "204": "accordion.tsx",
+  "205": "avatar.tsx",
   "206": "2026_09_23_000001_add_payment_method_id_to_receivable_table.php",
   "207": "2026_09_23_000002_add_current_balance_to_deposit_accounts_table.php",
-  "208": "2026_09_23_000003_add_return_cancelled_to_credit_note_items_reason.php"
+  "208": "2026_09_23_000003_add_return_cancelled_to_credit_note_items_reason.php",
+  "209": "input-otp"
 }
