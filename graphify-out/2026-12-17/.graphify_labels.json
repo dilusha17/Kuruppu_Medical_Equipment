@@ -208,5 +208,13 @@
   "206": "2026_09_23_000001_add_payment_method_id_to_receivable_table.php",
   "207": "2026_09_23_000002_add_current_balance_to_deposit_accounts_table.php",
   "208": "2026_09_23_000003_add_return_cancelled_to_credit_note_items_reason.php",
-  "209": "input-otp"
+  "209": "input-otp",
+  "210": "scroll-area.tsx",
+  "211": "cmdk",
+  "212": "reminders.php",
+  "213": "layout.blade.php",
+  "214": "stage-30.blade.php",
+  "215": "stage-60.blade.php",
+  "216": "stage-90.blade.php",
+  "217": "text.blade.php"
 }

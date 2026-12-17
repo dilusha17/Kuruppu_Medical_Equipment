@@ -598,6 +598,10 @@ class ReportController extends Controller
                 'invoice.items.stockBatch.product' => fn($q) => $q->withTrashed(),
                 'invoice.items.stockBatch.product.category' => fn($q) => $q->withTrashed(),
             ])
+            // Only tax invoices of the VAT-registered company (the Pvt Ltd). withTrashed keeps a
+            // voided tax invoice listed even if its invoice was deleted afterwards.
+            ->whereHas('invoice', fn($q) => $q->withTrashed()
+                ->whereHas('businessEntity', fn($e) => $e->where('is_vat_registered', true)))
             ->whereBetween('vat_invoice_date', [$from, $to]);
 
         if ($customerId) {
